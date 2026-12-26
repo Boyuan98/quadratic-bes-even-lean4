@@ -1,0 +1,226 @@
+% Supplement. The numbered results referred to are those of EvenBES-Revised.tex.
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=29mm,top=25mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks,pdfencoding=auto,psdextra]{hyperref}
+\hypersetup{pdftitle={When is the packing bound attained?},
+  pdfsubject={Supplement to Even edge counts in the quadratic Brown--Erdos--Sos problem}}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}[theorem]{Lemma}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\begin{document}
+\pdfbookmark[1]{The finite templates}{template}
+\begin{center}
+{\LARGE\bfseries When is the packing bound attained?\par}
+\medskip
+Supplement to \emph{Even edge counts in the quadratic
+Brown--Erd\H{o}s--S\'os problem}
+\end{center}
+
+For $k\ge2$ call a nonempty finite triple system $H$ a \emph{template}
+if any $j$ edges span at least $j+2$ vertices for $1\le j<k$ and
+any $k$ edges span at least $k+3$ vertices. A nonempty set of edges is
+\emph{tight} if it spans exactly two more vertices than edges.
+Write $P_{\le s}(H)$ for the pairs spanned by tight sets of at most
+$s$ edges, and put $p(H)=|P_{\le\lfloor k/2\rfloor}(H)|$.
+As in the paper, $\pi(k)$ is the limit of the maximum number of
+edges on $n$ vertices divided by $n^2$, with only the restriction on
+$k$ edges imposed. Numbered references below are to that paper.
+
+\begin{theorem}\label{main}
+For every $k\ge2$,
+\[
+ \pi(k)=\sup_H\frac{e(H)}{2p(H)}.
+\]
+The supremum is attained precisely when $k\in\{2,3,4,6\}$ or
+$12\mid k$. In these cases the possible values of $(e(H),p(H))$
+at equality are all positive integer multiples of the indicated pair.
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$k$ & 2 & 3 & 4 & 6 & $12\mid k$\\
+\midrule
+$(e,p)$ & $(1,3)$ & $(2,5)$ & $(7,18)$ & $(61,165)$ &
+$(2D_k+1,6D_k+2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+For $12\mid k$ the construction in Section~4 thus has the fewest
+possible edges among templates attaining the bound. In every case of nonattainment the number of edges must
+tend to infinity as the ratio approaches $\pi(k)$. This explains
+the loss parameter in Section~3.
+
+Indeed, write $e=e(H)$, $p=p(H)$ and $2\pi(k)=a/b$ in lowest terms.
+If the ratio is strictly below $\pi(k)$ then $ap\ge be+1$. Hence
+\[
+ \pi(k)-\frac{e}{2p}\ \ge\
+ \max\left\{\frac1{2bp},\frac{\pi(k)}{be+1}\right\}.
+\]
+Here $b=5,8,11$ for odd $k\ge5$, even $k\ge8$ with $3\nmid k$, and
+$k\ge18$ with $k\equiv6\pmod{12}$, respectively.
+At $k=8$ much more is known.
+For $e=3m+r$ with $0\le r<3$ and $m$ sufficiently large,
+\href{https://hexagonmath.org/2612.07701v1}{Wu and Peng}
+(Theorem~1.3) give the exact minimum $8m+3r+\lceil2\sqrt m\rceil$ of $p$.
+
+\paragraph{The supremum and the equality examples.}
+Theorem~2.2 gives the upper bound on the ratio. Let $H$ be a
+template on $n\ge3$ vertices with as many edges as possible, namely
+$g_k(n)$ in Theorem~2.1. Since $2p(H)\le n^2$, its ratio is at least
+$g_k(n)/n^2$, which tends to $\pi(k)$.
+
+For $k=2,3$ take one edge and one diamond, respectively. The examples
+for $k=4,6$ are $T_7$ of
+\href{https://doi.org/10.1090/bproc/170}{Glock et al.} (pp.~178--179)
+and $F_{63}$ of \href{https://arxiv.org/abs/2403.04474v2}{Glock et al.}
+(proof of Theorem~1.3). In $T_7$ the shadow contains the tip pairs of
+all three diamonds, so $p=18$. In $F_{63}$ the 153 shadow pairs
+and the twelve pairs in (4.12) of that paper give $p=165$.
+These four examples attain the values recalled in Section~1.
+
+For $12\mid k$ take the construction of Section~4
+to level $k/4$. It has $2D_k+1$ edges. Section~4 shows that the
+$6D_k+2$ reserved pairs are exactly the pairs counted by $p(H)$.
+Hence the ratio equals $\pi(k)$ by Theorem~1.1.
+
+In each column the two entries are coprime. In the last column
+three times the first exceeds the second by one. Thus equality
+forces a multiple of the indicated pair. Every multiple occurs by
+taking disjoint copies. Any set of at most $k$ edges meeting two
+copies spans at least four more vertices than edges.
+
+\newpage
+\pdfbookmark[1]{Strict inequalities}{strict}
+\section*{Where the finite estimates are strict}
+
+We first use the branch forest of Lemma~5.2. For each branch, it
+counts every shadow pair and one tip pair per edge after the first.
+Write $Q$ for the union of these sets of pairs and $P_1$ for the
+shadow of the whole system. If there are $a$ branches and the
+forest has $b$ components after isolated pair vertices are
+discarded, then
+\[
+ |P_1|=2e+a,\qquad |Q|=3e-a+b,\qquad
+ P_1\subseteq Q\subseteq P_{\le2}.
+\]
+Here $e$ is the number of edges. 
+\begin{lemma}\label{first}
+For every even $k\ge8$ and every template $H$, we have $8e(H)<3p(H)$.
+\end{lemma}
+\begin{proof}
+Put $r=k/2$ and $P=P_{\le r}(H)$. If $P\setminus P_1$ is nonempty,
+the type A forest of Lemma~5.5 on this vertex set has strictly
+fewer edges than vertices. Keeping this strict inequality in the
+last calculation of Section~5 gives
+$8e\le2|P|+|P_{\le2}|-1\le3p(H)-1$.
+
+Suppose $P=P_1$. If there is a diamond, start with its two edges.
+A tight set of $s$ edges containing them misses at least
+$\binom{s+2}2-3s+1$ pairs of its vertices in its own shadow, since
+the two edges share a pair. This is positive for $s\ge2$. For
+$s<r$ add an edge covering any missing pair. Such an edge exists
+since $P=P_1$ and the new set is tight by admissibility. At $s=r$
+there are at least $r$ missing pairs, since $r\ge4$. No outside edge
+covers two of them, as it would have all three vertices in the set.
+Adding $r$ distinct covering edges gives $k$ edges on at most $k+2$
+vertices. This contradiction excludes every diamond, so
+$p(H)=3e(H)$.
+\end{proof}
+
+\begin{lemma}\label{core}
+Suppose $6\mid k$, $k\ge12$ and a template $G$ has no tight six-set.
+Then $11e(G)<4|P_{\le4}(G)|$.
+\end{lemma}
+\begin{proof}
+Put $A_j=P_{\le j}(G)$. Theorem~6.1 suffices if
+$A_4\ne A_2$, so suppose $A_4=A_2$.
+For any tight four-set $F$, at most one pair of $V(F)$ lies outside
+$P_{\le2}(F)$. Indeed, such a pair has a witness of size one or two in
+$G$. If it shared an edge with $F$, the intersection would be tight
+and span that pair, by Section~2. Thus it is edge-disjoint from $F$.
+A two-edge witness gives a tight six-set. A single edge outside $F$
+meets $V(F)$ in at most two vertices, so two different pairs would
+give distinct single edges, again producing a tight six-set.
+
+A link between two diamonds on an uncovered common tip pair is
+therefore impossible. In $\{buv,cuv,bxy,cxy\}$ none of the four
+pairs $ux,uy,vx,vy$ has a one- or two-edge witness.
+For a kernel $R=\{abc,buv,cuv\}$ neither $au$ nor $av$ is covered
+in $G$. Otherwise add, say, $auz$, with $z$ new. None of $zb,zc,zv$
+has a witness of size at most two within these four edges, since
+$auz$ forms no diamond there. This also contradicts the preceding
+paragraph.
+
+Thus all $a-b$ links, including those in components with two branches,
+give two pairs each in $A_2\setminus P_1$. Indeed these pairs have
+three-edge witnesses and are all distinct by the first paragraph
+on recorded pairs in the proof of Theorem~6.1. Hence
+\[
+ |A_2|\ge 2e+a+2(a-b),\qquad 3|A_2|\ge3|Q|=9e-3a+3b.
+\]
+Adding gives $4|A_2|\ge11e+b$ and $b\ge1$.
+\end{proof}
+
+\newpage
+\pdfbookmark[1]{Restoration and the odd case}{restore}
+\section*{Restoring six-sets and completing the proof}
+
+\begin{lemma}\label{six}
+If $k=6m$ with $m\ge2$ and $H$ is a template, then $11e(H)<4p(H)$.
+\end{lemma}
+\begin{proof}
+If $H$ has no tight six-set, apply Lemma~\ref{core}. Suppose first
+that $m=3$ and remove a maximal family of $s\ge1$ edge-disjoint tight
+six-sets, leaving $G$. As in Section~6.2, each contributes $28$
+pairs, at most eleven of which are in $P_{\le4}(G)$. The number of
+repetitions among these $s$ lists is at most $s/2$. Thus
+\[
+ p(H)\ge |P_{\le4}(G)|+(28-11-1/2)s.
+\]
+If $G$ is nonempty, Lemma~\ref{core} gives the strict inequality,
+since $e(H)=e(G)+6s$. If $G$ is empty, omit the deduction of eleven.
+
+Now suppose $m\ne3$. Apply the procedure in Section~6.1 with $d=6$.
+The choice $a=1$ ensures that we take at least one step. If the
+remaining system is $G$, the initial weights are supported on
+$P_{\le4}(G)$ and have sum at least $11e(G)/4$. By (5) in the
+paper each step pays for its $6a_i$ deleted edges after allowing
+one unit for repetitions. The first member of each component
+repeats no pair. Thus the last assertion of Lemma~6.3 gives
+\[
+ p(H)\ge \frac{11}4e(G)+\frac{33}2\sum_i a_i+1
+       =\frac{11}4e(H)+1.
+\]
+Here all the added pairs belong to $P_{\le k/2}(H)$, as observed
+in Section~6.1.
+\end{proof}
+
+For even $k\ge8$ with $3\nmid k$, Lemma~\ref{first} gives
+$e(H)/(2p(H))<3/16$. For $k\ge18$ with $k\equiv6\pmod{12}$,
+Lemma~\ref{six} gives $e(H)/(2p(H))<2/11$. Thus Theorem~1.1 settles
+the remaining even cases.
+
+\paragraph{The odd case.}
+The counts on the preceding page and the proof of Lemma~5.2 use no
+parity assumption. For odd $k\ge5$ we can add
+$p(H)\ge |Q|$ and $p(H)\ge |P_1|$ to obtain $2p(H)\ge5e+b>5e$.
+Since $\pi(k)=1/5$ for odd $k\ge3$ by
+\href{https://arxiv.org/abs/2609.38115v1}{Chao, Huang and Liu,
+Theorem~1.1}, this finishes the proof of Theorem~\ref{main}.
+
+One can recover the lower bound for odd $k$ directly from Section~3.
+Take $d=2$ and start with one diamond, its five shadow pairs and
+$\beta=1$. In the proof of Lemma~3.2 each part of a tight set using
+several copies has more than $\beta$ edges. A part of size two is
+already even, and condition 2 applies to every larger part.
+Thus the first step gives $\beta=3$, and all further steps apply
+as stated. The initial ratio $2/5$ gives the bound $1/5$ after taking
+the limit. For $k=3$ the diamond itself suffices.
+\end{document}

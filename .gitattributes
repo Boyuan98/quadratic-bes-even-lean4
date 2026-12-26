@@ -1,0 +1,4 @@
+*.html linguist-generated=true
+*.tsv linguist-generated=true
+*.svg linguist-generated=true
+*.dot linguist-generated=true

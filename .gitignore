@@ -1,25 +1,11 @@
-# 超过 GitHub 单文件 100MB 限制的证书文件（建议上传至 GitHub Releases）
+EvenBES/certificate/proof.jsonl
 certificate/proof.jsonl
-
-# Lean 4 / Lake 构建缓存
-/.lake/
-build/
-
-# macOS 系统文件
+**/.lake/
+**/build/
 .DS_Store
-._*
-
-# Python 缓存
 __pycache__/
-*.py[cod]
-.venv/
-
-# LaTeX 编译临时文件（不忽略 *.log，以保留 logs/ 和 extras/ 下的验证日志）
 *.aux
 *.bbl
 *.blg
-*.fdb_latexmk
-*.fls
 *.out
-*.synctex.gz
 *.toc
