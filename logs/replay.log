@@ -1,0 +1,284 @@
+Source scan PASS. 248 proof modules, 29386 lines, 2322 named declarations, 1674 handwritten theorems/lemmas, 10 tests.
+23 Mathlib entry modules. No proof placeholders, custom axioms, native_decide or proof-side metaprogram commands detected.
+Exporting the dependency closure of 1674 named theorems from TemplateAll
+
+real	0m40.517s
+user	0m35.681s
+sys	0m4.371s
+{"exporter": {"exporter": {"name": "lean4export", "version": "3.1.0"}, "format": {"version": "3.1.0"}, "lean": {"githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9", "version": "4.36.0"}}, "bytes": 368438676, "sha256": "9411a2de6535f618520a2cac43bbf21d64bcc8beb35f4bc4adfc60e33616bc03", "project_roots": 1674, "exported_theorems": 37051, "exported_defs": 9491, "inductive_groups": 1006, "axioms": ["Classical.choice", "Quot.sound", "propext"]}
+PASS: every named project theorem occurs as a theorem with its proof in the export. Exported axioms match the whitelist.
+Checking the export in an empty Lean kernel environment
+Lean default kernel accepts the solution
+
+real	4m3.737s
+user	3m46.315s
+sys	0m14.936s
+Checking the same export with the independent Rust verifier Nanoda
+nanoda_bin 0.4.17
+theorem BES.theorem11Standalone :
+  ExistsUnique
+    (fun (F : Nat → Nat → Nat) =>
+    And (forall (l : Nat), Eq (F (OfNat.ofNat 0) l) (OfNat.ofNat 0))
+      (And (forall (j : Nat), Eq (F j (OfNat.ofNat 0)) (OfNat.ofNat 0))
+        (And
+          (forall (l : Nat),
+          Eq (F (OfNat.ofNat 1) l) (ite (Eq l (OfNat.ofNat 1)) (OfNat.ofNat 1) (OfNat.ofNat 0)))
+          (And
+            (forall (j : Nat) (a._@._internal._hyg.0 : LE.le (OfNat.ofNat 1) j) (m : Nat),
+            LE.le (OfNat.ofNat 1) m → Eq
+              (HMul.hMul (Nat.cast m) (Nat.cast (F (HAdd.hAdd j (OfNat.ofNat 1)) m)))
+              (Finset.sum (Finset.Icc (OfNat.ofNat 1) j)
+                (fun (l : Nat) =>
+                Finset.sum (Finset.range (OfNat.ofNat 3))
+                  (fun (i : Nat) =>
+                  let n₂ : Int :=
+                    HMul.hMul (OfNat.ofNat 4) (Nat.cast (Nat.choose l (OfNat.ofNat 2)));
+                  let n₁ : Int :=
+                    HMul.hMul (HMul.hMul (OfNat.ofNat 2) (Nat.cast l))
+                      (HSub.hSub
+                        (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (Nat.cast j)) (OfNat.ofNat 1))
+                        (HMul.hMul (OfNat.ofNat 2) (Nat.cast l)));
+                  let n₀ : Int :=
+                    HSub.hSub
+                      (HSub.hSub
+                        (HAdd.hAdd
+                          (HSub.hSub
+                            (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (Nat.cast j)) (Nat.cast j))
+                            (Nat.cast j)) (OfNat.ofNat 1)) n₁) n₂;
+                  ite (Eq (HAdd.hAdd m i) (HAdd.hAdd l (OfNat.ofNat 1)))
+                    (HMul.hMul
+                      (ite (Eq i (OfNat.ofNat 0)) n₀ (ite (Eq i (OfNat.ofNat 1)) n₁ n₂))
+                      (Nat.cast (F j l))) (OfNat.ofNat 0)))))
+            (forall (k : Nat),
+            LE.le (OfNat.ofNat 8) k → Even k → Exists
+              (fun (f : Nat → Nat) =>
+              And
+                (forall (n : Nat),
+                IsGreatest
+                  (Set.ofPred
+                    (fun (m : Nat) =>
+                    Exists
+                      (fun (E : Finset (Finset (Fin n))) =>
+                      And
+                        (forall (e : Finset (Fin n)),
+                        Membership.mem E e → Eq (Finset.card e) (OfNat.ofNat 3))
+                        (And
+                          (forall (S : Finset (Finset (Fin n))),
+                          LE.le S E → Eq (Finset.card S) k → LE.le (HAdd.hAdd k (OfNat.ofNat 3))
+                            (Finset.card (Finset.biUnion S id))) (Eq (Finset.card E) m))))) (f n))
+                (let D : Nat :=
+                  Finset.sum (Finset.Icc (OfNat.ofNat 1) (HDiv.hDiv k (OfNat.ofNat 4)))
+                    (fun (j : Nat) => F j (OfNat.ofNat 1));
+                let L : Real :=
+                  ite (Not (Dvd.dvd (OfNat.ofNat 3) k)) (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 16))
+                    (ite (Eq (HMod.hMod k (OfNat.ofNat 12)) (OfNat.ofNat 6))
+                      (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 11))
+                      (HDiv.hDiv
+                        (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (Nat.cast D)) (OfNat.ofNat 1))
+                        (HAdd.hAdd (HMul.hMul (OfNat.ofNat 12) (Nat.cast D)) (OfNat.ofNat 4))));
+                And
+                  (Filter.Tendsto
+                    (fun (n : Nat) =>
+                    HDiv.hDiv (Nat.cast (f n)) (HPow.hPow (Nat.cast n) (OfNat.ofNat 2)))
+                    Filter.atTop (nhds L))
+                  (forall (ε : Real),
+                  LT.lt (OfNat.ofNat 0) ε → Exists
+                    (fun (N : Nat) =>
+                    And (LE.le (OfNat.ofNat 1) N)
+                      (forall (n : Nat),
+                      GE.ge n N → LT.lt
+                        (abs
+                          (HSub.hSub
+                            (HDiv.hDiv (Nat.cast (f n)) (HPow.hPow (Nat.cast n) (OfNat.ofNat 2)))
+                            L)) ε)))))))))) :=
+  _
+
+theorem BES.theorem11Paper :
+  ExistsUnique
+    (fun (F : Nat → Nat → Nat) =>
+    And (BES.Rec.Recurrence41 F)
+      (forall (k : Nat),
+      LE.le (OfNat.ofNat 8) k → Even k → Exists
+        (fun (f : Nat → Nat) =>
+        And
+          (forall (n : Nat),
+          IsGreatest
+            (Set.ofPred
+              (fun (m : Nat) =>
+              Exists
+                (fun (E : Finset (Finset (Fin n))) =>
+                And
+                  (forall (e : Finset (Fin n)),
+                  Membership.mem E e → Eq (Finset.card e) (OfNat.ofNat 3))
+                  (And
+                    (forall (S : Finset (Finset (Fin n))),
+                    LE.le S E → Eq (Finset.card S) k → LE.le (HAdd.hAdd k (OfNat.ofNat 3))
+                      (Finset.card (Finset.biUnion S id))) (Eq (Finset.card E) m))))) (f n))
+          (Filter.Tendsto
+            (fun (n : Nat) => HDiv.hDiv (Nat.cast (f n)) (HPow.hPow (Nat.cast n) (OfNat.ofNat 2)))
+            Filter.atTop
+            (nhds
+              (ite (Not (Dvd.dvd (OfNat.ofNat 3) k)) (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 16))
+                (ite (Eq (HMod.hMod k (OfNat.ofNat 12)) (OfNat.ofNat 6))
+                  (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 11))
+                  (let z : Nat :=
+                    Finset.sum (Finset.range (HDiv.hDiv k (OfNat.ofNat 4)))
+                      (fun (j : Nat) => F (HAdd.hAdd j (OfNat.ofNat 1)) (OfNat.ofNat 1));
+                  HDiv.hDiv (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (Nat.cast z)) (OfNat.ofNat 1))
+                    (HAdd.hAdd (HMul.hMul (OfNat.ofNat 12) (Nat.cast z)) (OfNat.ofNat 4)))))))))) :=
+  _
+
+theorem BES.theorem11Raw (k : Nat) (hk : LE.le (OfNat.ofNat 8) k) (e : Even k) :
+  Filter.Tendsto
+    (fun (n : Nat) =>
+    HDiv.hDiv (Nat.cast (BES.paperMax n k)) (HPow.hPow (Nat.cast n) (OfNat.ofNat 2))) Filter.atTop
+    (nhds
+      (ite (Not (Dvd.dvd (OfNat.ofNat 3) k)) (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 16))
+        (ite (Eq (HMod.hMod k (OfNat.ofNat 12)) (OfNat.ofNat 6))
+          (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 11))
+          (let z : Nat :=
+            Finset.sum (Finset.range (HDiv.hDiv k (OfNat.ofNat 4)))
+              (fun (j : Nat) => BES.Rec.f (HAdd.hAdd j (OfNat.ofNat 1)) (OfNat.ofNat 1));
+          HDiv.hDiv (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (Nat.cast z)) (OfNat.ofNat 1))
+            (HAdd.hAdd (HMul.hMul (OfNat.ofNat 12) (Nat.cast z)) (OfNat.ofNat 4)))))) :=
+  _
+
+theorem BES.Revision.alternateStandalone :
+  ExistsUnique
+    (fun (v : Nat → Prod Int Int) =>
+    And
+      (And (Eq (v (OfNat.ofNat 0)) (Prod.mk (OfNat.ofNat 1) (OfNat.ofNat 0)))
+        (forall (j : Nat),
+        LE.le (OfNat.ofNat 1) j → (let a : Nat → Int :=
+          fun (t : Nat) =>
+          let i : Nat := HSub.hSub j (HAdd.hAdd t (OfNat.ofNat 1));
+          HMul.hMul (HMul.hMul (HPow.hPow (Neg.neg (OfNat.ofNat 1)) t) (Prod.fst (v i)))
+            (Nat.cast
+              (Nat.choose
+                (HSub.hSub (HAdd.hAdd (HMul.hMul (HMul.hMul (OfNat.ofNat 2) i) i) (OfNat.ofNat 1))
+                  i) (HAdd.hAdd t (OfNat.ofNat 1))));
+        Eq (v j)
+          (Prod.mk
+            (Finset.sum (Finset.range j)
+              (fun (n._@.Init.Prelude.427477602._hygCtx._hyg.38 : Nat) =>
+              a n._@.Init.Prelude.427477602._hygCtx._hyg.38))
+            (Finset.sum (Finset.range j)
+              (fun (t : Nat) => HMul.hMul (HAdd.hAdd (Nat.cast t) (OfNat.ofNat 1)) (a t)))))))
+      (forall (k : Nat),
+      LE.le (OfNat.ofNat 8) k → Even k → Exists
+        (fun (f : Nat → Nat) =>
+        And
+          (forall (n : Nat),
+          IsGreatest
+            (Set.ofPred
+              (fun (m : Nat) =>
+              Exists
+                (fun (E : Finset (Finset (Fin n))) =>
+                And
+                  (forall (e : Finset (Fin n)),
+                  Membership.mem E e → Eq (Finset.card e) (OfNat.ofNat 3))
+                  (And
+                    (forall (S : Finset (Finset (Fin n))),
+                    LE.le S E → Eq (Finset.card S) k → LE.le (HAdd.hAdd k (OfNat.ofNat 3))
+                      (Finset.card (Finset.biUnion S id))) (Eq (Finset.card E) m))))) (f n))
+          (let z : Int :=
+            Finset.sum (Finset.range (HDiv.hDiv k (OfNat.ofNat 4)))
+              (fun (j : Nat) => Prod.snd (v (HAdd.hAdd j (OfNat.ofNat 1))));
+          let L : Real :=
+            ite (Not (Dvd.dvd (OfNat.ofNat 3) k)) (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 16))
+              (ite (Eq (HMod.hMod k (OfNat.ofNat 12)) (OfNat.ofNat 6))
+                (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 11))
+                (HDiv.hDiv (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (Int.cast z)) (OfNat.ofNat 1))
+                  (HAdd.hAdd (HMul.hMul (OfNat.ofNat 12) (Int.cast z)) (OfNat.ofNat 4))));
+          And
+            (Filter.Tendsto
+              (fun (n : Nat) => HDiv.hDiv (Nat.cast (f n)) (HPow.hPow (Nat.cast n) (OfNat.ofNat 2)))
+              Filter.atTop (nhds L))
+            (forall (ε : Real),
+            LT.lt (OfNat.ofNat 0) ε → Exists
+              (fun (N : Nat) =>
+              And (LE.le (OfNat.ofNat 1) N)
+                (forall (n : Nat),
+                GE.ge n N → LT.lt
+                  (abs
+                    (HSub.hSub (HDiv.hDiv (Nat.cast (f n)) (HPow.hPow (Nat.cast n) (OfNat.ofNat 2)))
+                      L)) ε))))))) :=
+  _
+
+theorem BES.Templates.allFacts :
+  forall {k : Nat},
+  LE.le (OfNat.ofNat 2) k → And
+    (Filter.Tendsto (BES.density k) Filter.atTop
+      (nhds
+        (ite (Not (Dvd.dvd (OfNat.ofNat 2) k)) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 5))
+          (ite (Eq k (OfNat.ofNat 2)) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 6))
+            (ite (Eq k (OfNat.ofNat 4)) (HDiv.hDiv (OfNat.ofNat 7) (OfNat.ofNat 36))
+              (ite (Eq k (OfNat.ofNat 6)) (HDiv.hDiv (OfNat.ofNat 61) (OfNat.ofNat 330))
+                (BES.answer k)))))))
+    (And (IsLUB (BES.Templates.ratios k) (BES.piBES k))
+      (And
+        (Iff (Membership.mem (BES.Templates.ratios k) (BES.piBES k))
+          (Or (Eq k (OfNat.ofNat 2))
+            (Or (Eq k (OfNat.ofNat 3))
+              (Or (Eq k (OfNat.ofNat 4))
+                (Or (Eq k (OfNat.ofNat 6)) (Dvd.dvd (OfNat.ofNat 12) k))))))
+        (And
+          (forall (e p : Nat),
+          BES.Templates.feasible k e p → Not
+              (Or (Eq k (OfNat.ofNat 2))
+                (Or (Eq k (OfNat.ofNat 3))
+                  (Or (Eq k (OfNat.ofNat 4))
+                    (Or (Eq k (OfNat.ofNat 6)) (Dvd.dvd (OfNat.ofNat 12) k))))) →
+          And
+            (LE.le
+              (HDiv.hDiv (OfNat.ofNat 1)
+                (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (Nat.cast (BES.Templates.factor k)))
+                  (Nat.cast p)))
+              (HSub.hSub (BES.piBES k)
+                (HDiv.hDiv (Nat.cast e) (HMul.hMul (OfNat.ofNat 2) (Nat.cast p)))))
+            (LE.le
+              (HDiv.hDiv (BES.piBES k)
+                (HAdd.hAdd (HMul.hMul (Nat.cast (BES.Templates.factor k)) (Nat.cast e))
+                  (OfNat.ofNat 1)))
+              (HSub.hSub (BES.piBES k)
+                (HDiv.hDiv (Nat.cast e) (HMul.hMul (OfNat.ofNat 2) (Nat.cast p))))))
+          (And
+            (forall (E P : Nat → Nat),
+            (forall (i : Nat), BES.Templates.feasible k (E i) (P i)) → Not
+                (Or (Eq k (OfNat.ofNat 2))
+                  (Or (Eq k (OfNat.ofNat 3))
+                    (Or (Eq k (OfNat.ofNat 4))
+                      (Or (Eq k (OfNat.ofNat 6)) (Dvd.dvd (OfNat.ofNat 12) k))))) →
+            Filter.Tendsto
+                (fun (i : Nat) =>
+                HDiv.hDiv (Nat.cast (E i)) (HMul.hMul (OfNat.ofNat 2) (Nat.cast (P i))))
+                Filter.atTop (nhds (BES.piBES k)) →
+            Filter.Tendsto E Filter.atTop Filter.atTop)
+            (forall (e p : Nat),
+            Iff (BES.Templates.optimum k e p)
+              (And
+                (Or (Eq k (OfNat.ofNat 2))
+                  (Or (Eq k (OfNat.ofNat 3))
+                    (Or (Eq k (OfNat.ofNat 4))
+                      (Or (Eq k (OfNat.ofNat 6)) (Dvd.dvd (OfNat.ofNat 12) k)))))
+                (Exists
+                  (fun (t : Nat) =>
+                  And (LE.le (OfNat.ofNat 1) t)
+                    (And (Eq e (HMul.hMul t (Prod.fst (BES.Templates.counts k))))
+                      (Eq p (HMul.hMul t (Prod.snd (BES.Templates.counts k))))))))))))) :=
+  _
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 49670 declarations with no errors
+
+real	3m25.713s
+user	3m14.203s
+sys	0m10.036s
+Nanoda PASS
+REPLAY PASS

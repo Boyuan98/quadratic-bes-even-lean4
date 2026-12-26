@@ -1,0 +1,43 @@
+original EvenBES.tex source SHA-256 a952168e47ad804a2863d8598f16dec07c08ebe7ff4f87053d0c17811a7d7b17
+original EvenBES(1).pdf supplied PDF SHA-256 d31b34a80f2df4fad83451afe83c8e3f4115ad68bc1ca337116c13d488ddec2c
+Pages 40 in both PDFs. Comparison ignores whitespace.
+Page 37 of original: same text after normalizing line breaks in witnesses.
+All pages match.
+Point  1  EvenBES  line 2625  page 38  y = 556.3 pt
+Point  2  EvenBES  line 1827  page 27  y = 450.4 pt
+Point  2  EvenBES  line 1834  page 27  y = 508.2 pt
+Point  2  EvenBES  line 2638  page 38  y = 667.1 pt
+Point  2  EvenBES  line 2657  page 39  y = 140.6 pt
+Point  3  EvenBES  line 2533  page 37  y = 376.9 pt
+Point  4  EvenBES  line 2586  page 38  y = 179.2 pt
+Point  5  EvenBES  line 2382  page 35  y = 386.2 pt
+Point  6  EvenBES  line 1829  page 27  y = 464.9 pt
+Point  7  EvenBES  line 1864  page 28  y = 137.7 pt
+Point  8  EvenBES  line 1970  page 29  y = 482.8 pt
+Point  8  EvenBES  line 2006  page 30  y = 111.7 pt
+Point  9  EvenBES  line 2122  page 31  y = 492.6 pt
+Point 10  EvenBES  line 2360  page 35  y = 169.5 pt
+Point 11  EvenBES  line 2675  page 39  y = 277.6 pt
+revision EvenBES-Revised.tex source SHA-256 495d7d4e17fc6b420ee53da5e60cd0f9efc0e35ad01b5618f3a0ed7ef8ec770b
+revision EvenBES-Revised.pdf supplied PDF SHA-256 541a5e89e9ce4dd8d1e7ee4888b27ba704e53d288d21ea37c665ef1cf5acdcfd
+Pages 31 in both PDFs. Comparison ignores whitespace.
+All pages match.
+Point  1  EvenBES-Revised  line 1705  page 22  y = 242.2 pt
+Point  2  EvenBES-Revised  line 1805  page 23  y = 410.8 pt
+Point  2  EvenBES-Revised  line 1850  page 23  y = 754.6 pt
+Point  3  EvenBES-Revised  line 2249  page 28  y = 497.3 pt
+Point  3  EvenBES-Revised  line 2300  page 29  y = 251.4 pt
+Point  4  EvenBES-Revised  line 1702  page 22  y = 219.9 pt
+Point  4  EvenBES-Revised  line 1705  page 22  y = 242.2 pt
+Point  5  EvenBES-Revised  line 2162  page 27  y = 492.5 pt
+Point  5  EvenBES-Revised  line 2264  page 28  y = 619.2 pt
+Point  5  EvenBES-Revised  line 2413  page 30  y = 426.8 pt
+Point  6  EvenBES-Revised  line 1861  page 24  y = 137.5 pt
+Point  7  EvenBES-Revised  line 1904  page 24  y = 503.2 pt
+Point  8  EvenBES-Revised  line 1168  page 15  y = 455.6 pt
+Point  8  EvenBES-Revised  line 1217  page 16  y = 166.0 pt
+Point  8  EvenBES-Revised  line 1225  page 16  y = 251.8 pt
+Point  9  EvenBES-Revised  line 2052  page 26  y = 275.5 pt
+Point 10  EvenBES-Revised  line 2228  page 28  y = 328.0 pt
+Point 11  EvenBES-Revised  line 1904  page 24  y = 503.2 pt
+33 SyncTeX references checked for 11 review items. PASS

@@ -1,0 +1,47 @@
+{
+  "use_stdin": true,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "print_success_message": true,
+  "pp_to_stdout": true,
+  "pp_declars": [
+    "BES.theorem11Standalone",
+    "Independent.vertexTest",
+    "Independent.sizes",
+    "Independent.counts",
+    "Independent.total",
+    "Independent.conclusions",
+    "Independent.verified",
+    "BES.Revision.alternateStandalone",
+    "Independent.places",
+    "Independent.signed",
+    "Independent.revised",
+    "Independent.revisedVerified",
+    "BES.Templates.allFacts",
+    "Independent.admissible",
+    "Independent.required",
+    "Independent.possible",
+    "Independent.values",
+    "Independent.limitValue",
+    "Independent.primitive",
+    "Independent.factor",
+    "Independent.finiteTemplates",
+    "Independent.templatesVerified",
+    "Inversion.totalOver",
+    "Inversion.overMoments",
+    "Inversion.recover",
+    "Inversion.totalStep",
+    "Inversion.sameColumns",
+    "Inversion.originalTable"
+  ],
+  "pp_options": {
+    "proofs": false,
+    "width": 100
+  }
+}

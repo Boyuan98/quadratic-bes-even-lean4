@@ -1,0 +1,8 @@
+Frozen files 299 including full proof certificate and independent specifications.
+Frozen manifest 35caaae03f080b4656b72005b0a911d394b8e9c0d1b901517e74c6e1e0b502c2
+Frozen recheck.sh 3c9fde9da3f71f5898348a510ae171f4854fb6ee0b01b56dd287ec851a5d5043
+Paper imports 201 local modules including itself.
+Revision imports 235 local modules including itself.
+TemplateAll imports 248 local modules including itself.
+Original modules, independent imports and separate proof trees PASS
+FREEZE PASS

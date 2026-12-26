@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EvenBES · 十一项审读意见</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.7 system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:#14293f;background:#fff}
+main,section,nav{width:min(930px,92%);margin:auto}
+header{background:#152f43;color:#fff}
+section{padding:25px 0}
+header p{color:#e2eef4}
+p{margin:7px 0}
+h1,h2{margin:0;line-height:1.47}h1{font-size:clamp(24px,4.1vw,31px)}h2{font-size:clamp(19px,3vw,22px)}
+a{color:#006668;text-underline-offset:.18em}
+header a{color:#a7eee2}
+.in{display:flex;gap:5px 20px;flex-wrap:wrap;align-items:baseline}
+.bar{background:#f3f7fa;border-bottom:1px solid #c4d7de;position:sticky;top:0}
+nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 0}
+nav a{display:block;padding:4px 11px;background:#fff;border:1px solid #c1d7de;text-decoration:none;border-radius:4px;font:600 15px/1.5 system-ui}
+nav a:hover,nav a:focus-visible{background:#006568;color:#fff}
+article{padding:20px 0 25px;border-bottom:1px solid #c4d7de;scroll-margin-top:58px}
+article:target h2{color:#006668}
+.label{font-size:14px;color:#844117;font-weight:650;margin:0 0 4px}
+dl{display:grid;grid-template-columns:5.1em minmax(0,1fr);gap:8px;margin:14px 0;font-size:15px;line-height:1.55}
+dt{font-weight:600;color:#475e73}
+dd{margin:0;overflow-wrap:anywhere}
+code,pre{font:14px/1.6 "DejaVu Sans Mono",Consolas,monospace}
+details{background:#f5f8f9}
+summary{cursor:pointer;color:#13506b;padding:7px 11px;font-size:14px}
+pre{background:#f4f6f8;padding:10px 0;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.texline{display:grid;grid-template-columns:4.4em minmax(0,1fr);padding:2px 12px 2px 0}
+.texline b{font-weight:400;user-select:none;text-align:right;padding-right:1em;color:#486174}
+.focus{background:#d3eee7;color:#063634}
+footer{margin:20px 0;color:#475e73;font-size:14px}
+@media(max-width:650px){.bar{position:static}nav{gap:6px}nav a{padding:3px 8px}dl{grid-template-columns:4.4em minmax(0,1fr);font-size:14px}.in{gap:5px 14px}article{scroll-margin-top:4px}code,pre{font-size:12px}section{padding:18px 0}}
+@media print{header,header p,header a{background:#fff;color:black}.bar,details{display:none}article{break-inside:avoid}}
+</style></head>
+<body>
+<header><section><h1>EvenBES　十一项审读意见</h1>
+<p>按合作者备忘录顺序排列。点击修订稿页码查看英文证明，展开下方原文核对行号。声明链接显示实际 Lean 类型和公理。只核算数字的引理需结合对应的结构证明阅读。</p>
+<p class="in"><a href="START.html">阅读首页</a><a href="Weights.zh.html">权重导读</a><a href="claims.html">论文与证明对照</a><a href="EvenBES-Revision-Notes-zh.pdf#page=5">逐项答复</a><a href="logs/coordinates.tsv">页码与行号</a><a href="replies.tsv">对照表</a><a href="logs/lines.log">定位日志</a></p>
+</section></header>
+<div class="bar"><nav aria-label="按序号跳转"><a href="#point1">01</a><a href="#point2">02</a><a href="#point3">03</a><a href="#point4">04</a><a href="#point5">05</a><a href="#point6">06</a><a href="#point7">07</a><a href="#point8">08</a><a href="#point9">09</a><a href="#point10">10</a><a href="#point11">11</a></nav></div>
+<main><article id="point1">
+    <p class="label">意见 01　·　收到的原稿已是 24</p>
+    <h2>四边块的 19 与 24</h2>
+    <p>四个五边见证先给出 4 + 4 × 5 = 24。保留这四份，再加一份五边见证和一份七边见证，才得到包含它的 36 边集。</p>
+    <dl>
+      <dt>原稿定位</dt><dd>第 38 页 · 2625 行</dd>
+      <dt>修订稿</dt><dd class="in"><a href="EvenBES-Revised.pdf#page=22">第 22 页 · 1705 行</a></dd>
+      <dt>说明</dt><dd class="in"><a href="EvenBES-Revision-Notes-zh.pdf#page=5">中文答复第 5 页</a><a href="claims.html#t8.3">论文第 8.3 项</a></dd>
+      <dt>Lean</dt><dd class="in"><a class="lean" href="logs/index.html#BES.Revision.Blocks.fiveAtEach"><code>Blocks.fiveAtEach</code></a><a class="lean" href="logs/index.html#BES.Revision.Blocks.limit57"><code>Blocks.limit57</code></a><a class="lean" href="logs/index.html#BES.Revision.Blocks.fourBlock"><code>Blocks.fourBlock</code></a></dd>
+    </dl>
+    <details><summary>查看修订稿 TeX 原文</summary><pre><span class="texline"><b>1699</b><span>pairwise edge-disjoint by Section~\ref{sec:pairs}, since</span></span><span class="texline"><b>1700</b><span>$6+5+7\le K$. They are also disjoint in edges from all blocks.</span></span><span class="texline"><b>1701</b><span>Each meets the original $A$ or $B$ in at least a pair. This</span></span><span class="texline"><b>1702</b><span>suffices even if a long pair of $B$ is itself a contact pair.</span></span><span class="texline"><b>1703</b><span>Join the witnesses in order. We reach</span></span><span class="texline"><b>1704</b><span>\[</span></span><span class="texline focus"><b>1705</b><span> 4+4\cdot5=24\quad\text{or}\quad 6+2\cdot4+2\cdot5=24,</span></span><span class="texline"><b>1706</b><span> \qquad\text{then}\qquad 24+5+7=36.</span></span><span class="texline"><b>1707</b><span>\]</span></span><span class="texline"><b>1708</b><span>For $K=24$ or $36$ we reach the forbidden size, and for $K&gt;36$</span></span><span class="texline"><b>1709</b><span>we obtain the excluded nested sets.</span></span></pre></details>
+    </article>
+<article id="point2">
+    <p class="label">意见 02　·　采纳，补明可能的两边见证</p>
+    <h2>配对四边块只有一次付费接触</h2>
+    <p>4 + 4 + 3 + 1 只排除对端的单边见证。只有一次接触时仍要比较全额和四次分摊。两行相应上界为 68 和 350，另计相邻块的分摊。</p>
+    <dl>
+      <dt>原稿定位</dt><dd>第 27 页 · 1827 行　第 27 页 · 1834 行　第 38 页 · 2638 行　第 39 页 · 2657 行</dd>
+      <dt>修订稿</dt><dd class="in"><a href="EvenBES-Revised.pdf#page=23">第 23 页 · 1805 行</a><a href="EvenBES-Revised.pdf#page=23">第 23 页 · 1850 行</a></dd>
+      <dt>说明</dt><dd class="in"><a href="EvenBES-Revision-Notes-zh.pdf#page=5">中文答复第 5 页</a><a href="claims.html#t8.3">论文第 8.3 项</a></dd>
+      <dt>Lean</dt><dd class="in"><a class="lean" href="logs/index.html#BES.Revision.Boundary.singleContact"><code>Boundary.singleContact</code></a><a class="lean" href="logs/index.html#BES.Revision.Return.restrictions"><code>Return.restrictions</code></a><a class="lean" href="logs/index.html#BES.Revision.Return.fourBudgetI"><code>Return.fourBudgetI</code></a><a class="lean" href="logs/index.html#BES.Revision.Return.fourBudgetII"><code>Return.fourBudgetII</code></a></dd>
+    </dl>
+    <details><summary>查看修订稿 TeX 原文</summary><pre><span class="texline"><b>1803</b><span>In particular, if no pair of $A$ is covered in $L$ or in an</span></span><span class="texline"><b>1804</b><span>opposite six-edge block, the bound improves to</span></span><span class="texline focus"><b>1805</b><span>$\max\{N,4a\}$. The term $N$ is needed for $b=1$, when the</span></span><span class="texline"><b>1806</b><span>opposite block may still supply a two-edge witness. For $b\ge2$</span></span><span class="texline"><b>1807</b><span>we have $y=0$.</span></span></pre><pre><span class="texline"><b>1846</b><span>Suppose first there is just one three-edge charge. Its cost,</span></span><span class="texline"><b>1847</b><span>including any transfer, is at most $2\rho=(28,150)$. Thus if</span></span><span class="texline"><b>1848</b><span>$A$ is paired, the cost is at most</span></span><span class="texline"><b>1849</b><span>$2\rho+\max\{N,4(10,50)\}=(68,350)$. The maximum includes</span></span><span class="texline focus"><b>1850</b><span>the full payment when $b=y=1$. If $A$ is isolated with</span></span><span class="texline"><b>1851</b><span>$b\le2$, it is at most $2\rho+2N=(90,450)$.</span></span></pre></details>
+    </article>
+<article id="point3">
+    <p class="label">意见 03　·　采纳，统一处理大小不同的根</p>
+    <h2>简单组与另一根的请求</h2>
+    <p>只要一个缺对在四边块内，就可以先接上两个缺对共同的三边见证，再沿发生重合的缺对接上另一根的五边见证。这样也处理了额外请求。</p>
+    <dl>
+      <dt>原稿定位</dt><dd>第 37 页 · 2533 行</dd>
+      <dt>修订稿</dt><dd class="in"><a href="EvenBES-Revised.pdf#page=28">第 28 页 · 2249 行</a><a href="EvenBES-Revised.pdf#page=29">第 29 页 · 2300 行</a></dd>
+      <dt>说明</dt><dd class="in"><a href="EvenBES-Revision-Notes-zh.pdf#page=5">中文答复第 5 页</a><a href="claims.html#t10.3">论文第 10.3 项</a></dd>
+      <dt>Lean</dt><dd class="in"><a class="lean" href="logs/index.html#BES.Revision.Paths.simpleFive"><code>Paths.simpleFive</code></a><a class="lean" href="logs/index.html#BES.Revision.Sparse.noFiveOnEither"><code>Sparse.noFiveOnEither</code></a><a class="lean" href="logs/index.html#BES.Revision.Sparse.lateNotGap"><code>Sparse.lateNotGap</code></a></dd>
+    </dl>
+    <details><summary>查看修订稿 TeX 原文</summary><pre><span class="texline focus"><b>2249</b><span>Let $q\ge7$. Suppose the pair is covered by an edge outside the</span></span><span class="texline"><b>2250</b><span>root and all components used so far at this root, lies on a</span></span><span class="texline"><b>2251</b><span>three-edge component, or was requested at another root at size</span></span><span class="texline"><b>2252</b><span>$j\le q$. In each case take the</span></span><span class="texline"><b>2253</b><span>corresponding odd witness of size $j$, where $j=1$ or $3$ in</span></span><span class="texline"><b>2254</b><span>the first two cases. It is disjoint in edges from the entire</span></span><span class="texline"><b>2255</b><span>copy used for the extensions above. At $q=7$ and $j\le5$, extend the</span></span><span class="texline"><b>2256</b><span>first witness to $12-j$ and join the second to it. If $q=j=7$,</span></span></pre><pre><span class="texline"><b>2294</b><span>Lemma~\ref{lem:distinct} the only remaining coincidence is</span></span><span class="texline"><b>2295</b><span>between a gap of a simple group and an unfilled request of size</span></span><span class="texline"><b>2296</b><span>five. If either gap of this group belongs to a four-edge block,</span></span><span class="texline"><b>2297</b><span>this coincidence is impossible. Join to the block the common</span></span><span class="texline"><b>2298</b><span>three-edge witness of the gaps, then the five-edge witness along</span></span><span class="texline"><b>2299</b><span>the coincident pair. The latter is at a different root and all</span></span><span class="texline focus"><b>2300</b><span>three families are edge-disjoint, contradicting $4+3+5=12$.</span></span><span class="texline"><b>2301</b><span>Otherwise each gap receives $75$ and $75+30\le150$. In</span></span><span class="texline"><b>2302</b><span>particular this check includes the extra request and does not</span></span><span class="texline"><b>2303</b><span>depend on how far the other copy grows. The support assertion</span></span><span class="texline"><b>2304</b><span>follows from $q\le K/2-1$.</span></span></pre></details>
+    </article>
+<article id="point4">
+    <p class="label">意见 04　·　采纳，两次不同接触已足够</p>
+    <h2>六边块的长点对恰为接触点对</h2>
+    <p>相交的点对可以重复。关键是所选四边块及长见证两两边不交，而且各自与六边块至少交两点。</p>
+    <dl>
+      <dt>原稿定位</dt><dd>第 38 页 · 2586 行</dd>
+      <dt>修订稿</dt><dd class="in"><a href="EvenBES-Revised.pdf#page=22">第 22 页 · 1702 行</a><a href="EvenBES-Revised.pdf#page=22">第 22 页 · 1705 行</a></dd>
+      <dt>说明</dt><dd class="in"><a href="EvenBES-Revision-Notes-zh.pdf#page=5">中文答复第 5 页</a><a href="claims.html#t8.3">论文第 8.3 项</a></dd>
+      <dt>Lean</dt><dd class="in"><a class="lean" href="logs/index.html#BES.Revision.Paths.sharedContact"><code>Paths.sharedContact</code></a><a class="lean" href="logs/index.html#BES.Revision.Blocks.limit57"><code>Blocks.limit57</code></a><a class="lean" href="logs/index.html#BES.Revision.Blocks.sixBlock"><code>Blocks.sixBlock</code></a></dd>
+    </dl>
+    <details><summary>查看修订稿 TeX 原文</summary><pre><span class="texline"><b>1696</b><span>Suppose there are six or four long pairs, respectively. Take a</span></span><span class="texline"><b>1697</b><span>five-edge witness for each of them except the last, for which we</span></span><span class="texline"><b>1698</b><span>take a seven-edge witness. These witnesses lie in $L$ and are</span></span><span class="texline"><b>1699</b><span>pairwise edge-disjoint by Section~\ref{sec:pairs}, since</span></span><span class="texline"><b>1700</b><span>$6+5+7\le K$. They are also disjoint in edges from all blocks.</span></span><span class="texline"><b>1701</b><span>Each meets the original $A$ or $B$ in at least a pair. This</span></span><span class="texline focus"><b>1702</b><span>suffices even if a long pair of $B$ is itself a contact pair.</span></span><span class="texline"><b>1703</b><span>Join the witnesses in order. We reach</span></span><span class="texline"><b>1704</b><span>\[</span></span><span class="texline focus"><b>1705</b><span> 4+4\cdot5=24\quad\text{or}\quad 6+2\cdot4+2\cdot5=24,</span></span><span class="texline"><b>1706</b><span> \qquad\text{then}\qquad 24+5+7=36.</span></span><span class="texline"><b>1707</b><span>\]</span></span><span class="texline"><b>1708</b><span>For $K=24$ or $36$ we reach the forbidden size, and for $K&gt;36$</span></span><span class="texline"><b>1709</b><span>we obtain the excluded nested sets.</span></span></pre></details>
+    </article>
+<article id="point5">
+    <p class="label">意见 05　·　采纳问题，修正建议的上界</p>
+    <h2>大小至少九的请求和奇偶性</h2>
+    <p>K = 48，q = j = 23 时，2q + j + 8 = 77。须先把目标截到 T = min(K, 2s + 8)，再减去固定奇数部分 u，才能保证奇数端点不超过 K − 1。第 11 节还需 u 大于 q 的一种情形，即 q = 9 且 u = 11，仍有 q + u = 20 ≤ K − 2。</p>
+    <dl>
+      <dt>原稿定位</dt><dd>第 35 页 · 2382 行</dd>
+      <dt>修订稿</dt><dd class="in"><a href="EvenBES-Revised.pdf#page=27">第 27 页 · 2162 行</a><a href="EvenBES-Revised.pdf#page=28">第 28 页 · 2264 行</a><a href="EvenBES-Revised.pdf#page=30">第 30 页 · 2413 行</a></dd>
+      <dt>说明</dt><dd class="in"><a href="EvenBES-Revision-Notes-zh.pdf#page=5">中文答复第 5 页</a><a href="claims.html#t10.2">论文第 10.2 项</a></dd>
+      <dt>Lean</dt><dd class="in"><a class="lean" href="logs/index.html#BES.Revision.Paths.capNeeded"><code>Paths.capNeeded</code></a><a class="lean" href="logs/index.html#BES.Revision.Paths.endpoints"><code>Paths.endpoints</code></a><a class="lean" href="logs/index.html#BES.Revision.Paths.noOverlap"><code>Paths.noOverlap</code></a><a class="lean" href="logs/index.html#BES.Revision.Sparse.fixedOffset"><code>Sparse.fixedOffset</code></a></dd>
+    </dl>
+    <details><summary>查看修订稿 TeX 原文</summary><pre><span class="texline"><b>2159</b><span>For the second assertion put $s=q+u$ and $T=\min\{K,2s+8\}$.</span></span><span class="texline"><b>2160</b><span>As $K\ge24$, we have $s\le K-2$. The integer $T-u$ is odd and</span></span><span class="texline"><b>2161</b><span>\[</span></span><span class="texline focus"><b>2162</b><span> q\le T-u\le K-1,\qquad T-u\le2q+u+8\le4q+25.</span></span><span class="texline"><b>2163</b><span>\]</span></span><span class="texline"><b>2164</b><span>We therefore reach $T-u$ exactly in steps of two. Joining the</span></span><span class="texline"><b>2165</b><span>fixed set at each step would give the forbidden sequence from</span></span><span class="texline"><b>2166</b><span>$s$ through $T$.</span></span><span class="texline"><b>2167</b><span>\end{proof}</span></span></pre><pre><span class="texline"><b>2263</b><span>For $q\ge9$ keep the second witness fixed. Since</span></span><span class="texline focus"><b>2264</b><span>$s=q+j\le2q\le K-2$, Lemma~\ref{lem:even-path} with $u=j$</span></span><span class="texline"><b>2265</b><span>applies. The first witness can reach $\min\{K,2s+8\}-j$,</span></span><span class="texline"><b>2266</b><span>contrary to that lemma.</span></span></pre><pre><span class="texline"><b>2412</b><span>If $q\ge9$, the block and the fixed witness form a tight set of</span></span><span class="texline focus"><b>2413</b><span>odd size $u=b+j\le11$. It meets the first witness in the pair</span></span><span class="texline"><b>2414</b><span>$p$. This contradicts Lemma~\ref{lem:even-path} applied to $G$.</span></span></pre></details>
+    </article>
+<article id="point6">
+    <p class="label">意见 06　·　确认原等号</p>
+    <h2>孤立四边块的一个可延伸缺对</h2>
+    <p>无长点对费用时每次分摊至多为 10。由 26 + 31 + 4 × 10 = 97 得到第一行界。第二行还需排除一个单边费用与至少三个部分接触并存。</p>
+    <dl>
+      <dt>原稿定位</dt><dd>第 27 页 · 1829 行</dd>
+      <dt>修订稿</dt><dd class="in"><a href="EvenBES-Revised.pdf#page=24">第 24 页 · 1861 行</a></dd>
+      <dt>说明</dt><dd class="in"><a href="EvenBES-Revision-Notes-zh.pdf#page=6">中文答复第 6 页</a><a href="claims.html#t8.3">论文第 8.3 项</a></dd>
+      <dt>Lean</dt><dd class="in"><a class="lean" href="logs/index.html#BES.Revision.Boundary.firstRows"><code>Boundary.firstRows</code></a><a class="lean" href="logs/index.html#BES.Revision.Blocks.threeContacts"><code>Blocks.threeContacts</code></a><a class="lean" href="logs/index.html#BES.Revision.Return.fourBudgetI"><code>Return.fourBudgetI</code></a><a class="lean" href="logs/index.html#BES.Revision.Return.fourBudgetII"><code>Return.fourBudgetII</code></a></dd>
+    </dl>
+    <details><summary>查看修订稿 TeX 原文</summary><pre><span class="texline"><b>1855</b><span>\[</span></span><span class="texline"><b>1856</b><span> \rho(z+1)+N+(4-z)(10,50)\le(89,450),</span></span><span class="texline"><b>1857</b><span>\]</span></span><span class="texline"><b>1858</b><span>since $z\le1$ and $t\le1$. For a mark of $T$ we use its</span></span><span class="texline"><b>1859</b><span>cost $1\le14$ in case I. There is no such charge in case II.</span></span><span class="texline"><b>1860</b><span>For an extendible gap in case I the</span></span><span class="texline focus"><b>1861</b><span>bound is $26+31+4\cdot10=97$. In case II we need</span></span><span class="texline"><b>1862</b><span>$150+150(s+y)+50x\le450$. Since $x+y\le4$ and $s+y\le1$,</span></span><span class="texline"><b>1863</b><span>only $s=1$, $x=4$ could fail. In fact $s=1$ rules out $x\ge3$.</span></span><span class="texline"><b>1864</b><span>Choose one of these partial payments. Its six-edge block has at</span></span><span class="texline"><b>1865</b><span>least three contacts, so we can join $A$ and two other four-edge</span></span><span class="texline"><b>1866</b><span>blocks to it. Add the five-edge witness of the gap and the shadow</span></span><span class="texline"><b>1867</b><span>edge counted by $s$. Both lie in $L$ and they are edge-disjoint by</span></span><span class="texline"><b>1868</b><span>Section~\ref{sec:pairs} applied at $A$, since the gap is outside</span></span></pre></details>
+    </article>
+<article id="point7">
+    <p class="label">意见 07　·　确认原等号</p>
+    <h2>孤立四边块的多笔三边费用</h2>
+    <p>两个转移若恰好给出同一条覆盖边，该边的三个点已经出现。这样十一条边所占顶点过少。由此得到 y + t + s ≤ 1，再用 15 + 13 × 4 + 30 = 97。</p>
+    <dl>
+      <dt>原稿定位</dt><dd>第 28 页 · 1864 行</dd>
+      <dt>修订稿</dt><dd class="in"><a href="EvenBES-Revised.pdf#page=24">第 24 页 · 1904 行</a></dd>
+      <dt>说明</dt><dd class="in"><a href="EvenBES-Revision-Notes-zh.pdf#page=6">中文答复第 6 页</a><a href="claims.html#t8.3">论文第 8.3 项</a></dd>
+      <dt>Lean</dt><dd class="in"><a class="lean" href="logs/index.html#BES.Revision.Return.manyCount"><code>Return.manyCount</code></a><a class="lean" href="logs/index.html#BES.Revision.Boundary.firstRows"><code>Boundary.firstRows</code></a><a class="lean" href="logs/index.html#BES.Revision.Return.fourBudgetI"><code>Return.fourBudgetI</code></a></dd>
+    </dl>
+    <details><summary>查看修订稿 TeX 原文</summary><pre><span class="texline"><b>1898</b><span>Put $\eta=(1,0)$. The number of marks of $T$ assigned to $A$</span></span><span class="texline"><b>1899</b><span>is at most $15-z-x-y-s$, since the indicated pairs are distinct.</span></span><span class="texline"><b>1900</b><span>The cost is at most</span></span><span class="texline"><b>1901</b><span>\[</span></span><span class="texline"><b>1902</b><span>\begin{aligned}</span></span><span class="texline"><b>1903</b><span> &amp;\eta(15-z-x-y-s)+\rho(z+t)+(10,50)x+N(y+s)\\</span></span><span class="texline focus"><b>1904</b><span> &amp;\quad\le15\eta+4(\rho-\eta)+(N-\eta)=(97,450).</span></span><span class="texline"><b>1905</b><span>\end{aligned}</span></span><span class="texline"><b>1906</b><span>\]</span></span><span class="texline"><b>1907</b><span>Here $x+z\le4$, $(10,50)\le\rho$ and $\rho\le N-\eta$.</span></span><span class="texline"><b>1908</b><span>For a paired block the last term is absent, giving $(67,300)$.</span></span><span class="texline"><b>1909</b><span>This proves all the required bounds.</span></span><span class="texline"><b>1910</b><span>\end{proof}</span></span></pre></details>
+    </article>
+<article id="point8">
+    <p class="label">意见 08　·　确认原等号</p>
+    <h2>特殊选择的下端点</h2>
+    <p>a = 2 时，下端点 3/2 等于 (a + 1)/2。两项一组可以选出 3 或 4，落单的一项取 2。</p>
+    <dl>
+      <dt>原稿定位</dt><dd>第 29 页 · 1970 行　第 30 页 · 2006 行</dd>
+      <dt>修订稿</dt><dd class="in"><a href="EvenBES-Revised.pdf#page=15">第 15 页 · 1168 行</a><a href="EvenBES-Revised.pdf#page=16">第 16 页 · 1217 行</a><a href="EvenBES-Revised.pdf#page=16">第 16 页 · 1225 行</a></dd>
+      <dt>说明</dt><dd class="in"><a href="EvenBES-Revision-Notes-zh.pdf#page=6">中文答复第 6 页</a><a href="claims.html#t6.3">论文第 6.3 项</a></dd>
+      <dt>Lean</dt><dd class="in"><a class="lean" href="logs/index.html#BES.Revision.Boundary.halfAndMargins"><code>Boundary.halfAndMargins</code></a><a class="lean" href="logs/index.html#BES.Revision.Restore.overlapBound"><code>Restore.overlapBound</code></a><a class="lean" href="logs/index.html#BES.Revision.Restore.overlap63"><code>Restore.overlap63</code></a></dd>
+    </dl>
+    <details><summary>查看修订稿 TeX 原文</summary><pre><span class="texline"><b>1162</b><span>\[</span></span><span class="texline"><b>1163</b><span> B_4\subseteq B_5\cap B_6,\qquad</span></span><span class="texline"><b>1164</b><span> B_5\cup B_6\subseteq B_7\subset\cdots\subset B_a.</span></span><span class="texline"><b>1165</b><span>\]</span></span><span class="texline"><b>1166</b><span>Take $X=V(B_4)$ if $h(a)\le6$ and $X=V(B_{h(a)})$ otherwise.</span></span><span class="texline"><b>1167</b><span>We do not require $B_5\subseteq B_6$.</span></span><span class="texline focus"><b>1168</b><span>\item For $d=12$ we also allow $B_{3/2}\subset B_2$ at $a=2$,</span></span><span class="texline"><b>1169</b><span>with $X=V(B_{3/2})$. These sets have 18 and 24 edges.</span></span><span class="texline"><b>1170</b><span>At a tie at $a=2$ prefer this choice.</span></span><span class="texline"><b>1171</b><span>\end{enumerate}</span></span></pre><pre><span class="texline"><b>1211</b><span>\noindent\emph{Repetitions among the $A_i$.}</span></span><span class="texline"><b>1212</b><span>Join $i$ to $j$ if $|X_i\cap X_j|\ge2$. We claim that in every</span></span><span class="texline"><b>1213</b><span>component the $a_i$ sum to less than $m$. Start with an index of</span></span><span class="texline"><b>1214</b><span>maximum value $M$ in the component and repeatedly take an index</span></span><span class="texline"><b>1215</b><span>adjacent to one already chosen. Suppose the shortest prefix $I$</span></span><span class="texline"><b>1216</b><span>reaching a sum of at least $m$ ends with value $b$. It has at least</span></span><span class="texline focus"><b>1217</b><span>two terms. Put $h_i=h(a_i)$ except that $h_i=3/2$ in the second</span></span><span class="texline"><b>1218</b><span>variation. As $h_i\le(a_i+1)/2$ and $b\le M$, the first and last</span></span><span class="texline"><b>1219</b><span>lower endpoints sum to at most $M+1$. Thus</span></span><span class="texline"><b>1220</b><span>\[</span></span><span class="texline"><b>1221</b><span> \sum_{i\in I}h_i\le 1+\sum_{i\in I}a_i-b\le m.</span></span><span class="texline"><b>1222</b><span>\]</span></span><span class="texline"><b>1223</b><span>For ordinary choices and the first variation, every integer $j$</span></span><span class="texline"><b>1224</b><span>from $h_i$ to $a_i$ is available with $X_i\subseteq V(B^i_j)$.</span></span><span class="texline focus"><b>1225</b><span>Pair off the choices with $h_i=3/2$. Each pair gives either</span></span><span class="texline"><b>1226</b><span>$3/2+3/2=3$ or $2+2=4$. Use 2 for any unpaired choice.</span></span><span class="texline"><b>1227</b><span>We can therefore realize every integer from</span></span><span class="texline"><b>1228</b><span>$\lceil\sum_{i\in I}h_i\rceil$ to $\sum_{i\in I}a_i$, in particular</span></span><span class="texline"><b>1229</b><span>$m$. The corresponding sets are edge-disjoint, and each after the</span></span><span class="texline"><b>1230</b><span>first meets the preceding vertex union in at least two vertices.</span></span><span class="texline"><b>1231</b><span>This gives $K$ edges on at most $K+2$ vertices.</span></span></pre></details>
+    </article>
+<article id="point9">
+    <p class="label">意见 09　·　更正分类并加强常数</p>
+    <h2>传递不等式的正余量</h2>
+    <p>旧式在第二步已有 367/5 − 72 = 7/5 的余量。将 L 从 22 降到 11 后，余量变成 411/5 − 72 = 51/5。</p>
+    <dl>
+      <dt>原稿定位</dt><dd>第 31 页 · 2122 行</dd>
+      <dt>修订稿</dt><dd class="in"><a href="EvenBES-Revised.pdf#page=26">第 26 页 · 2052 行</a></dd>
+      <dt>说明</dt><dd class="in"><a href="EvenBES-Revision-Notes-zh.pdf#page=6">中文答复第 6 页</a><a href="claims.html#t9.4">论文第 9.4 项</a></dd>
+      <dt>Lean</dt><dd class="in"><a class="lean" href="logs/index.html#BES.Revision.Boundary.halfAndMargins"><code>Boundary.halfAndMargins</code></a><a class="lean" href="logs/index.html#BES.Revision.Subsums.eleven"><code>Subsums.eleven</code></a><a class="lean" href="logs/index.html#BES.Revision.Subsums.values"><code>Subsums.values</code></a><a class="lean" href="logs/index.html#BES.Revision.Subsums.params94"><code>Subsums.params94</code></a></dd>
+    </dl>
+    <details><summary>查看修订稿 TeX 原文</summary><pre><span class="texline"><b>2046</b><span>Use $d=12$, $\alpha=1/5$ and $L=11$. For each pair counted in</span></span><span class="texline"><b>2047</b><span>\eqref{eq:packet-overlap} choose one witness in $R$ of size</span></span><span class="texline"><b>2048</b><span>$1,2,3,4$ or $6$. These are precisely the positive proper divisors</span></span><span class="texline"><b>2049</b><span>of twelve. By Claim~\ref{cl:packet-external} the chosen sizes have</span></span><span class="texline"><b>2050</b><span>no subsum twelve, so there are at most eleven by the observation in</span></span><span class="texline"><b>2051</b><span>Section~\ref{sec:restore-six}. For $a=1,2,4$ the left sides of</span></span><span class="texline focus"><b>2052</b><span>\eqref{eq:packet-numerical} are $63$, $411/5$ and $1251/5$,</span></span><span class="texline"><b>2053</b><span>respectively, each at least $36a$.</span></span><span class="texline"><b>2054</b><span>Apply Theorem~\ref{thm:packet-transfer}.</span></span><span class="texline"><b>2055</b><span>\end{proof}</span></span></pre></details>
+    </article>
+<article id="point10">
+    <p class="label">意见 10　·　确认原等号</p>
+    <h2>同根两个理想的顶点单射</h2>
+    <p>两份都含根边。即使先前请求与当前请求同级，并且带着所填菱形，边数上界 q + (q + 2) − 1 仍至多为 K − 1。</p>
+    <dl>
+      <dt>原稿定位</dt><dd>第 35 页 · 2360 行</dd>
+      <dt>修订稿</dt><dd class="in"><a href="EvenBES-Revised.pdf#page=28">第 28 页 · 2228 行</a></dd>
+      <dt>说明</dt><dd class="in"><a href="EvenBES-Revision-Notes-zh.pdf#page=6">中文答复第 6 页</a><a href="claims.html#t10.3">论文第 10.3 项</a></dd>
+      <dt>Lean</dt><dd class="in"><a class="lean" href="logs/index.html#BES.Revision.Paths.twoIdeals"><code>Paths.twoIdeals</code></a><a class="lean" href="logs/index.html#BES.Ten.Model.Req.box"><code>BES.Ten.Model.Req.box</code></a></dd>
+    </dl>
+    <details><summary>查看修订稿 TeX 原文</summary><pre><span class="texline"><b>2222</b><span>$2i+1$ edges on $2i+3$ formal vertices. Any identification violates</span></span><span class="texline"><b>2223</b><span>admissibility. Apply this to the witness</span></span><span class="texline"><b>2224</b><span>of the current request together with the root and the ancestors</span></span><span class="texline"><b>2225</b><span>of any previously used diamond at this root, including that</span></span><span class="texline"><b>2226</b><span>diamond. The total number of edges is at most</span></span><span class="texline"><b>2227</b><span>\[</span></span><span class="texline focus"><b>2228</b><span> q+(q+2)-1\le K-1 .</span></span><span class="texline"><b>2229</b><span>\]</span></span><span class="texline"><b>2230</b><span>Here the root is common and the earlier request may have the</span></span><span class="texline"><b>2231</b><span>same size as the current one. The same bound works for two</span></span><span class="texline"><b>2232</b><span>request witnesses. In the formal construction the requested</span></span><span class="texline"><b>2233</b><span>pair has distinct endpoints and is neither a shadow pair nor an</span></span><span class="texline"><b>2234</b><span>earlier attachment pair. This holds also for the extra request.</span></span><span class="texline"><b>2235</b><span>Pairs in different copies use at least one vertex outside the</span></span></pre></details>
+    </article>
+<article id="point11">
+    <p class="label">意见 11　·　确认原等式，改用整数核算</p>
+    <h2>原第 11 节的多笔费用</h2>
+    <p>原式代入 2ρ = 1 − 3ε 后恰为 3 + 4ε。新表在孤立情形给出 4 × 75 + 150 = 450。配对时还可扣去最后的 150，再加相邻块分摊的 75。</p>
+    <dl>
+      <dt>原稿定位</dt><dd>第 39 页 · 2675 行</dd>
+      <dt>修订稿</dt><dd class="in"><a href="EvenBES-Revised.pdf#page=24">第 24 页 · 1904 行</a></dd>
+      <dt>说明</dt><dd class="in"><a href="EvenBES-Revision-Notes-zh.pdf#page=6">中文答复第 6 页</a><a href="claims.html#t8.3">论文第 8.3 项</a></dd>
+      <dt>Lean</dt><dd class="in"><a class="lean" href="logs/index.html#BES.Revision.Boundary.lastRows"><code>Boundary.lastRows</code></a><a class="lean" href="logs/index.html#BES.Revision.Return.manyCount"><code>Return.manyCount</code></a><a class="lean" href="logs/index.html#BES.Revision.Return.fourBudgetII"><code>Return.fourBudgetII</code></a></dd>
+    </dl>
+    <details><summary>查看修订稿 TeX 原文</summary><pre><span class="texline"><b>1898</b><span>Put $\eta=(1,0)$. The number of marks of $T$ assigned to $A$</span></span><span class="texline"><b>1899</b><span>is at most $15-z-x-y-s$, since the indicated pairs are distinct.</span></span><span class="texline"><b>1900</b><span>The cost is at most</span></span><span class="texline"><b>1901</b><span>\[</span></span><span class="texline"><b>1902</b><span>\begin{aligned}</span></span><span class="texline"><b>1903</b><span> &amp;\eta(15-z-x-y-s)+\rho(z+t)+(10,50)x+N(y+s)\\</span></span><span class="texline focus"><b>1904</b><span> &amp;\quad\le15\eta+4(\rho-\eta)+(N-\eta)=(97,450).</span></span><span class="texline"><b>1905</b><span>\end{aligned}</span></span><span class="texline"><b>1906</b><span>\]</span></span><span class="texline"><b>1907</b><span>Here $x+z\le4$, $(10,50)\le\rho$ and $\rho\le N-\eta$.</span></span><span class="texline"><b>1908</b><span>For a paired block the last term is absent, giving $(67,300)$.</span></span><span class="texline"><b>1909</b><span>This proves all the required bounds.</span></span><span class="texline"><b>1910</b><span>\end{proof}</span></span></pre></details>
+    </article>
+<footer>原稿指 40 页核查稿，修订稿指 31 页英文正文。行号按相应 TeX 文件，从 1 开始。页码取自两份稿件各自重编的 SyncTeX 数据。省略的 Lean 前缀为 BES.Revision.。原稿和合作者的私人备忘录均未打包。</footer>
+</main></body></html>

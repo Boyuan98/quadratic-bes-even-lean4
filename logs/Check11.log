@@ -1,0 +1,82 @@
+structure BES.Nine.Chain {α : Type} [DecidableEq α] (d n : ℕ) (B X : Fam α) : Prop
+number of parameters: 6
+fields:
+  BES.Nine.Chain.pos : 1 ≤ n
+  BES.Nine.Chain.seq : ∃ f,
+      f (half n) = X ∧
+        f n = B ∧
+          (∀ (i : ℕ), half n ≤ i → i ≤ n → Tight (f i) ∧ #(f i) = d * i) ∧
+            ∀ (i j : ℕ), half n ≤ i → i ≤ j → j ≤ n → f i ⊆ f j
+constructor:
+  BES.Nine.Chain.mk {α : Type} [DecidableEq α] {d n : ℕ} {B X : Fam α} (pos : 1 ≤ n)
+    (seq :
+      ∃ f,
+        f (half n) = X ∧
+          f n = B ∧
+            (∀ (i : ℕ), half n ≤ i → i ≤ n → Tight (f i) ∧ #(f i) = d * i) ∧
+              ∀ (i j : ℕ), half n ≤ i → i ≤ j → j ≤ n → f i ⊆ f j) :
+    Chain d n B X
+structure BES.Nine.Residual {α : Type} [DecidableEq α] (d m : ℕ) (G : Fam α) : Prop
+number of parameters: 5
+fields:
+  BES.Nine.Residual.small : Adm d G
+  BES.Nine.Residual.adm : Adm (d * m) G
+  BES.Nine.Residual.ordinary : ∀ (n : ℕ), 1 ≤ n → n < m → ∀ B ⊆ G, ∀ (X : Fam α), ¬Chain d n B X
+  BES.Nine.Residual.special : d = 12 → 2 ≤ m → ∀ B ⊆ G, ∀ X ⊆ B, Tight B → #B = 24 → Tight X → #X ≠ 18
+constructor:
+  BES.Nine.Residual.mk {α : Type} [DecidableEq α] {d m : ℕ} {G : Fam α} (small : Adm d G) (adm : Adm (d * m) G)
+    (ordinary : ∀ (n : ℕ), 1 ≤ n → n < m → ∀ B ⊆ G, ∀ (X : Fam α), ¬Chain d n B X)
+    (special : d = 12 → 2 ≤ m → ∀ B ⊆ G, ∀ X ⊆ B, Tight B → #B = 24 → Tight X → #X ≠ 18) : Residual d m G
+def BES.Nine.Remaining : ℕ → Prop :=
+fun m => ∀ (n : ℕ), LightInput (Fin n) m (rate (12 * m))
+structure BES.Ten.Ordinary {α : Type} [DecidableEq α] (m : ℕ) (G : Fam α) : Prop
+number of parameters: 4
+fields:
+  BES.Ten.Ordinary.adm : Adm (12 * m) G
+  BES.Ten.Ordinary.ordinary : ∀ (n : ℕ), 1 ≤ n → n < m → ∀ B ⊆ G, ∀ (X : Fam α), ¬Chain 12 n B X
+constructor:
+  BES.Ten.Ordinary.mk {α : Type} [DecidableEq α] {m : ℕ} {G : Fam α} (adm : Adm (12 * m) G)
+    (ordinary : ∀ (n : ℕ), 1 ≤ n → n < m → ∀ B ⊆ G, ∀ (X : Fam α), ¬Chain 12 n B X) : Ten.Ordinary m G
+structure BES.Assembly.Inputs : Prop
+number of parameters: 0
+fields:
+  BES.Assembly.Inputs.reduction : ∀ (k : ℕ), 8 ≤ k → Even k → Reduction k
+  BES.Assembly.Inputs.packing : ∀ (k : ℕ), 8 ≤ k → Even k → Packing k
+  BES.Assembly.Inputs.lift3 : ∀ (k : ℕ), 8 ≤ k → Even k → ¬3 ∣ k → Seeds.Lift k 3
+  BES.Assembly.Inputs.lift4 : ∀ (k : ℕ), 8 ≤ k → Even k → k % 12 = 6 → Seeds.Lift k 4
+constructor:
+  BES.Assembly.Inputs.mk (reduction : ∀ (k : ℕ), 8 ≤ k → Even k → Reduction k)
+    (packing : ∀ (k : ℕ), 8 ≤ k → Even k → Packing k) (lift3 : ∀ (k : ℕ), 8 ≤ k → Even k → ¬3 ∣ k → Seeds.Lift k 3)
+    (lift4 : ∀ (k : ℕ), 8 ≤ k → Even k → k % 12 = 6 → Seeds.Lift k 4) : Inputs
+@check101 : ∀ {α : Type} [inst : DecidableEq α] {m : ℕ} {G : Fam α},
+  2 ≤ m →
+    Adm (12 * m) G →
+      noNested G m →
+        (∀ S ⊆ G, Tight S → #S ≠ 4 ∧ #S ≠ 6) →
+          ∃ w,
+            (∀ (p : Finset α), 0 ≤ w p ∧ w p ≤ 1) ∧
+              (∀ (p : Finset α), w p ≠ 0 → ∃ j ≤ 6 * m, Witness G p j) ∧
+                (3 - 1 / (2 * ↑(D (12 * m)) + 1)) * ↑(#G) ≤ ∑ p ∈ pairs G (6 * m), w p
+@check111 : ∀ {α : Type} [inst : DecidableEq α] {m : ℕ} {G : Fam α},
+  2 ≤ m →
+    Adm (12 * m) G →
+      noNested G m →
+        (∀ B ⊆ G, ∀ X ⊆ B, Tight B → #B = 24 → Tight X → #X ≠ 18) →
+          ∃ w,
+            (∀ (p : Finset α), 0 ≤ w p ∧ w p ≤ 1) ∧
+              (∀ (p : Finset α), w p ≠ 0 → ∃ j ≤ 6 * m, Witness G p j) ∧
+                (3 - 1 / (2 * ↑(D (12 * m)) + 1)) * ↑(#G) ≤ ∑ p ∈ pairs G (6 * m), w p ∧
+                  ∀ (p : Finset α),
+                    ¬Witness G p 1 → ¬Witness G p 2 → ¬Witness G p 3 → ¬Witness G p 4 → ¬Witness G p 6 → w p ≤ 1 / 5
+checkRemaining : ∀ (m : ℕ), 2 ≤ m → Remaining m
+@checkUpper : ∀ {α : Type} [inst : DecidableEq α] (m : ℕ),
+  2 ≤ m → ∀ (G : Fam α), Adm (12 * m) G → rate (12 * m) * ↑(#G) ≤ ↑(#(pairs G (12 * m)))
+'check101' depends on axioms: [propext, Classical.choice, Quot.sound]
+'check111' depends on axioms: [propext, Classical.choice, Quot.sound]
+'checkRemaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'checkUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BES.Ten.lemma101' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BES.Ten.lemma111' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BES.Nine.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BES.Assembly.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BES.Assembly.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]

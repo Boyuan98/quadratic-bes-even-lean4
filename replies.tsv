@@ -1,0 +1,37 @@
+item	title	decision	reply_page	original_page_line	revision_page_line	theorem	declaration	module	lean_line	explanation
+1	四边块的 19 与 24	收到的原稿已是 24	5	38/2625	22/1705	8.3	BES.Revision.Blocks.fiveAtEach	RevisionBlocks.lean	35	四个五边见证先给出 4 + 4 × 5 = 24。保留这四份，再加一份五边见证和一份七边见证，才得到包含它的 36 边集。
+1	四边块的 19 与 24	收到的原稿已是 24	5	38/2625	22/1705	8.3	BES.Revision.Blocks.limit57	RevisionBlocks.lean	63	四个五边见证先给出 4 + 4 × 5 = 24。保留这四份，再加一份五边见证和一份七边见证，才得到包含它的 36 边集。
+1	四边块的 19 与 24	收到的原稿已是 24	5	38/2625	22/1705	8.3	BES.Revision.Blocks.fourBlock	RevisionBlocks.lean	97	四个五边见证先给出 4 + 4 × 5 = 24。保留这四份，再加一份五边见证和一份七边见证，才得到包含它的 36 边集。
+2	配对四边块只有一次付费接触	采纳，补明可能的两边见证	5	27/1827,27/1834,38/2638,39/2657	23/1805,23/1850	8.3	BES.Revision.Boundary.singleContact	RevisionBoundary.lean	10	4 + 4 + 3 + 1 只排除对端的单边见证。只有一次接触时仍要比较全额和四次分摊。两行相应上界为 68 和 350，另计相邻块的分摊。
+2	配对四边块只有一次付费接触	采纳，补明可能的两边见证	5	27/1827,27/1834,38/2638,39/2657	23/1805,23/1850	8.3	BES.Revision.Return.restrictions	RevisionReturnCounts.lean	55	4 + 4 + 3 + 1 只排除对端的单边见证。只有一次接触时仍要比较全额和四次分摊。两行相应上界为 68 和 350，另计相邻块的分摊。
+2	配对四边块只有一次付费接触	采纳，补明可能的两边见证	5	27/1827,27/1834,38/2638,39/2657	23/1805,23/1850	8.3	BES.Revision.Return.fourBudgetI	RevisionReturnI.lean	69	4 + 4 + 3 + 1 只排除对端的单边见证。只有一次接触时仍要比较全额和四次分摊。两行相应上界为 68 和 350，另计相邻块的分摊。
+2	配对四边块只有一次付费接触	采纳，补明可能的两边见证	5	27/1827,27/1834,38/2638,39/2657	23/1805,23/1850	8.3	BES.Revision.Return.fourBudgetII	RevisionReturnII.lean	83	4 + 4 + 3 + 1 只排除对端的单边见证。只有一次接触时仍要比较全额和四次分摊。两行相应上界为 68 和 350，另计相邻块的分摊。
+3	简单组与另一根的请求	采纳，统一处理大小不同的根	5	37/2533	28/2249,29/2300	10.3	BES.Revision.Paths.simpleFive	RevisionPaths.lean	79	只要一个缺对在四边块内，就可以先接上两个缺对共同的三边见证，再沿发生重合的缺对接上另一根的五边见证。这样也处理了额外请求。
+3	简单组与另一根的请求	采纳，统一处理大小不同的根	5	37/2533	28/2249,29/2300	10.3	BES.Revision.Sparse.noFiveOnEither	RevisionRules.lean	21	只要一个缺对在四边块内，就可以先接上两个缺对共同的三边见证，再沿发生重合的缺对接上另一根的五边见证。这样也处理了额外请求。
+3	简单组与另一根的请求	采纳，统一处理大小不同的根	5	37/2533	28/2249,29/2300	10.3	BES.Revision.Sparse.lateNotGap	RevisionLate.lean	63	只要一个缺对在四边块内，就可以先接上两个缺对共同的三边见证，再沿发生重合的缺对接上另一根的五边见证。这样也处理了额外请求。
+4	六边块的长点对恰为接触点对	采纳，两次不同接触已足够	5	38/2586	22/1702,22/1705	8.3	BES.Revision.Paths.sharedContact	RevisionPaths.lean	91	相交的点对可以重复。关键是所选四边块及长见证两两边不交，而且各自与六边块至少交两点。
+4	六边块的长点对恰为接触点对	采纳，两次不同接触已足够	5	38/2586	22/1702,22/1705	8.3	BES.Revision.Blocks.limit57	RevisionBlocks.lean	63	相交的点对可以重复。关键是所选四边块及长见证两两边不交，而且各自与六边块至少交两点。
+4	六边块的长点对恰为接触点对	采纳，两次不同接触已足够	5	38/2586	22/1702,22/1705	8.3	BES.Revision.Blocks.sixBlock	RevisionBlocks.lean	102	相交的点对可以重复。关键是所选四边块及长见证两两边不交，而且各自与六边块至少交两点。
+5	大小至少九的请求和奇偶性	采纳问题，修正建议的上界	5	35/2382	27/2162,28/2264,30/2413	10.2	BES.Revision.Paths.capNeeded	RevisionPaths.lean	32	K = 48，q = j = 23 时，2q + j + 8 = 77。须先把目标截到 T = min(K, 2s + 8)，再减去固定奇数部分 u，才能保证奇数端点不超过 K − 1。第 11 节还需 u 大于 q 的一种情形，即 q = 9 且 u = 11，仍有 q + u = 20 ≤ K − 2。
+5	大小至少九的请求和奇偶性	采纳问题，修正建议的上界	5	35/2382	27/2162,28/2264,30/2413	10.2	BES.Revision.Paths.endpoints	RevisionPaths.lean	16	K = 48，q = j = 23 时，2q + j + 8 = 77。须先把目标截到 T = min(K, 2s + 8)，再减去固定奇数部分 u，才能保证奇数端点不超过 K − 1。第 11 节还需 u 大于 q 的一种情形，即 q = 9 且 u = 11，仍有 q + u = 20 ≤ K − 2。
+5	大小至少九的请求和奇偶性	采纳问题，修正建议的上界	5	35/2382	27/2162,28/2264,30/2413	10.2	BES.Revision.Paths.noOverlap	RevisionPaths.lean	50	K = 48，q = j = 23 时，2q + j + 8 = 77。须先把目标截到 T = min(K, 2s + 8)，再减去固定奇数部分 u，才能保证奇数端点不超过 K − 1。第 11 节还需 u 大于 q 的一种情形，即 q = 9 且 u = 11，仍有 q + u = 20 ≤ K − 2。
+5	大小至少九的请求和奇偶性	采纳问题，修正建议的上界	5	35/2382	27/2162,28/2264,30/2413	10.2	BES.Revision.Sparse.fixedOffset	RevisionLate.lean	84	K = 48，q = j = 23 时，2q + j + 8 = 77。须先把目标截到 T = min(K, 2s + 8)，再减去固定奇数部分 u，才能保证奇数端点不超过 K − 1。第 11 节还需 u 大于 q 的一种情形，即 q = 9 且 u = 11，仍有 q + u = 20 ≤ K − 2。
+6	孤立四边块的一个可延伸缺对	确认原等号	6	27/1829	24/1861	8.3	BES.Revision.Boundary.firstRows	RevisionBoundary.lean	16	无长点对费用时每次分摊至多为 10。由 26 + 31 + 4 × 10 = 97 得到第一行界。第二行还需排除一个单边费用与至少三个部分接触并存。
+6	孤立四边块的一个可延伸缺对	确认原等号	6	27/1829	24/1861	8.3	BES.Revision.Blocks.threeContacts	RevisionBlocks.lean	121	无长点对费用时每次分摊至多为 10。由 26 + 31 + 4 × 10 = 97 得到第一行界。第二行还需排除一个单边费用与至少三个部分接触并存。
+6	孤立四边块的一个可延伸缺对	确认原等号	6	27/1829	24/1861	8.3	BES.Revision.Return.fourBudgetI	RevisionReturnI.lean	69	无长点对费用时每次分摊至多为 10。由 26 + 31 + 4 × 10 = 97 得到第一行界。第二行还需排除一个单边费用与至少三个部分接触并存。
+6	孤立四边块的一个可延伸缺对	确认原等号	6	27/1829	24/1861	8.3	BES.Revision.Return.fourBudgetII	RevisionReturnII.lean	83	无长点对费用时每次分摊至多为 10。由 26 + 31 + 4 × 10 = 97 得到第一行界。第二行还需排除一个单边费用与至少三个部分接触并存。
+7	孤立四边块的多笔三边费用	确认原等号	6	28/1864	24/1904	8.3	BES.Revision.Return.manyCount	RevisionReturnEnds.lean	64	两个转移若恰好给出同一条覆盖边，该边的三个点已经出现。这样十一条边所占顶点过少。由此得到 y + t + s ≤ 1，再用 15 + 13 × 4 + 30 = 97。
+7	孤立四边块的多笔三边费用	确认原等号	6	28/1864	24/1904	8.3	BES.Revision.Boundary.firstRows	RevisionBoundary.lean	16	两个转移若恰好给出同一条覆盖边，该边的三个点已经出现。这样十一条边所占顶点过少。由此得到 y + t + s ≤ 1，再用 15 + 13 × 4 + 30 = 97。
+7	孤立四边块的多笔三边费用	确认原等号	6	28/1864	24/1904	8.3	BES.Revision.Return.fourBudgetI	RevisionReturnI.lean	69	两个转移若恰好给出同一条覆盖边，该边的三个点已经出现。这样十一条边所占顶点过少。由此得到 y + t + s ≤ 1，再用 15 + 13 × 4 + 30 = 97。
+8	特殊选择的下端点	确认原等号	6	29/1970,30/2006	15/1168,16/1217,16/1225	6.3	BES.Revision.Boundary.halfAndMargins	RevisionBoundary.lean	19	a = 2 时，下端点 3/2 等于 (a + 1)/2。两项一组可以选出 3 或 4，落单的一项取 2。
+8	特殊选择的下端点	确认原等号	6	29/1970,30/2006	15/1168,16/1217,16/1225	6.3	BES.Revision.Restore.overlapBound	RevisionRestore.lean	248	a = 2 时，下端点 3/2 等于 (a + 1)/2。两项一组可以选出 3 或 4，落单的一项取 2。
+8	特殊选择的下端点	确认原等号	6	29/1970,30/2006	15/1168,16/1217,16/1225	6.3	BES.Revision.Restore.overlap63	RevisionRestore.lean	305	a = 2 时，下端点 3/2 等于 (a + 1)/2。两项一组可以选出 3 或 4，落单的一项取 2。
+9	传递不等式的正余量	更正分类并加强常数	6	31/2122	26/2052	9.4	BES.Revision.Boundary.halfAndMargins	RevisionBoundary.lean	19	旧式在第二步已有 367/5 − 72 = 7/5 的余量。将 L 从 22 降到 11 后，余量变成 411/5 − 72 = 51/5。
+9	传递不等式的正余量	更正分类并加强常数	6	31/2122	26/2052	9.4	BES.Revision.Subsums.eleven	RevisionSubsums.lean	91	旧式在第二步已有 367/5 − 72 = 7/5 的余量。将 L 从 22 降到 11 后，余量变成 411/5 − 72 = 51/5。
+9	传递不等式的正余量	更正分类并加强常数	6	31/2122	26/2052	9.4	BES.Revision.Subsums.values	RevisionSubsums.lean	177	旧式在第二步已有 367/5 − 72 = 7/5 的余量。将 L 从 22 降到 11 后，余量变成 411/5 − 72 = 51/5。
+9	传递不等式的正余量	更正分类并加强常数	6	31/2122	26/2052	9.4	BES.Revision.Subsums.params94	RevisionSubsums.lean	183	旧式在第二步已有 367/5 − 72 = 7/5 的余量。将 L 从 22 降到 11 后，余量变成 411/5 − 72 = 51/5。
+10	同根两个理想的顶点单射	确认原等号	6	35/2360	28/2228	10.3	BES.Revision.Paths.twoIdeals	RevisionPaths.lean	36	两份都含根边。即使先前请求与当前请求同级，并且带着所填菱形，边数上界 q + (q + 2) − 1 仍至多为 K − 1。
+10	同根两个理想的顶点单射	确认原等号	6	35/2360	28/2228	10.3	BES.Ten.Model.Req.box	TenPath.lean	49	两份都含根边。即使先前请求与当前请求同级，并且带着所填菱形，边数上界 q + (q + 2) − 1 仍至多为 K − 1。
+11	原第 11 节的多笔费用	确认原等式，改用整数核算	6	39/2675	24/1904	8.3	BES.Revision.Boundary.lastRows	RevisionBoundary.lean	26	原式代入 2ρ = 1 − 3ε 后恰为 3 + 4ε。新表在孤立情形给出 4 × 75 + 150 = 450。配对时还可扣去最后的 150，再加相邻块分摊的 75。
+11	原第 11 节的多笔费用	确认原等式，改用整数核算	6	39/2675	24/1904	8.3	BES.Revision.Return.manyCount	RevisionReturnEnds.lean	64	原式代入 2ρ = 1 − 3ε 后恰为 3 + 4ε。新表在孤立情形给出 4 × 75 + 150 = 450。配对时还可扣去最后的 150，再加相邻块分摊的 75。
+11	原第 11 节的多笔费用	确认原等式，改用整数核算	6	39/2675	24/1904	8.3	BES.Revision.Return.fourBudgetII	RevisionReturnII.lean	83	原式代入 2ρ = 1 − 3ε 后恰为 3 + 4ε。新表在孤立情形给出 4 × 75 + 150 = 450。配对时还可扣去最后的 150，再加相邻块分摊的 75。

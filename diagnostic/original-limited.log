@@ -1,0 +1,7 @@
+checking full6.jsonl 3145728
+Stopped at local memory limit. 3153096
+Exit -15 peak RSS (KiB) 3155020 seconds 53.74
+con-ron: check 2942/2947 definition BES.Tile.Table.check._f t=13.745s
+con-ron: check 2943/2947 definition BES.Tile.Table.check t=13.745s
+con-ron: check 2944/2947 definition BES.Tile.root t=13.746s
+con-ron: check 2945/2947 definition BES.Tile.steps6 t=13.746s

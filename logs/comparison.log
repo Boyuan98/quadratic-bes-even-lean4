@@ -1,0 +1,29 @@
+Paper imports 201 local modules including itself.
+Revision imports 235 local modules including itself.
+TemplateAll imports 248 local modules including itself.
+Original modules, independent imports and separate proof trees PASS
+Comparison across separately built copies
+Sat Dec 26 08:37:06 UTC 2026
+byte-identical  9411a2de6535f618520a2cac43bbf21d64bcc8beb35f4bc4adfc60e33616bc03  proof.jsonl
+byte-identical  23d1cf7a05fc3ac8602fdaebb8d0c2cf3b0eb4e89dd896707220ffa367a23ee6  export.json
+byte-identical  ec0bc3c43b05d3b99e460bfd5f1a8904ecbb5be3edcdc85f985ef9300d0279d6  target.log
+byte-identical  2ce5572872718cddc17128170410f0c8a955342566cd555c2264c674b9a27c3c  inspect.log
+byte-identical  0ad84f1d98fd053b214ba2f79fe72c0c2711da2182035e0a9fc9e2c30603939e  declarations.tsv
+byte-identical  5a97fce6fa08f89ce0758f1fe75188abb59cb58491be5e1e2b8e6e7ab2108e23  summary.json
+byte-identical  f644d0769bcaf55a61a6b5b7251ea3d773245f8ec310eff6b6d5e3b7cf317678  references.tsv
+byte-identical  0c81248a3d1b0dc09a0604ea6e1a770e62c8017943e30a11ded8a6667ec676d4  paths.tsv
+byte-identical  e630ffa1af5e1aef959afd41edb846d602876a8285c86b8d16f59c42c638538f  alternative.tsv
+byte-identical  c0272af3d9bea01248e11cdc13cef99c86470be29b667fc6a0cc7138e85beb60  templates.tsv
+byte-identical  dadf5339ce021c4158c114fbac68fef20e5beee3b6aaac33abacc6d61ab8172e  main.tsv
+byte-identical  b6b9cc12989c828d69641d39816e5bbcacb3fa1ac6c798b86582c42660437097  closure.tsv
+byte-identical  798a194789d035791030a920059cf514c23a276c66860434d1870ed9afdb328f  statement-constants.txt
+byte-identical  d1920e9595d46e894ce553214c9fcc56946cdf13443191b67458f86ea2caf71a  alternative-constants.txt
+CMP PASS
+byte-identical  4fec4eb99bcee0deee6347ff2c4afa1cd02ae49c54c6cb04032db0c7b5aa0f22  display/all-types.log
+byte-identical  01ab35bea8517650a87e45b2434db2dd53f385ea87ab63e16f84276123f8e37b  display/review.log
+byte-identical  ea5c9b982b694307ed48c5f68bddc65bc0c1c00829206cca181b403fe497679c  display/closure.tsv
+byte-identical  ebacce73d02ab7a00e07752d2d22f8412dfd82ad133b18eb831a1719465ee9dd  independent/full.jsonl
+byte-identical  26ca752bec90b927bef5c518ae98b3d04e2941f59f9441e1be0582bb04203075  independent/export.json
+byte-identical  d32800df98b0133e6523573f0395d15be2d2d581f3825d1c9dcb6f9910f1d6c1  locations.tsv
+byte-identical  1ab1c43e160565d0f3ac9410ff5fa30635f5c07da8c9dd7935d5da269ad627f3  index.tsv
+EXTENDED COMPARISON PASS

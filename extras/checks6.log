@@ -1,0 +1,104 @@
+1723 roots. Six-edge proof: step by step
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Started 2026-12-26T08:30:20+00:00 LEAN_NUM_THREADS = 1
+Extended certificate 371943622 bytes, SHA-256 5e683b8598dec5fdf433c2ef7001f7fc612bc79917e7fab781c7da322abf943c
+Tool leanchecker --from-export binary SHA-256 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798 2026-12-26T08:30:21+00:00
+Lean default kernel accepts the solution
+leanchecker exit 0 elapsed 251.47 s cumulative child peak RSS (Linux KiB) 943412
+Result leanchecker PASS
+Tool nanoda_bin binary SHA-256 8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8 2026-12-26T08:34:32+00:00
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 50082 declarations with no errors
+nanoda_bin exit 0 elapsed 209.56 s cumulative child peak RSS (Linux KiB) 943412
+Result nanoda_bin PASS
+Tool leanchecker-paranoid --from-export binary SHA-256 cd9a6ddb5fbf8f649c789dc905236e1ddee9fb32a323c141a4e63478f72e47b6 2026-12-26T08:38:02+00:00
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0 elapsed 390.86 s cumulative child peak RSS (Linux KiB) 1064556
+Result leanchecker-paranoid PASS
+Tool lean4lean --import binary SHA-256 baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97 2026-12-26T08:44:33+00:00
+[anonymous]:thmDecl _private.NineOverlap.0.BES.Nine.splitIndex._proof_1_2: lean4lean took 2417
+[anonymous]:thmDecl _private.TileCert.0.BES.Tile.Increment.event25._proof_1_1: lean4lean took 4220
+[anonymous]:thmDecl _private.TileCert.0.BES.Tile.Increment.event17._proof_1_1: lean4lean took 2177
+[anonymous]:thmDecl _private.TileCert.0.BES.Tile.Increment.event24._proof_1_1: lean4lean took 4138
+[anonymous]:thmDecl _private.TileCert.0.BES.Tile.Increment.event28._proof_1_1: lean4lean took 5714
+[anonymous]:thmDecl _private.TileCert.0.BES.Tile.Increment.event21._proof_1_1: lean4lean took 3556
+[anonymous]:thmDecl _private.TileCert.0.BES.Tile.Increment.points._proof_1_1: lean4lean took 4403
+[anonymous]:thmDecl _private.TileCert.0.BES.Tile.Increment.edges._proof_1_1: lean4lean took 3598
+[anonymous]:thmDecl _private.TileCert.0.BES.Tile.Increment.event13._proof_1_1: lean4lean took 2188
+[anonymous]:thmDecl _private.TileCert.0.BES.Tile.Increment.event14._proof_1_1: lean4lean took 2063
+[anonymous]:thmDecl _private.TileCert.0.BES.Tile.Increment.event26._proof_1_1: lean4lean took 5457
+[anonymous]:thmDecl _private.TileCert.0.BES.Tile.Increment.event18._proof_1_1: lean4lean took 3461
+[anonymous]:thmDecl _private.TileCert.0.BES.Tile.Increment.event15._proof_1_1: lean4lean took 2076
+[anonymous]:thmDecl _private.TileCert.0.BES.Tile.Increment.event29._proof_1_1: lean4lean took 11641
+[anonymous]:thmDecl _private.TileCert.0.BES.Tile.Increment.event16._proof_1_1: lean4lean took 4543
+[anonymous]:thmDecl _private.TileCert.0.BES.Tile.Increment.event27._proof_1_1: lean4lean took 10760
+[anonymous]:thmDecl _private.TileCert.0.BES.Tile.Increment.event23._proof_1_1: lean4lean took 9346
+[anonymous]:thmDecl _private.TileCert.0.BES.Tile.Increment.event19._proof_1_1: lean4lean took 4264
+[anonymous]:thmDecl _private.TileCert.0.BES.Tile.Increment.event12._proof_1_1: lean4lean took 1827
+[anonymous]:thmDecl _private.TileCert.0.BES.Tile.Increment.event20._proof_1_1: lean4lean took 3913
+[anonymous]:thmDecl _private.TileCert.0.BES.Tile.Increment.event22._proof_1_1: lean4lean took 4092
+[anonymous]:thmDecl _private.TileCert.0.BES.Tile.Increment.event11._proof_1_1: lean4lean took 1146
+[anonymous]:thmDecl _private.Counterexample.0.BES.Obstruction.facts._proof_1_1: lean4lean took 1655
+checked 47954 declarations
+lean4lean exit 0 elapsed 335.28 s cumulative child peak RSS (Linux KiB) 1064556
+Result lean4lean PASS
+Tool con-leche --verified --jobs=2 binary SHA-256 a6380d68b4fb364189821dd4692569c11536de0a1e3aaefea06028c0d67bb193 2026-12-26T08:50:08+00:00
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 47953 declarations (--verified)
+con-leche exit 0 elapsed 253.85 s cumulative child peak RSS (Linux KiB) 1930580
+Result con-leche PASS
+Tool con-ron --verified --jobs=1 --progress=2500 binary SHA-256 4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef 2026-12-26T08:54:22+00:00
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: parse done: 47983 fold records — 47975 declarations after the 8 built-in prelude records (8 stream copies of prelude records dropped) t=4.106s (parse 4.106s)
+con-ron: install 0/47983 basis t=4.107s
+con-ron: install 2500/47983 thm CauSeq.addGroupWithOne._proof_9 t=8.254s
+con-ron: install 5000/47983 def Real.instNatCast t=8.734s
+con-ron: install 7500/47983 thm CauSeq.instPreorderAbs._proof_2 t=9.328s
+con-ron: install 10000/47983 thm Mathlib.Meta.NormNum.IsNat.to_isInt t=9.723s
+con-ron: install 12500/47983 thm BES.Six.Record3.size t=10.543s
+con-ron: install 15000/47983 def Nat.descFactorial t=11.166s
+con-ron: install 17500/47983 thm inv_lt_iff_one_lt_mul₀' t=11.836s
+con-ron: install 20000/47983 thm subset_interior_iff_nhds t=12.393s
+con-ron: install 22500/47983 thm and_congr_right' t=13.484s
+con-ron: install 25000/47983 def UniformOnFun.uniformSpace t=14.911s
+con-ron: install 27500/47983 thm ConvexOn.convex_lt t=16.543s
+con-ron: install 30000/47983 def instSubCompletion t=17.521s
+con-ron: install 32500/47983 thm Cardinal.lift_umax t=21.204s
+con-ron: install 35000/47983 thm ENNReal.add_biSup' t=22.495s
+con-ron: install 37500/47983 thm WellFoundedLT.conditionallyCompleteLinearOrderBot._proof_5 t=23.413s
+con-ron: install 40000/47983 thm AddMonoidAlgebra.of._proof_2 t=24.749s
+con-ron: install 42500/47983 thm tsub_le_self t=25.699s
+con-ron: install 45000/47983 thm _private.Mathlib.MeasureTheory.Integral.Bochner.Basic.0.MeasureTheory.integral_eq_lintegral_of_nonneg_ae._simp_1_3 t=27.472s
+con-ron: install 47500/47983 thm _private.TemplateCore.0.BES.Templates.strictCore._proof_1_4 t=28.452s
+con-ron: install done: 47983/47983 declarations installed, 46953 checks pending t=28.798s (install 24.692s)
+con-ron: check 2500/46953 theorem Nat.div_eq_sub_div t=30.012s
+con-ron: check 5000/46953 theorem List.concat_eq_append t=32.375s
+con-ron: check 7500/46953 definition Real.instRing t=34.928s
+con-ron: check 10000/46953 definition BES.Eight.fast t=38.537s
+con-ron: check 12500/46953 definition _private.Mathlib.Algebra.GroupWithZero.Basic.0.zero_pow.match_1_1 t=85.834s
+con-ron: check 15000/46953 theorem completeLatticeOfInf._proof_6 t=125.980s
+con-ron: check 17500/46953 theorem instCommSemiringNNRat._proof_7 t=129.492s
+con-ron: check 20000/46953 theorem Filter.generate_eq_biInf t=138.569s
+con-ron: check 22500/46953 theorem Complex.cpow_one t=150.976s
+con-ron: check 25000/46953 theorem IsBoundedBilinearMap.isBigO_comp t=159.608s
+con-ron: check 27500/46953 theorem Set.toFinset_ofPred t=170.985s
+con-ron: check 30000/46953 theorem Finsupp.linearCombination_mapDomain t=176.947s
+con-ron: check 32500/46953 theorem ContinuousInv.continuous_inv t=181.981s
+con-ron: check 35000/46953 theorem _private.Mathlib.Basic.ENNReal.Basic.0.ENNReal.toReal_eq_zero_iff._simp_1_2 t=185.192s
+con-ron: check 37500/46953 definition Prod.Lex.instPreorder t=190.229s
+con-ron: check 40000/46953 theorem LinearEquiv.ofEq._proof_3 t=194.350s
+con-ron: check 42500/46953 theorem AEMeasurable.comp_quasiMeasurePreserving t=199.701s
+con-ron: check 45000/46953 theorem List.dedup_cons_of_mem' t=220.670s
+con-ron: check done: 46953/46953 t=476.282s (check 447.484s)
+con-ron: done: parse 4.106s, install 24.692s, check 447.484s, 1 worker t=476.282s
+con-ron: accepted 47953 declarations (--verified)
+con-ron exit 0 elapsed 479.45 s cumulative child peak RSS (Linux KiB) 2075692
+Result con-ron PASS
+6 of 6 checks passed 2026-12-26T09:02:21+00:00
+CHECK PASS
+ADDITIONAL REPLAY PASS

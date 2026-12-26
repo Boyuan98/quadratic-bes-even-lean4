@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>两条递推怎样给出同一首列 · EvenBES</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#183446;--dark:#142f43;--teal:#006a60;--light:#ebf5f2;--rule:#c6d9df;--soft:#f2f6f9;--red:#9b4015}
+body{font:16px/1.72 system-ui,"Noto Sans CJK SC",sans-serif;color:var(--ink);margin:0}
+a{color:var(--teal);text-underline-offset:3px;overflow-wrap:anywhere}
+a:hover{color:var(--red)}
+:focus-visible{outline:3px solid #c06716;outline-offset:3px}
+header{color:white;background:var(--dark)}
+main,.inner{max-width:1040px;margin:auto;padding:0 32px}
+.inner{padding-top:21px;padding-bottom:18px}
+header span{color:#c4dce7;margin-left:14px;padding-left:14px;border-left:1px solid #bcd3dd;font-size:14px}
+header b{font-size:20px}
+h1{font-size:30px;line-height:1.4;margin:8px 0 11px}
+nav{display:flex;gap:6px 20px;flex-wrap:wrap}
+header a{color:#beeee6;font-size:15px}
+header a:hover{color:white}
+main{padding-top:18px;padding-bottom:42px}
+p{margin:0 0 14px}
+h2{font-size:22px;line-height:1.5;margin:0 0 12px}
+h3{font-size:18px;margin:0 0 8px}
+section{border-top:1px solid var(--rule);margin:25px 0 0;padding-top:21px}
+em{color:var(--teal);font-style:normal;font-weight:650}
+i,sub,sup{font-family:Georgia,serif}
+sub,sup{line-height:0}
+.note,small{color:#425e70;font-size:14px}
+.code,output,.val,td{font-variant-numeric:tabular-nums}
+.result{display:grid;grid-template-columns:1fr 1.5fr 1.25fr;border-top:3px solid var(--teal);background:var(--light)}
+.result>div{padding:12px 16px;min-width:0}
+.result>div+div{border-left:1px solid #c4ded9}
+output,.val{font:600 18px/1.5 "DejaVu Sans Mono",monospace;display:block;overflow-wrap:anywhere;color:#075a53}
+output{margin-top:4px}
+#status{font-size:14px;color:var(--teal);margin:8px 0 12px}
+#status.bad{background:#fae4df;color:#84200b;padding:12px}
+.controls{display:flex;flex-wrap:wrap;gap:9px 22px;align-items:center;margin:10px 0 14px}
+label{font-size:15px;font-weight:600}
+select,button{font:inherit;font-variant-numeric:tabular-nums;color:#153d4d;border:1px solid #8baeb5;background:white;min-height:39px;border-radius:5px;padding:5px 10px}
+select{margin-left:6px;min-width:65px}
+button,summary,select{cursor:pointer}
+button:hover{border-color:var(--teal);background:var(--light)}
+summary{color:var(--teal);font-size:15px;font-weight:600;width:fit-content}
+details{margin:13px 0 0}
+details p{margin:8px 0}
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:15px 0 10px}
+.box{border-top:2px solid #517b8c;background:var(--soft);padding:14px 16px;min-width:0}
+.box.right{border-color:var(--teal);background:#f0f7f5}
+.box p{margin:2px 0 5px}
+.box .cal{font-size:16px;overflow-wrap:anywhere;line-height:1.65;margin-bottom:8px}
+.form{font:19px/1.7 Georgia,"Times New Roman",serif;word-spacing:2px}
+.box .val,.big .val{font-size:16px}
+.big{padding:12px 16px;background:var(--soft);margin:12px 0 0}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.55}
+th,td{border-bottom:1px solid var(--rule);padding:8px 11px;text-align:right;word-break:normal;overflow-wrap:anywhere}
+th{background:#e7eff3;font-weight:600;vertical-align:bottom}
+td{font-family:"DejaVu Sans Mono",monospace}
+th:first-child,td:first-child{width:10%;text-align:left}
+tr.selected td{background:#d8efea;font-weight:bold;color:#07564e}
+.sums{overflow-wrap:anywhere;font-family:"DejaVu Sans Mono",monospace;font-size:15px;margin:0}
+.flex{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px}
+.small{font-size:15px}
+.small b{color:var(--teal)}
+table.short th:nth-child(2){width:12%}
+table.short th:nth-child(3){width:18%}
+table.signs th:nth-child(2){width:13%}
+#firsts th:nth-child(5){width:17%}
+.identity{font:19px/2 Georgia,"Times New Roman",serif;margin:12px 0 14px;padding:9px 14px;background:var(--soft)}
+.identity sup,.identity sub{font-size:73%;vertical-align:baseline;position:relative;bottom:.5em}
+.identity sub{bottom:-.25em}
+details[lang=en]{font:17px/1.7 Georgia,serif}
+details[lang=en] summary{font-family:system-ui,sans-serif}
+.fold{border-left:3px solid var(--teal);margin:14px 0;padding:6px 15px}
+#steps{font-size:15px}
+#chosen{margin-top:8px}
+[hidden]{display:none!important}
+@media(max-width:690px){
+  .inner,main{padding-left:16px;padding-right:16px}
+  h1{font-size:24px}h2{font-size:20px}
+  .result,.panes{grid-template-columns:1fr;gap:0}
+  .result>div+div{border-left:none;border-top:1px solid #c4ded9}
+  .result>div{padding:9px 13px}
+  .panes{gap:10px}
+  .controls{gap:8px 15px}
+  .form{font-size:17px}
+  table,tbody,tr,td{display:block;width:100%}
+  tr{margin:0 0 9px;background:var(--soft)}
+  thead{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%)}
+  td,td:first-child{width:100%;text-align:right;padding:6px 9px;display:grid;grid-template-columns:32% 1fr;gap:12px;line-height:1.45}
+  td:before{content:attr(data-n);text-align:left;font:14px/1.6 system-ui,sans-serif;color:#3a5368}
+  td:first-child{font-weight:bold;background:#e3edf2}
+  .note{line-height:1.6}
+}
+@media print{header{background:white;color:var(--ink)}header span{color:var(--ink)}nav,button,footer{display:none}body{font-size:10pt}h2,h3{break-after:avoid}.box,tr,.big{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header id="top"><div class="inner"><b>EvenBES</b><span>第 4 节的计数</span>
+<h1>两条递推怎样给出同一首列</h1>
+<nav><a href="START.html">阅读首页</a><a href="EvenBES-Revised.pdf#page=6">英文稿第 6 页</a><a href="EvenBES-Revised.pdf#page=7">标记法</a><a href="claims.html">定理对照</a><a href="logs/index.html#BES.Revision.markedBijection">Lean 双射</a><a href="check_counts.py">Python 复算</a></nav>
+</div></header>
+<main>
+<p>在根边上按规则逐层附着菱形。选中一个菱形就要选中它的所有祖先，这样的集合称为理想。设 <i>F</i>(<i>j</i>, ℓ) 为含 <i>j</i> 个菱形且有 ℓ 个极大元的理想数。恰有一个极大元的理想由它唯一确定。<em>因此第 <i>j</i> 层增加 <i>F</i>(<i>j</i>, 1) 个菱形。</em></p>
+<noscript>本页的整数运算需要浏览器启用 JavaScript。可改读英文稿第 6 至 7 页，或运行 check_counts.py。</noscript>
+<div id="status" role="status">正在进行整数运算</div>
+<div id="app" hidden>
+<div class="controls"><label>禁边数 <i>k</i><select id="k"></select></label><span id="cutoff"></span><button id="example" type="button">回到三层例子</button></div>
+<div class="result" aria-live="polite">
+<div><small>菱形总数 D<sub>k</sub></small><output id="total"></output></div>
+<div><small>极限 (2D<sub>k</sub> + 1) / (12D<sub>k</sub> + 4)</small><output id="ratio"></output></div>
+<div><small>超过 1/6 的部分</small><output id="gap"></output></div>
+</div>
+<p id="exampleText" class="note"></p>
+<details><summary>查看各层的首列与累计数</summary>
+<table id="firsts"><thead><tr><th scope="col">j</th><th scope="col">理想总数 A<sub>j</sub></th><th scope="col">二维递推</th><th scope="col">标记递推</th><th scope="col">累计菱形</th></tr></thead><tbody></tbody></table>
+</details>
+<section>
+<h2>标记极大元，把双射的两边各数一次</h2>
+<p>在一个理想中标记 <i>h</i> 个极大元，不计次序。沿一个方向删去它们，留下较小的理想。沿另一方向在较小理想中选取 <i>h</i> 个互异的可用点对，一次加回这些菱形。它们的附着点都已出现，彼此不构成祖先关系。</p>
+<div class="controls"><label>理想大小 <i>j</i><select id="j"></select></label><label>标记数 <i>h</i><select id="h"></select></label><button type="button" id="last">跳到最后一层</button></div>
+<div class="panes">
+<div class="box"><h3>先选理想，再作标记</h3><p class="form">∑<sub>ℓ</sub> C(ℓ, <i>h</i>) <i>F</i>(<i>j</i>, ℓ)</p><div class="cal" id="leftText"></div><div class="val" id="left"></div></div>
+<div class="box right"><h3>先选小理想，再选点对</h3><p class="form"><i>A</i><sub>j−h</sub> C(<i>M</i><sub>j−h</sub>, <i>h</i>)</p><div class="cal" id="rightText"></div><div class="val" id="right"></div></div>
+</div>
+<p id="markInfo" class="note"></p>
+<p class="note">C(<i>n</i>, <i>h</i>) 表示二项式系数。<i>A</i><sub>i</sub> 是大小为 <i>i</i> 的理想总数，<i>M</i><sub>i</sub> = 2<i>i</i>² − <i>i</i> + 1 是可用点对数。空理想只有一个，且只能附着初始菱形，故 <i>A</i><sub>0</sub> = <i>M</i><sub>0</sub> = 1。</p>
+<details id="momentDetail"><summary>展开左侧各项</summary>
+<table id="moments"><thead><tr><th scope="col">ℓ</th><th scope="col">F(j, ℓ)</th><th scope="col">C(ℓ, h)</th><th scope="col">乘积</th></tr></thead><tbody></tbody></table>
+</details>
+</section>
+<section>
+<h2>只求首列时，可以省去除法</h2>
+<p>将右侧记为 <i>B</i><sub>h</sub>，按标记数交替加减。一个有 ℓ 个极大元的理想，在普通交替和中的系数为 1。在乘以 <i>h</i> 的交替和中，系数是 ℓ(1 − 1)<sup>ℓ−1</sup>，只在 ℓ = 1 时为 1。</p>
+<div class="big"><div>理想总数　∑<sub>h</sub> (−1)<sup>h−1</sup> B<sub>h</sub></div><p class="sums" id="aSum"></p><div id="a" class="val"></div></div>
+<div class="big"><div>首列　∑<sub>h</sub> (−1)<sup>h−1</sup> h B<sub>h</sub></div><p class="sums" id="fSum"></p><div id="first" class="val"></div></div>
+<details id="signDetail"><summary>逐项核对正负号与系数</summary>
+<table id="sign" class="signs"><thead><tr><th scope="col">h</th><th scope="col">M<sub>j−h</sub></th><th scope="col">B<sub>h</sub></th><th scope="col">总数增量</th><th scope="col">首列增量</th></tr></thead><tbody></tbody></table>
+</details>
+<p class="fold">Lean 先证<a href="logs/index.html#BES.Revision.markedMaxima">标记计数恒等式</a>，再证<a href="logs/index.html#BES.Revision.divisionFreeA">总数递推</a>和<a href="logs/index.html#BES.Revision.divisionFreeF">首列递推</a>，最后核对<a href="logs/index.html#BES.Revision.countsUnique">唯一性</a>。</p>
+</section>
+<section>
+<h2>保留二维递推，可以看清每个扩张从何而来</h2>
+<p>当 <i>j</i> ≥ 2 时，从第 <i>j</i> − 1 行出发。看新附着点对的两个端点，令 <i>i</i> 为引入这些端点的原极大元数。原有 ℓ 个极大元中恰有 <i>i</i> 个不再极大，加上新菱形，共有 <i>m</i> = ℓ + 1 − <i>i</i> 个极大元。反向能删去其中任意一个，故先得到 <i>m F</i>(<i>j</i>, <i>m</i>)。</p>
+<div class="controls"><label>第 <i>j</i> 行的列号 <i>m</i><select id="m"></select></label><button id="column" type="button">对照首列</button></div>
+<p id="base" hidden>只有初始菱形，F(1, 1) = 1。这是起始行。</p>
+<div id="transitions">
+<table id="old" class="short"><thead><tr><th scope="col">i</th><th scope="col">ℓ</th><th scope="col">n<sub>i</sub></th><th scope="col">F(j−1, ℓ)</th><th scope="col">乘积</th></tr></thead><tbody></tbody></table>
+<p id="chosen" class="sums"></p>
+</div>
+<div id="cell" class="val"></div>
+<p id="same" class="note"></p>
+<details><summary>三个系数怎样计算</summary><p>令 <i>t</i> = <i>j</i> − 1。不同极大元的新顶点之间各有四种选法，故 <i>n</i><sub>2</sub> = 4 C(ℓ, 2)。若只碰到一个极大元，从 2ℓ 个新点中选一个，再选一个组外的旧点，排除两个附着点，故 <i>n</i><sub>1</sub> = 2ℓ(2<i>t</i> + 1 − 2ℓ)。余下 <i>n</i><sub>0</sub> = <i>M</i><sub>t</sub> − <i>n</i><sub>1</sub> − <i>n</i><sub>2</sub>。</p>
+<p>表中仅列前一行有理想、列号合适且相应系数为正的项。若没有合适的项，该格取零。</p></details>
+<p class="fold">以上取固定理想为空集。英文稿还要控制包含指定理想的扩张，二维递推在这里仍然有用。可查 <a href="logs/index.html#BES.Rec.satisfies">Lean 的整系数等式</a>、<a href="logs/index.html#BES.tableD">前四个 D 值</a>及<a href="logs/index.html#BES.tablePi">相应极限</a>。</p>
+</section>
+<section id="invert">
+<h2>再作一次二项反演，可以恢复每一列</h2>
+<p>固定一个有 <i>b</i> 个菱形的初始理想 <i>B</i>。以 <i>A</i><sub>B</sub>(<i>j</i>) 表示包含它的 <i>j</i> 元理想数。计算 <i>F</i><sub>B</sub>(<i>j</i>, <i>m</i>) 时还要求恰有 <i>m</i> 个极大元在 <i>B</i> 外。删掉的标记都在 <i>B</i> 外，反向从留下的理想中选可用点对，新加的菱形也都在 <i>B</i> 外。故同一双射给出</p>
+<div class="identity">B<sub>h</sub> = A<sub>B</sub>(j−h) C(M<sub>j−h</sub>, h) = ∑<sub>ℓ</sub> C(ℓ, h) F<sub>B</sub>(j, ℓ) .<br>
+F<sub>B</sub>(j, m) = ∑<sub>h=m</sub><sup>j</sup> (−1)<sup>h−m</sup> C(h, m) B<sub>h</sub> .</div>
+<p>第二式是因为先在 ℓ 个极大元中标出 <i>h</i> 个，再在其中选 <i>m</i> 个，相当于先选 <i>m</i> 个，再从其余 ℓ − <i>m</i> 个中标出 <i>h</i> − <i>m</i> 个。求交替和后只有 ℓ = <i>m</i> 留下。</p>
+<p>当 <i>j</i> &lt; <i>b</i> 时总数为 0，<i>j</i> = <i>b</i> 时为 1。若 <i>j</i> &gt; <i>b</i>，在初始理想外必有极大元。此时取 <i>m</i> = 0，第二式左侧为零，将右边 <i>h</i> = 0 的一项移到另一边，即得总数递推。于是<em>扩张总数和每列计数都只依赖于初始理想的大小，与形状无关。</em></p>
+<div class="controls"><label>初始大小 <i>b</i><select id="b"></select></label><label>外部极大元数 <i>m</i><select id="outside"></select></label><button type="button" id="match">与上面的格子对照</button></div>
+<div class="panes">
+<div class="box"><h3>包含初始理想的总数</h3><p id="overInfo"></p><div class="val" id="over"></div></div>
+<div class="box right"><h3>按外部极大元数计数</h3><p id="outInfo"></p><div class="val" id="recovered"></div></div>
+</div>
+<p id="boundary" class="note"></p>
+<details><summary>查看反演的各项</summary>
+<table id="inverse"><thead><tr><th scope="col">h</th><th scope="col">A<sub>B</sub>(j−h)</th><th scope="col">C(M<sub>j−h</sub>, h)</th><th scope="col">C(h, m)</th><th scope="col">带符号贡献</th></tr></thead><tbody></tbody></table>
+</details>
+<p class="fold">这是随修订稿给出的独立推论。原来的二维递推也能看出形状无关，且逐步估计后代数时更直接。正文只列出计算总数和首列的简式。参见<a href="independent/Inversion.lean">反演证明源码</a>中的 <span class="code">recover</span>、<span class="code">totalStep</span>、<span class="code">sameColumns</span> 及<a href="logs/independent/inversion.log">类型和公理记录</a>。正文和英文补篇均不依赖这个推论。</p>
+<details lang="en"><summary>English proof of the extension formula</summary>
+<p>Fix an ideal <i>B</i> of size <i>b</i>. Let <i>A</i><sub>B</sub>(<i>j</i>) count the ideals of size <i>j</i> containing <i>B</i>. Mark <i>h</i> maximal elements outside <i>B</i>. Deleting these elements leaves an ideal containing <i>B</i>. Conversely, any <i>h</i> distinct available pairs of that ideal give a set of marked maximal elements, since their attachment vertices are already present. This proves the first identity above.</p>
+<p>To obtain the second identity, distinguish <i>m</i> of the marked elements and give the choice sign (−1)<sup>h−m</sup>. For fixed distinguished elements, the sum over subsets of the other maximal elements outside <i>B</i> vanishes unless no such element remains. This leaves exactly the ideals counted by <i>F</i><sub>B</sub>(<i>j</i>, <i>m</i>).</p>
+<p>For <i>j</i> &gt; <i>b</i>, at least one maximal element is outside <i>B</i>. Putting <i>m</i> = 0 now expresses <i>A</i><sub>B</sub>(<i>j</i>) in terms of earlier totals. Since the total is zero below <i>b</i> and one at <i>b</i>, it depends on <i>B</i> only through <i>b</i>. The same holds in every column by the second identity.</p></details>
+</section>
+</div>
+<footer class="note">只演示 12 的正倍数，展示上限为 240。计算全部在本机用整数完成。有限次相等检验不代替一般证明。<a href="#top">返回页首</a></footer>
+</main>
+<script>
+"use strict";
+(() => {
+ const get = id => document.getElementById(id);
+ const put = (id,v) => {get(id).textContent = String(v)};
+ const num = id => Number(get(id).value);
+ const cap = 60;
+ const checked = x => {if(!x) throw new Error("Integer consistency check failed")};
+ const M = j => 2*j*j-j+1;
+ const zeroes = n => Array(n).fill(0n);
+ const sum = a => a.reduce((s,v)=>s+v,0n);
+ const fact = (t,l) => {
+   const b=2*l*(l-1), a=2*l*(2*t+1-2*l);
+   return [M(t)-a-b,a,b].map(BigInt);
+ };
+ const row = [[],[0n,1n]], add = [[]];
+ // The original route. Store positive contributions before dividing by m.
+ for(let j=2;j<=cap;++j) {
+   const x=zeroes(j+1), bank=Array.from({length:j+1},()=>[]);
+   for(let l=1;l<j;++l){
+     const f=row[j-1][l];
+     if(f===0n) continue;
+     fact(j-1,l).forEach((a,i)=>{
+       checked(a>=0n);
+       if(!a)return;
+       const m=l+1-i;
+       checked(m>=1 && m<=j);
+       x[m]+=a*f;
+       bank[m].push([i,l,a,f,a*f]);
+     });
+   }
+   for(let m=1;m<=j;m++){
+     checked(x[m]%BigInt(m)===0n);
+     x[m]/=BigInt(m);
+   }
+   row.push(x);
+   add[j]=bank;
+ }
+ // Selected rows of Pascal's triangle. The second route uses only +, − and ×.
+ const needed = new Set(Array.from({length:cap+1},(_,i)=>M(i)));
+ const Pascal=new Map(), y=zeroes(cap+1);
+ y[0]=1n;
+ for(let n=0;n<=M(cap);n++){
+   if(n<=cap || needed.has(n)) Pascal.set(n,y.slice());
+   for(let i=Math.min(n+1,cap);i>0;i--)y[i]+=y[i-1];
+ }
+ const C=(n,h)=>Pascal.get(n)[h];
+ const A=[1n], F=[0n], D=[0n], terms=[[]];
+ for(let j=1;j<=cap;j++){
+   const t=[];
+   for(let h=1;h<=j;h++){
+     const b=A[j-h]*C(M(j-h),h);
+     const s=h%2?b:-b;
+     t.push([h,M(j-h),b,s,BigInt(h)*s]);
+   }
+   terms.push(t);
+   A.push(sum(t.map(r=>r[3])));
+   F.push(sum(t.map(r=>r[4])));
+   D.push(D[j-1]+F[j]);
+ }
+ let checks=0;
+ // Compare every displayed row and every marked identity, including h=j.
+ for(let j=1;j<=cap;j++){
+   checked(F[j]===row[j][1] && A[j]===sum(row[j]));
+   for(const [h,_,b] of terms[j]){
+     checked(b===sum(row[j].map((f,l)=>C(l,h)*f)));
+     checks++;
+   }
+ }
+ [15n,41715n,1378151859n,186535104413523n].forEach((d,i)=>checked(D[3*(i+1)]===d));
+ function options(id,n,v,step=1) {
+   const el=get(id);
+   el.replaceChildren();
+   for(let b=1;b<=n;b++)el.add(new Option(String(b*step),String(b*step)));
+   el.value=String(v);
+ }
+ function grid(id,data,selected=0) {
+   const t=get(id),body=t.tBodies[0],cols=[...t.tHead.rows[0].cells].map(c=>c.textContent);
+   const chunk=document.createDocumentFragment();
+   for(const a of data){
+     const r=document.createElement("tr");
+     if(a[0]===selected && selected)r.className="selected";
+     a.forEach((n,i)=>{
+       const td=r.insertCell();
+       td.dataset.n=cols[i];
+       td.textContent=String(n).replace("-","−");
+     });
+     chunk.appendChild(r);
+   }
+   body.replaceChildren(chunk);
+ }
+ function line(t,slot) {
+   if(t.length>7)return "下表列出全部 "+t.length+" 项及其符号。";
+   return t.map((r,i)=>{
+     const v=r[slot],sg=i%2;
+     return (i?(sg?" − ":" + "):"")+(sg?-v:v);
+   }).join("")+" =";
+ }
+ function showCell(){
+   const j=num("j"),m=num("m");
+   get("base").hidden=j!==1;
+   get("transitions").hidden=j===1;
+   if(j>1) {
+     const b=add[j][m];
+     grid("old",b);
+     const s=sum(b.map(x=>x[4]));
+     put("chosen",b.length?m+" × F("+j+", "+m+") = "+b.map(x=>x[4]).join(" + ")+(b.length>1?" = "+s:""):"没有可贡献的扩张。");
+     checked(s===BigInt(m)*row[j][m]);
+   }
+   put("cell","F("+j+", "+m+") = "+row[j][m]);
+   put("same",m===1?"与标记递推的首列相等。":"此格属于完整的二维表。上面的二分量递推只给出总数和第一列。下方用反演恢复这一列。");
+ }
+ function showMark(){
+   const j=num("j"), h=num("h"), t=terms[j];
+   const a=row[j].slice(1).map((v,i)=>[i+1,v,C(i+1,h),v*C(i+1,h)]);
+   const p=a.filter(x=>x[3]!==0n);
+   const b=sum(a.map(x=>x[3])), d=A[j-h]*C(M(j-h),h);
+   checked(b===d);
+   put("leftText",p.length===0?"没有至少含 "+h+" 个极大元的理想。":
+      p.length>4?"共 "+p.length+" 个非零项，展开见下表。":p.map(x=>x[2]+" × "+x[1]).join(" + ")+" =");
+   put("rightText",A[j-h]+" × C("+M(j-h)+", "+h+") =");
+   put("left",b); put("right",d);
+   put("markInfo","删除后剩 "+(j-h)+" 个菱形。可选 "+M(j-h)+" 个点对。"+
+     (M(j-h)<h?"点对数小于标记数，因而两边都为零。":(j===h?"此时只有空理想。":"")));
+   grid("moments",a);
+   grid("sign",t,h);
+ }
+ function fromZero(id,n,v){
+   const el=get(id);
+   el.replaceChildren();
+   for(let i=0;i<=n;i++)el.add(new Option(String(i),String(i)));
+   el.value=String(v);
+ }
+ function over(){
+   const j=num("j"),b=num("b"),m=num("outside");
+   const z=zeroes(j+1);
+   z[b]=1n;
+   for(let r=b+1;r<=j;r++){
+     for(let h=1;h<=r-b;h++)
+       z[r]+=(h%2?1n:-1n)*z[r-h]*C(M(r-h),h);
+   }
+   const signed=[];
+   for(let h=m;h<=j;h++){
+     const q=C(M(j-h),h), s=C(h,m);
+     signed.push([h,z[j-h],q,s,((h-m)%2?-1n:1n)*s*z[j-h]*q]);
+   }
+   const v=sum(signed.map(r=>r[4]));
+   checked(v>=0n);
+   if(b===0)checked(v===row[j][m] && z[j]===A[j]);
+   if(m===0)checked(v===(b===j?1n:0n));
+   put("overInfo","b = "+b+"，j = "+j);
+   put("over",z[j]);
+   put("outInfo","b = "+b+"，j = "+j+"，m = "+m);
+   put("recovered",v);
+   put("boundary",b===j?"没有新菱形。总数是 1，只有第 0 列取 1。":
+     m===0?"真扩张一定有外部极大元，第 0 列为零。":
+     m>j-b?"新菱形不足 "+m+" 个，故本格为零。":
+     b===0?"初始理想为空，此格恰为 F("+j+", "+m+")。":
+     "这里的 m 只统计初始理想之外的极大元。");
+   grid("inverse",signed);
+ }
+ function showRow(){
+   const k=num("k"), j=num("j"), r=k/4;
+   options("h",j,1);
+   options("m",j,1);
+   const t=terms[j];
+   put("aSum",line(t,3));put("a","A("+j+") = "+A[j]);
+   put("fSum",line(t,4));put("first","F("+j+", 1) = "+F[j]);
+   grid("firsts",Array.from({length:r},(_,i)=>[i+1,A[i+1],row[i+1][1],F[i+1],D[i+1]]),j);
+   showMark();showCell();
+   fromZero('b',j,0);fromZero('outside',j,1);over();
+ }
+ function showK(){
+   const k=num("k"),r=k/4,d=D[r];
+   options("j",r,r);
+   put("cutoff","计至第 "+r+" 层");
+   put("total",d);put("ratio",(2n*d+1n)+" / "+(12n*d+4n));put("gap","1 / "+(36n*d+12n));
+   put("exampleText",k===12?"第 1、2、3 层分别增加 1、2、12 个菱形，合计 15 个。构造有 31 条边和 92 个付费点对。":
+     "菱形总数为从第 1 层到第 "+r+" 层的首列之和。下方可切换其中任意一行，总数及极限保持不变。");
+   showRow();
+ }
+ options("k",20,12,12);
+ get("k").onchange=showK;
+ get("b").onchange=over;
+ get("outside").onchange=over;
+ get("match").onclick=()=>{get("b").value="0";get("outside").value=get("m").value;over()};
+ get("j").onchange=showRow;
+ get("h").onchange=showMark;
+ get("m").onchange=showCell;
+ get("column").onclick=()=>{ get("m").value="1";showCell() };
+ get("example").onclick=()=>{ get("k").value="12";showK() };
+ get("last").onclick=()=>{ get("j").value=String(num("k")/4);showRow() };
+ showK();
+ put("status","已逐行核对前 60 行的总数、首列和 "+checks+" 个标记恒等式。");
+ get("app").hidden=false;
+})();
+</script>
+</body></html>

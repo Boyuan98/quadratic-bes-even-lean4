@@ -1,0 +1,545 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Paper imports 201 local modules including itself.
+Revision imports 235 local modules including itself.
+TemplateAll imports 248 local modules including itself.
+Original modules, independent imports and separate proof trees PASS
+All 248 original module inputs checked. Recompiling 38 including TileCert.
+Checking IndependentSpec
+def Independent.vertexTest : {α : Type} → [DecidableEq α] → ℕ → Finset (Finset α) → Prop :=
+fun {α} [DecidableEq α] k E => (∀ e ∈ E, #e = 3) ∧ ∀ (U : Finset α), #U ≤ k + 2 → #({e ∈ E | e ⊆ U}) < k
+def Independent.sizes : (α : Type) → [DecidableEq α] → ℕ → Set ℕ :=
+fun α [DecidableEq α] k => {s | ∃ E, vertexTest k E ∧ #E = s}
+def Independent.counts : (ℕ → ℕ → ℕ) → Prop :=
+fun F =>
+  (∀ (l : ℕ), F 0 l = 0) ∧
+    (∀ (j : ℕ), F j 0 = 0) ∧
+      (∀ (l : ℕ), F 1 l = if l = 1 then 1 else 0) ∧
+        ∀ (j : ℕ),
+          1 ≤ j →
+            ∀ (m : ℕ),
+              1 ≤ m →
+                ↑m * ↑(F (j + 1) m) =
+                  ∑ l ∈ Icc 1 j,
+                    ∑ i ∈ range 3,
+                      have n₂ := 4 * ↑(l.choose 2);
+                      have n₁ := 2 * ↑l * (2 * ↑j + 1 - 2 * ↑l);
+                      have n₀ := 2 * ↑j * ↑j - ↑j + 1 - n₁ - n₂;
+                      if m + i = l + 1 then (if i = 0 then n₀ else if i = 1 then n₁ else n₂) * ↑(F j l) else 0
+def Independent.total : (ℕ → ℕ → ℕ) → ℕ → ℕ :=
+fun F k => ∑ j ∈ Icc 1 (k / 4), F j 1
+def Independent.conclusions : Prop :=
+∃! F,
+  counts F ∧
+    ∃ d,
+      (∀ (k : ℕ),
+          2 ≤ k →
+            ∃ f,
+              (∀ (α : Type) [inst : Fintype α] [inst_1 : DecidableEq α], IsGreatest (sizes α k) (f (Fintype.card α))) ∧
+                Tendsto (fun n => ↑(f n) / ↑n ^ 2) atTop (𝓝 (d k))) ∧
+        d 2 = 1 / 6 ∧
+          d 4 = 7 / 36 ∧
+            d 6 = 61 / 330 ∧
+              (∀ (k : ℕ),
+                  8 ≤ k →
+                    2 ∣ k →
+                      (¬3 ∣ k ∨ k % 12 = 6 ∨ 12 ∣ k) ∧
+                        (¬3 ∣ k → d k = 3 / 16) ∧
+                          (k % 12 = 6 → d k = 2 / 11) ∧
+                            (12 ∣ k → d k = (2 * ↑(total F k) + 1) / (12 * ↑(total F k) + 4))) ∧
+                (∀ (m : ℕ),
+                    1 ≤ m →
+                      d (12 * m) - 1 / 6 = 1 / (36 * ↑(total F (12 * m)) + 12) ∧
+                        ∃ R,
+                          |R| ≤ 15 * ↑(12 * m) ∧
+                            d (12 * m) - 1 / 6 = Real.exp (-(↑(12 * m) / 4 * Real.log ↑(12 * m)) + R)) ∧
+                  (∀ (a b : ℕ), 1 ≤ a → a < b → d (12 * b) < d (12 * a)) ∧
+                    Tendsto (fun m => d (12 * m)) atTop (𝓝 (1 / 6)) ∧
+                      ∀ (x : ℝ),
+                        (∃ s, StrictMono s ∧ (∀ (i : ℕ), 2 ∣ s i) ∧ Tendsto (fun i => d (s i)) atTop (𝓝 x)) ↔
+                          x = 1 / 6 ∨ x = 2 / 11 ∨ x = 3 / 16
+def Independent.places : ℕ → ℕ :=
+fun i => (2 * i + 3).choose 2 - (6 * i + 2)
+def Independent.signed : (ℕ → ℤ × ℤ) → Prop :=
+fun v =>
+  v 0 = (1, 0) ∧
+    ∀ (j : ℕ),
+      1 ≤ j →
+        have a := fun h => (-1) ^ (h - 1) * (v (j - h)).1 * ↑((places (j - h)).choose h);
+        v j = (∑ h ∈ Icc 1 j, a h, ∑ h ∈ Icc 1 j, ↑h * a h)
+def Independent.revised : Prop :=
+∃! v,
+  signed v ∧
+    (∀ (F : ℕ → ℕ → ℕ), counts F → ∀ (j : ℕ), (v j).2 = ↑(F j 1)) ∧
+      ∀ (k : ℕ),
+        8 ≤ k →
+          2 ∣ k →
+            ∃ f,
+              (∀ (α : Type) [inst : Fintype α] [inst_1 : DecidableEq α], IsGreatest (sizes α k) (f (Fintype.card α))) ∧
+                have z := ∑ j ∈ Icc 1 (k / 4), (v j).2;
+                have L := if ¬3 ∣ k then 3 / 16 else if k % 12 = 6 then 2 / 11 else (2 * ↑z + 1) / (12 * ↑z + 4);
+                Tendsto (fun n => ↑(f n) / ↑n ^ 2) atTop (𝓝 L)
+def Independent.admissible : ℕ → Finset (Finset ℕ) → Prop :=
+fun k E => vertexTest k E ∧ ∀ (j : ℕ), 1 ≤ j → j < k → ∀ (U : Finset ℕ), #U ≤ j + 1 → #({e ∈ E | e ⊆ U}) < j
+def Independent.required : ℕ → Finset (Finset ℕ) → Finset (Finset ℕ) :=
+fun k E => {p ∈ powersetCard 2 (E.biUnion id) | ∃ S ⊆ E, S.Nonempty ∧ #S ≤ k / 2 ∧ #(S.biUnion id ∪ p) ≤ #S + 2}
+def Independent.possible : ℕ → ℕ → ℕ → Prop :=
+fun k e p => ∃ E, admissible k E ∧ E.Nonempty ∧ #E = e ∧ #(required k E) = p
+def Independent.values : ℕ → Set ℝ :=
+fun k => {x | ∃ e p, possible k e p ∧ x = ↑e / (2 * ↑p)}
+def Independent.limitValue : (ℕ → ℕ → ℕ) → ℕ → ℝ :=
+fun F k =>
+  if ¬2 ∣ k then 1 / 5
+  else
+    if k = 2 then 1 / 6
+    else
+      if k = 4 then 7 / 36
+      else
+        if k = 6 then 61 / 330
+        else if ¬3 ∣ k then 3 / 16 else if k % 12 = 6 then 2 / 11 else (2 * ↑(total F k) + 1) / (12 * ↑(total F k) + 4)
+def Independent.primitive : (ℕ → ℕ → ℕ) → ℕ → ℕ × ℕ :=
+fun F k =>
+  if k = 2 then (1, 3)
+  else
+    if k = 3 then (2, 5)
+    else if k = 4 then (7, 18) else if k = 6 then (61, 165) else (2 * total F k + 1, 6 * total F k + 2)
+def Independent.factor : ℕ → ℕ :=
+fun k => if ¬2 ∣ k then 5 else if ¬3 ∣ k then 8 else 11
+def Independent.finiteTemplates : Prop :=
+∃! F,
+  counts F ∧
+    ∀ (k : ℕ),
+      2 ≤ k →
+        ∃ f,
+          (∀ (α : Type) [inst : Fintype α] [inst_1 : DecidableEq α], IsGreatest (sizes α k) (f (Fintype.card α))) ∧
+            Tendsto (fun n => ↑(f n) / ↑n ^ 2) atTop (𝓝 (limitValue F k)) ∧
+              IsLUB (values k) (limitValue F k) ∧
+                (limitValue F k ∈ values k ↔ k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 6 ∨ 12 ∣ k) ∧
+                  (∀ (e p : ℕ),
+                      possible k e p →
+                        ¬(k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 6 ∨ 12 ∣ k) →
+                          1 / (2 * ↑(factor k) * ↑p) ≤ limitValue F k - ↑e / (2 * ↑p) ∧
+                            limitValue F k / (↑(factor k) * ↑e + 1) ≤ limitValue F k - ↑e / (2 * ↑p)) ∧
+                    (∀ (E P : ℕ → ℕ),
+                        (∀ (i : ℕ), possible k (E i) (P i)) →
+                          ¬(k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 6 ∨ 12 ∣ k) →
+                            Tendsto (fun i => ↑(E i) / (2 * ↑(P i))) atTop (𝓝 (limitValue F k)) →
+                              Tendsto E atTop atTop) ∧
+                      ∀ (e p : ℕ),
+                        possible k e p ∧ ↑e / (2 * ↑p) = limitValue F k ↔
+                          (k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 6 ∨ 12 ∣ k) ∧
+                            ∃ t, 1 ≤ t ∧ e = t * (primitive F k).1 ∧ p = t * (primitive F k).2
+Checking TileCert
+'BES.Tile.cert4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BES.Tile.cert6' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TileValid
+'BES.Tile.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BES.Tile.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PaperSmall
+'BES.piSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BES.theorem93' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BES.allEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TemplateSmall
+Checking Paper
+theorem11Standalone : ∃! F,
+  (∀ (l : ℕ), F 0 l = 0) ∧
+    (∀ (j : ℕ), F j 0 = 0) ∧
+      (∀ (l : ℕ), F 1 l = if l = 1 then 1 else 0) ∧
+        (∀ (j : ℕ),
+            1 ≤ j →
+              ∀ (m : ℕ),
+                1 ≤ m →
+                  ↑m * ↑(F (j + 1) m) =
+                    ∑ l ∈ Icc 1 j,
+                      ∑ i ∈ range 3,
+                        have n₂ := 4 * ↑(l.choose 2);
+                        have n₁ := 2 * ↑l * (2 * ↑j + 1 - 2 * ↑l);
+                        have n₀ := 2 * ↑j * ↑j - ↑j + 1 - n₁ - n₂;
+                        if m + i = l + 1 then (if i = 0 then n₀ else if i = 1 then n₁ else n₂) * ↑(F j l) else 0) ∧
+          ∀ (k : ℕ),
+            8 ≤ k →
+              Even k →
+                ∃ f,
+                  (∀ (n : ℕ),
+                      IsGreatest {m | ∃ E, (∀ e ∈ E, #e = 3) ∧ (∀ S ⊆ E, #S = k → k + 3 ≤ #(S.biUnion id)) ∧ #E = m}
+                        (f n)) ∧
+                    have D := ∑ j ∈ Icc 1 (k / 4), F j 1;
+                    have L := if ¬3 ∣ k then 3 / 16 else if k % 12 = 6 then 2 / 11 else (2 * ↑D + 1) / (12 * ↑D + 4);
+                    Tendsto (fun n => ↑(f n) / ↑n ^ 2) atTop (𝓝 L) ∧
+                      ∀ (ε : ℝ), 0 < ε → ∃ N, 1 ≤ N ∧ ∀ n ≥ N, |↑(f n) / ↑n ^ 2 - L| < ε
+'BES.theorem11Standalone' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem11Paper : ∃! F,
+  Rec.Recurrence41 F ∧
+    ∀ (k : ℕ),
+      8 ≤ k →
+        Even k →
+          ∃ f,
+            (∀ (n : ℕ),
+                IsGreatest {m | ∃ E, (∀ e ∈ E, #e = 3) ∧ (∀ S ⊆ E, #S = k → k + 3 ≤ #(S.biUnion id)) ∧ #E = m} (f n)) ∧
+              Tendsto (fun n => ↑(f n) / ↑n ^ 2) atTop
+                (𝓝
+                  (if ¬3 ∣ k then 3 / 16
+                  else
+                    if k % 12 = 6 then 2 / 11
+                    else
+                      have z := ∑ j ∈ range (k / 4), F (j + 1) 1;
+                      (2 * ↑z + 1) / (12 * ↑z + 4)))
+'BES.theorem11Paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BES.branches11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BES.lower11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BES.upper11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BES.squeeze11' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RevisionBlocks
+Checking RevisionBoundary
+Checking RevisionChain
+Checking RevisionCosts
+Checking RevisionMarked
+Checking RevisionPaths
+Checking RevisionRequest
+Checking RevisionRestore
+Checking RevisionPrimary
+Checking RevisionSubsums
+Checking TemplateRestore
+Checking RevisionRoot
+Checking RevisionEighteen
+Checking RevisionGroups
+Checking RevisionSix
+Checking RevisionSevenSets
+Checking TemplateSix
+Checking RevisionReturn
+Checking RevisionSevenNames
+Checking RevisionSevenSum
+Checking TemplateSup
+Checking RevisionReturnB
+Checking RevisionReturnEnds
+Checking RevisionSevenReal
+Checking RevisionReturnCounts
+Checking RevisionReturnI
+Checking RevisionEight
+Checking RevisionReturnII
+Checking RevisionLate
+Checking RevisionRules
+Checking RevisionSparse
+Checking Revision
+Checking TemplateAll
+Checking IndependentCheck
+@equivalent : ∀ {α : Type} [inst : DecidableEq α] {k : ℕ} (E : Finset (Finset α)), vertexTest k E ↔ Avoid k E
+'Independent.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@arbitraryVertices : ∀ {α : Type} [inst : DecidableEq α] {k : ℕ} [inst_1 : Fintype α],
+  2 ≤ k → IsGreatest (sizes α k) (extremum (Fintype.card α) (Avoid k))
+'Independent.arbitraryVertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Independent.verified : conclusions :=
+have h := Rec.satisfies;
+Exists.intro Rec.f
+  ⟨⟨⟨h.empty, ⟨h.sentinel, ⟨h.first, h.step⟩⟩⟩,
+      Exists.intro piBES
+        ⟨fun k hk =>
+          Exists.intro (fun n => extremum n (Avoid k)) ⟨fun x x_1 x_2 => arbitraryVertices hk, (theorem21 hk).left⟩,
+          ⟨piTwo,
+            ⟨piFour,
+              ⟨piSix,
+                ⟨fun k hk e =>
+                  Eq.mpr
+                    (id
+                      (congrArg
+                        (fun _a =>
+                          (¬3 ∣ k ∨ k % 12 = 6 ∨ 12 ∣ k) ∧
+                            (¬3 ∣ k → piBES k = 3 / 16) ∧
+                              (k % 12 = 6 → piBES k = 2 / 11) ∧ (12 ∣ k → piBES k = (2 * ↑_a + 1) / (12 * ↑_a + 4)))
+                        (totals k)))
+                    (branches11 k hk (even_iff_two_dvd.mpr e)),
+                  ⟨fun m hm =>
+                    Eq.mpr
+                      (id
+                        (congrArg
+                          (fun _a =>
+                            piBES (12 * m) - 1 / 6 = 1 / (36 * ↑_a + 12) ∧
+                              ∃ R,
+                                |R| ≤ 15 * ↑(12 * m) ∧
+                                  piBES (12 * m) - 1 / 6 = Real.exp (-(↑(12 * m) / 4 * Real.log ↑(12 * m)) + R))
+                          (totals (12 * m))))
+                      ⟨error12 hm, corollary12Rate hm⟩,
+                    ⟨fun x x_1 a b => strictTwelve a b,
+                      ⟨multiplesLimit, fun x =>
+                        Eq.mp
+                          (congrFun'
+                            (congrArg Iff
+                              (congrArg Exists
+                                (funext fun f =>
+                                  congrArg (And (StrictMono f))
+                                    (congrFun' (congrArg And (forall_congr fun i => verified._simp_1_1))
+                                      (Tendsto (fun i => piBES (f i)) atTop (𝓝 x))))))
+                            (x = 1 / 6 ∨ x = 2 / 11 ∨ x = 3 / 16))
+                          (corollary12 x)⟩⟩⟩⟩⟩⟩⟩⟩⟩,
+    fun G a =>
+    And.casesOn a fun left right =>
+      And.casesOn left fun a right =>
+        And.casesOn right fun b right =>
+          And.casesOn right fun c d => Rec.unique { empty := a, sentinel := b, first := c, step := d }⟩
+'Independent.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.placeCount' depends on axioms: [propext, Quot.sound]
+'Independent.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.sameCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Independent.revisedVerified : revised :=
+Exists.intro Revision.columns
+  ⟨⟨(sameCounts Revision.columns).mpr Revision.actualCounts,
+      ⟨fun F a =>
+        And.casesOn (motive := fun x => ∀ (j : ℕ), (Revision.columns j).2 = ↑(F j 1)) a fun a right =>
+          And.casesOn (motive := fun x => ∀ (j : ℕ), (Revision.columns j).2 = ↑(F j 1)) right fun b right =>
+            And.casesOn (motive := fun x => ∀ (j : ℕ), (Revision.columns j).2 = ↑(F j 1)) right fun c d j =>
+              Eq.ndrec (motive := fun F =>
+                (∀ (l : ℕ), F 0 l = 0) →
+                  (∀ (j : ℕ), F j 0 = 0) →
+                    (∀ (l : ℕ), F 1 l = if l = 1 then 1 else 0) →
+                      (∀ (j : ℕ),
+                          1 ≤ j →
+                            ∀ (m : ℕ),
+                              1 ≤ m →
+                                ↑m * ↑(F (j + 1) m) =
+                                  ∑ l ∈ Icc 1 j,
+                                    ∑ i ∈ range 3,
+                                      have n₂ := 4 * ↑(l.choose 2);
+                                      have n₁ := 2 * ↑l * (2 * ↑j + 1 - 2 * ↑l);
+                                      have n₀ := 2 * ↑j * ↑j - ↑j + 1 - n₁ - n₂;
+                                      if m + i = l + 1 then (if i = 0 then n₀ else if i = 1 then n₁ else n₂) * ↑(F j l)
+                                      else 0) →
+                        (Revision.columns j).2 = ↑(F j 1))
+                (fun a b c d => Eq.refl (Revision.columns j).2)
+                (Eq.symm (Rec.unique { empty := a, sentinel := b, first := c, step := d })) a b c d,
+        fun k hk e =>
+        Exists.intro (fun n => extremum n (Avoid k))
+          ⟨fun x x_1 x_2 => arbitraryVertices (Decidable.byContradiction fun a => revisedVerified._proof_1_1 k hk e a),
+            have eq :=
+              Eq.mpr (id (congrArg (fun _a => ∑ j ∈ Icc 1 (k / 4), (Revision.columns j).2 = ↑_a) (Eq.symm (totals k))))
+                (Eq.mpr
+                  (id (congrArg (fun _a => ∑ j ∈ Icc 1 (k / 4), (Revision.columns j).2 = ↑_a) (total.eq_1 Rec.f k)))
+                  (Eq.mpr
+                    (id
+                      (congrArg (fun _a => ∑ j ∈ Icc 1 (k / 4), (Revision.columns j).2 = _a)
+                        (Nat.cast_sum (Icc 1 (k / 4)) fun j => Rec.f j 1)))
+                    (Eq.refl (∑ j ∈ Icc 1 (k / 4), (Revision.columns j).2))));
+            id
+              (Eq.mpr
+                (id
+                  (congrArg
+                    (fun _a =>
+                      Tendsto (fun n => ↑(extremum n (Avoid k)) / ↑n ^ 2) atTop
+                        (𝓝 (if ¬3 ∣ k then 3 / 16 else if k % 12 = 6 then 2 / 11 else (2 * ↑_a + 1) / (12 * ↑_a + 4))))
+                    eq))
+                (Eq.mpr
+                  (id
+                    (congrArg
+                      (fun _a =>
+                        Tendsto (fun n => ↑(extremum n (Avoid k)) / ↑n ^ 2) atTop
+                          (𝓝 (if ¬3 ∣ k then 3 / 16 else if k % 12 = 6 then 2 / 11 else (2 * _a + 1) / (12 * _a + 4))))
+                      (Int.cast_natCast (D k))))
+                  (Revision.revisedLimit k hk (even_iff_two_dvd.mpr e))))⟩⟩⟩,
+    fun x y => Revision.countsUnique ((sameCounts x).mp y.left)⟩
+'Independent.revisedVerified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.admissibleIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.supportEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.possibleIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Independent.templatesVerified : finiteTemplates :=
+have h := Rec.satisfies;
+Exists.intro Rec.f
+  ⟨⟨⟨h.empty, ⟨h.sentinel, ⟨h.first, h.step⟩⟩⟩, fun k hk =>
+      Exists.intro (fun n => extremum n (Avoid k))
+        ⟨fun x x_1 x_2 => arbitraryVertices hk,
+          And.casesOn (Templates.allFacts hk) fun lim right =>
+            And.casesOn right fun sup right =>
+              And.casesOn right fun att right =>
+                And.casesOn right fun loss right =>
+                  And.casesOn right fun grow sizesAt =>
+                    have same :=
+                      Eq.mpr (id (congrArg (fun _a => Tendsto (density k) atTop (𝓝 _a)) (limitValue.eq_1 Rec.f k)))
+                        (Eq.mpr
+                          (id
+                            (congrArg
+                              (fun _a =>
+                                Tendsto (density k) atTop
+                                  (𝓝
+                                    (if ¬2 ∣ k then 1 / 5
+                                    else
+                                      if k = 2 then 1 / 6
+                                      else
+                                        if k = 4 then 7 / 36
+                                        else
+                                          if k = 6 then 61 / 330
+                                          else
+                                            if ¬3 ∣ k then 3 / 16
+                                            else if k % 12 = 6 then 2 / 11 else (2 * ↑_a + 1) / (12 * ↑_a + 4))))
+                              (totals k)))
+                          lim);
+                    have eq := tendsto_nhds_unique same (theorem21 hk).left;
+                    have sets :=
+                      Set.ext fun x =>
+                        of_eq_true
+                          (Eq.trans
+                            (congrFun'
+                              (congrArg Iff
+                                (congrFun'
+                                  (congrArg Membership.mem
+                                    (congrArg Set.ofPred
+                                      (funext fun x =>
+                                        congrArg Exists
+                                          (funext fun e =>
+                                            congrArg Exists
+                                              (funext fun p =>
+                                                congrFun' (congrArg And ((fun e p => propext (possibleIff hk e p)) e p))
+                                                  (x = ↑e / (2 * ↑p)))))))
+                                  x))
+                              (∃ e p, Templates.feasible k e p ∧ x = ↑e / (2 * ↑p)))
+                            (iff_self (∃ e p, Templates.feasible k e p ∧ x = ↑e / (2 * ↑p))));
+                    have pr :=
+                      Eq.mpr (id (congrArg (fun _a => _a = Templates.counts k) (primitive.eq_1 Rec.f k)))
+                        (Eq.mpr
+                          (id
+                            (congrArg
+                              (fun _a =>
+                                (if k = 2 then (1, 3)
+                                  else
+                                    if k = 3 then (2, 5)
+                                    else
+                                      if k = 4 then (7, 18)
+                                      else if k = 6 then (61, 165) else (2 * _a + 1, 6 * _a + 2)) =
+                                  Templates.counts k)
+                              (totals k)))
+                          (Eq.refl
+                            (if k = 2 then (1, 3)
+                            else
+                              if k = 3 then (2, 5)
+                              else
+                                if k = 4 then (7, 18) else if k = 6 then (61, 165) else (2 * D k + 1, 6 * D k + 2))));
+                    ⟨same,
+                      Eq.mpr
+                        (id
+                          (congrArg
+                            (fun _a =>
+                              IsLUB (values k) _a ∧
+                                (_a ∈ values k ↔ k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 6 ∨ 12 ∣ k) ∧
+                                  (∀ (e p : ℕ),
+                                      possible k e p →
+                                        ¬(k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 6 ∨ 12 ∣ k) →
+                                          1 / (2 * ↑(factor k) * ↑p) ≤ _a - ↑e / (2 * ↑p) ∧
+                                            _a / (↑(factor k) * ↑e + 1) ≤ _a - ↑e / (2 * ↑p)) ∧
+                                    (∀ (E P : ℕ → ℕ),
+                                        (∀ (i : ℕ), possible k (E i) (P i)) →
+                                          ¬(k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 6 ∨ 12 ∣ k) →
+                                            Tendsto (fun i => ↑(E i) / (2 * ↑(P i))) atTop (𝓝 _a) →
+                                              Tendsto E atTop atTop) ∧
+                                      ∀ (e p : ℕ),
+                                        possible k e p ∧ ↑e / (2 * ↑p) = _a ↔
+                                          (k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 6 ∨ 12 ∣ k) ∧
+                                            ∃ t, 1 ≤ t ∧ e = t * (primitive Rec.f k).1 ∧ p = t * (primitive Rec.f k).2)
+                            eq))
+                        (Eq.mpr
+                          (id
+                            (congrArg
+                              (fun _a =>
+                                IsLUB _a (piBES k) ∧
+                                  (piBES k ∈ _a ↔ k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 6 ∨ 12 ∣ k) ∧
+                                    (∀ (e p : ℕ),
+                                        possible k e p →
+                                          ¬(k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 6 ∨ 12 ∣ k) →
+                                            1 / (2 * ↑(factor k) * ↑p) ≤ piBES k - ↑e / (2 * ↑p) ∧
+                                              piBES k / (↑(factor k) * ↑e + 1) ≤ piBES k - ↑e / (2 * ↑p)) ∧
+                                      (∀ (E P : ℕ → ℕ),
+                                          (∀ (i : ℕ), possible k (E i) (P i)) →
+                                            ¬(k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 6 ∨ 12 ∣ k) →
+                                              Tendsto (fun i => ↑(E i) / (2 * ↑(P i))) atTop (𝓝 (piBES k)) →
+                                                Tendsto E atTop atTop) ∧
+                                        ∀ (e p : ℕ),
+                                          possible k e p ∧ ↑e / (2 * ↑p) = piBES k ↔
+                                            (k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 6 ∨ 12 ∣ k) ∧
+                                              ∃ t,
+                                                1 ≤ t ∧ e = t * (primitive Rec.f k).1 ∧ p = t * (primitive Rec.f k).2)
+                              sets))
+                          (Eq.mpr
+                            (id
+                              (congrArg
+                                (fun _a =>
+                                  IsLUB (Templates.ratios k) (piBES k) ∧
+                                    (piBES k ∈ Templates.ratios k ↔ k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 6 ∨ 12 ∣ k) ∧
+                                      (∀ (e p : ℕ),
+                                          possible k e p →
+                                            ¬(k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 6 ∨ 12 ∣ k) →
+                                              1 / (2 * ↑(factor k) * ↑p) ≤ piBES k - ↑e / (2 * ↑p) ∧
+                                                piBES k / (↑(factor k) * ↑e + 1) ≤ piBES k - ↑e / (2 * ↑p)) ∧
+                                        (∀ (E P : ℕ → ℕ),
+                                            (∀ (i : ℕ), possible k (E i) (P i)) →
+                                              ¬(k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 6 ∨ 12 ∣ k) →
+                                                Tendsto (fun i => ↑(E i) / (2 * ↑(P i))) atTop (𝓝 (piBES k)) →
+                                                  Tendsto E atTop atTop) ∧
+                                          ∀ (e p : ℕ),
+                                            possible k e p ∧ ↑e / (2 * ↑p) = piBES k ↔
+                                              (k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 6 ∨ 12 ∣ k) ∧
+                                                ∃ t, 1 ≤ t ∧ e = t * _a.1 ∧ p = t * _a.2)
+                                pr))
+                            ⟨sup,
+                              ⟨att,
+                                ⟨fun e p h x => loss e p ((possibleIff hk e p).mp h) x,
+                                  ⟨fun E P f => grow E P fun i => (possibleIff hk (E i) (P i)).mp (f i), fun e p =>
+                                    Eq.mpr
+                                      (id
+                                        (congrArg
+                                          (fun _a =>
+                                            _a ∧ ↑e / (2 * ↑p) = piBES k ↔
+                                              (k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 6 ∨ 12 ∣ k) ∧
+                                                ∃ t,
+                                                  1 ≤ t ∧
+                                                    e = t * (Templates.counts k).1 ∧ p = t * (Templates.counts k).2)
+                                          (propext (possibleIff hk e p))))
+                                      (sizesAt e p)⟩⟩⟩⟩))⟩⟩⟩,
+    fun G a =>
+    And.casesOn a fun left right =>
+      And.casesOn left fun a right =>
+        And.casesOn right fun b right =>
+          And.casesOn right fun c d => Rec.unique { empty := a, sentinel := b, first := c, step := d }⟩
+'Independent.templatesVerified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Inversion
+@[expose] def Inversion.markedOver : Shape → ℕ → ℕ → Finset ((_ : Shape) × Shape) :=
+fun B j h => (above B j).sigma fun J => powersetCard h (live B J)
+'Inversion.markedOver' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[expose] def Inversion.choicesOver : Shape → ℕ → ℕ → Finset ((_ : Shape) × Shape) :=
+fun B j h => (above B j).sigma fun J => powersetCard h (legal J)
+'Inversion.choicesOver' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[expose] def Inversion.totalOver : Shape → ℕ → ℕ :=
+fun B j => #(above B j)
+'Inversion.totalOver' depends on axioms: [propext, Classical.choice, Quot.sound]
+@overBijection : ∀ {j h : ℕ} (B : Shape), h ≤ j → #(markedOver B j h) = #(choicesOver B (j - h) h)
+'Inversion.overBijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@overMoments : ∀ {j h : ℕ} (B : Shape),
+  h ≤ j → ∑ l ∈ range (j + 1), N B j l * l.choose h = totalOver B (j - h) * (M (j - h)).choose h
+'Inversion.overMoments' depends on axioms: [propext, Classical.choice, Quot.sound]
+@oneColumn : ∀ {j l m : ℕ},
+  l ≤ j → m ≤ j → ∑ t ∈ range (j - m + 1), (-1) ^ t * ↑((m + t).choose m) * ↑(l.choose (m + t)) = if l = m then 1 else 0
+'Inversion.oneColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@recover : ∀ {j m : ℕ} (B : Shape),
+  m ≤ j →
+    ↑(N B j m) =
+      ∑ t ∈ range (j - m + 1),
+        (-1) ^ t * ↑((m + t).choose m) * (↑(totalOver B (j - (m + t))) * ↑((M (j - (m + t))).choose (m + t)))
+'Inversion.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@totalStep : ∀ {B : Shape} {j : ℕ},
+  Good B →
+    #B < j →
+      ↑(totalOver B j) = ∑ t ∈ range j, (-1) ^ t * (↑(totalOver B (j - (t + 1))) * ↑((M (j - (t + 1))).choose (t + 1)))
+'Inversion.totalStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+@startSize : ∀ {B : Shape}, Good B → totalOver B #B = 1
+'Inversion.startSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+@beforeSize : ∀ {j : ℕ} (B : Shape), j < #B → totalOver B j = 0
+'Inversion.beforeSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+@sameTotals : ∀ {B E : Shape}, Good B → Good E → #B = #E → ∀ (j : ℕ), totalOver B j = totalOver E j
+'Inversion.sameTotals' depends on axioms: [propext, Classical.choice, Quot.sound]
+@sameColumns : ∀ {B E : Shape}, Good B → Good E → #B = #E → ∀ (j m : ℕ), N B j m = N E j m
+'Inversion.sameColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+@originalTable : ∀ {j m : ℕ},
+  1 ≤ j →
+    m ≤ j →
+      ↑(Rec.f j m) =
+        ∑ t ∈ range (j - m + 1),
+          (-1) ^ t * ↑((m + t).choose m) * (↑(A (j - (m + t))) * ↑((M (j - (m + t))).choose (m + t)))
+'Inversion.originalTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Extended
+{"exporter": {"exporter": {"name": "lean4export", "version": "3.1.0"}, "format": {"version": "3.1.0"}, "lean": {"githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9", "version": "4.36.0"}}, "bytes": 370180172, "sha256": "4b3555c8aa4e17dc251b59ab85542cc4e6e13332040768e89871391650c0c3e8", "project_roots": 1687, "exported_theorems": 37228, "exported_defs": 9559, "inductive_groups": 1006, "axioms": ["Classical.choice", "Quot.sound", "propext"]}
+PASS: every named project theorem occurs as a theorem with its proof in the export. Exported axioms match the whitelist.
+INCREMENTAL BUILD PASS. The previous modules have not been edited.

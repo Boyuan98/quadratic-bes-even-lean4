@@ -1,0 +1,10 @@
+Inversion.overBijection
+Inversion.overMoments
+Inversion.oneColumn
+Inversion.recover
+Inversion.totalStep
+Inversion.startSize
+Inversion.beforeSize
+Inversion.sameTotals
+Inversion.sameColumns
+Inversion.originalTable

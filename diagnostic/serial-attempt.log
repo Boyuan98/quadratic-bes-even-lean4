@@ -1,0 +1,54 @@
+python3 kernels.py check con-leche con-ron --existing [expanded, verified certificate]
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Started 2026-12-26T06:55:11+00:00 LEAN_NUM_THREADS = 1
+Extended certificate 369986759 bytes, SHA-256 ebacce73d02ab7a00e07752d2d22f8412dfd82ad133b18eb831a1719465ee9dd
+Tool con-leche --verified --jobs=2 binary SHA-256 a6380d68b4fb364189821dd4692569c11536de0a1e3aaefea06028c0d67bb193 2026-12-26T06:55:12+00:00
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 47688 declarations (--verified)
+con-leche exit 0 elapsed 215.44 s cumulative child peak RSS (Linux KiB) 5266096
+Result con-leche PASS
+Tool con-ron --verified --jobs=1 --progress=2500 binary SHA-256 4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef 2026-12-26T06:58:47+00:00
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: parse done: 47718 fold records — 47710 declarations after the 8 built-in prelude records (8 stream copies of prelude records dropped) t=3.162s (parse 3.162s)
+con-ron: install 0/47718 basis t=3.162s
+con-ron: install 2500/47718 thm CauSeq.addGroupWithOne._proof_9 t=7.542s
+con-ron: install 5000/47718 def Real.instNatCast t=7.920s
+con-ron: install 7500/47718 thm CauSeq.instPreorderAbs._proof_2 t=8.503s
+con-ron: install 10000/47718 thm Mathlib.Meta.NormNum.IsNat.to_isInt t=8.905s
+con-ron: install 12500/47718 thm BES.Six.Record3.size t=10.285s
+con-ron: install 15000/47718 def Nat.descFactorial t=10.783s
+con-ron: install 17500/47718 thm inv_lt_iff_one_lt_mul₀' t=11.542s
+con-ron: install 20000/47718 thm subset_interior_iff_nhds t=12.667s
+con-ron: install 22500/47718 thm and_congr_right' t=13.696s
+con-ron: install 25000/47718 def UniformOnFun.uniformSpace t=14.964s
+con-ron: install 27500/47718 thm ConvexOn.convex_lt t=16.095s
+con-ron: install 30000/47718 def instSubCompletion t=17.173s
+con-ron: install 32500/47718 thm Cardinal.lift_umax t=18.458s
+con-ron: install 35000/47718 thm ENNReal.add_biSup' t=19.472s
+con-ron: install 37500/47718 thm WellFoundedLT.conditionallyCompleteLinearOrderBot._proof_5 t=20.370s
+con-ron: install 40000/47718 thm AddMonoidAlgebra.of._proof_2 t=21.506s
+con-ron: install 42500/47718 thm tsub_le_self t=22.443s
+con-ron: install 45000/47718 thm _private.Mathlib.MeasureTheory.Integral.Bochner.Basic.0.MeasureTheory.integral_eq_lintegral_of_nonneg_ae._simp_1_3 t=23.769s
+con-ron: install 47500/47718 thm _private.EvenBES.0.BES.exactSteps._proof_1_1 t=24.564s
+con-ron: install done: 47718/47718 declarations installed, 46694 checks pending t=24.584s (install 21.422s)
+con-ron: check 2500/46694 theorem Nat.div_eq_sub_div t=26.258s
+con-ron: check 5000/46694 theorem List.concat_eq_append t=28.875s
+con-ron: check 7500/46694 definition Real.instRing t=32.061s
+con-ron: check 10000/46694 definition BES.Eight.fast t=36.070s
+con-ron: check 12500/46694 definition _private.Mathlib.Algebra.GroupWithZero.Basic.0.zero_pow.match_1_1 t=67.021s
+con-ron: check 15000/46694 theorem completeLatticeOfInf._proof_6 t=98.134s
+con-ron: check 17500/46694 theorem instCommSemiringNNRat._proof_7 t=102.936s
+con-ron: check 20000/46694 theorem Filter.generate_eq_biInf t=114.784s
+con-ron: check 22500/46694 theorem Complex.cpow_one t=124.597s
+con-ron: check 25000/46694 theorem IsBoundedBilinearMap.isBigO_comp t=130.763s
+con-ron: check 27500/46694 theorem Set.toFinset_ofPred t=138.452s
+con-ron: check 30000/46694 theorem Finsupp.linearCombination_mapDomain t=144.311s
+con-ron: check 32500/46694 theorem ContinuousInv.continuous_inv t=150.073s
+con-ron: check 35000/46694 theorem _private.Mathlib.Basic.ENNReal.Basic.0.ENNReal.toReal_eq_zero_iff._simp_1_2 t=154.866s
+con-ron: check 37500/46694 definition Prod.Lex.instPreorder t=160.038s
+con-ron: check 40000/46694 theorem LinearEquiv.ofEq._proof_3 t=164.580s
+con-ron: check 42500/46694 theorem AEMeasurable.comp_quasiMeasurePreserving t=170.541s
+con-ron: check 45000/46694 theorem List.dedup_cons_of_mem' t=192.553s
+con-ron exit -9 elapsed 288.21 s cumulative child peak RSS (Linux KiB) 7879200
+Result con-ron FAILED
+1 of 2 checks passed 2026-12-26T07:03:35+00:00

@@ -1,0 +1,1782 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>逐层处理与取等例 · EvenBES</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142f43;--muted:#526b7a;--link:#075170;--act:#05655e;--paper:#f5f8f9;--rule:#d2e0e7}
+body{color:var(--ink);font:16px/1.75 system-ui,"Noto Sans CJK SC",sans-serif;margin:0;background:#fff;overflow-wrap:anywhere}
+header{background:var(--ink);color:white}
+header a{color:#c7efef}
+.wrap,main{max-width:1060px;margin:auto;padding:27px 42px}
+nav, .links{display:flex;flex-wrap:wrap;gap:5px 22px;font-size:14px}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:3px solid #bd7626;outline-offset:3px}
+h1{font-size:clamp(26px,3vw,36px);line-height:1.4;margin:24px 0 9px}
+h2{font-size:22px;border-bottom:2px solid #8ba4b0;padding:12px 0;margin:26px 0 2px}
+h3{margin:12px 0 6px;font-size:16px}
+header p{max-width:48em;color:#e2ebed;margin:6px 0 14px}
+.note{font-size:14px;color:var(--muted);margin:6px 0 14px}
+.tag{font-style:normal;color:var(--act);font-size:13px}
+.ind{color:var(--muted)}
+pre,code{font-family:"DejaVu Sans Mono",ui-monospace,monospace}
+pre{color:#143a50;font-size:14px;background:var(--paper);line-height:1.56;white-space:pre-wrap;overflow-wrap:anywhere;padding:14px 18px;border-left:3px solid #c5d7dc;margin:6px 0 16px}
+code{font-size:.91em}
+details{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;padding:14px 0 13px;font-weight:550;list-style-position:outside;margin-left:20px}
+summary:hover{color:var(--act)}
+summary::marker{color:#356778}
+summary span{display:grid;gap:4px 16px;grid-template-columns:minmax(0,33%) minmax(0,1fr) 75px;align-items:baseline}
+summary code{font-size:14px;color:var(--link)}
+summary em{justify-self:end}
+details[open]>summary,details:has(:target)>summary{color:var(--act)}
+details:has(:target){background:#f5fbfa}
+section{padding:4px 16px 13px;scroll-margin-top:95px}
+.src pre{white-space:pre;overflow:auto;border-left-color:#648e9b}
+.other{border-left:4px solid #9d612e;padding:0 18px;margin:22px 0 8px}
+.track{display:flex;gap:5px 10px;flex-wrap:wrap;align-items:baseline}
+.tnum{color:#e2d5ba;font-weight:500}
+footer{margin:36px 0;border-top:1px solid var(--rule);padding-top:14px;color:var(--muted)}
+@media(max-width:800px){.wrap,main{padding:19px}summary span{grid-template-columns:1fr 75px;gap:3px}summary b{grid-column:1/3;grid-row:2;font-weight:500}section{padding:3px 0}pre{font-size:13px;padding:11px}.src pre{white-space:pre-wrap}h2{font-size:19px}}
+@media print{header,pre{color:#000;background:white}nav,.links{display:none}details:not([open]){display:none}pre{white-space:pre-wrap;font-size:10pt}}
+</style></head><body>
+<header><div class="wrap"><nav><a href="../START.html">阅读首页</a><a href="../Weights.zh.html">权重导读</a><a href="../claims.html">定理对照</a><a href="../EvenBES-Revised.pdf#page=27">英文稿第 10 节</a><a href="../logs/index.html">主工程声明</a></nav>
+<h1>逐层处理与取等例</h1><p>把请求按任意次序逐个读入，能否恢复集合计数中的权重？这里列出 36 个附加结果。选择一行可看实际类型、对应证明和文件位置。</p>
+<div class="links"><a href="#BES.Sharp82.sharp">四边块与六边块</a><a href="#BES.Order10.compareRuns">比较两种次序</a><a href="#BES.Order10.paidEq">逐点权重</a><a href="#BES.Order10.sequentialLimit">极限</a><a href="#source">完整源文件</a></div></div></header>
+<main><div class="links"><a href="types.log">全部类型和公理</a><a href="paths.log">从证明项追溯依赖</a><a href="comparison.log">1,723 项比较</a><a href="checks.log">原六边证明的检查记录</a><a href="checks6.log">分步证明的检查记录</a></div>
+<p class="other">“已使用”表示该声明在逐层处理所得极限定理的依赖闭包内，包含结论本身。“单查”表示该结果另有证明。两个主定理和独立补篇均不依赖以下新增声明。</p>
+<h3>逐层计算的上界怎样进入极限</h3>
+<p class="track"><a href="#BES.Order10.sequentialLimit"><code>sequentialLimit</code></a> <span aria-hidden="true">→</span> <a href="#BES.Order10.bound"><code>bound</code></a> <span aria-hidden="true">→</span> <a href="#BES.Order10.finite"><code>finite</code></a> <span aria-hidden="true">→</span> <a href="#BES.Order10.sequentialLight"><code>sequentialLight</code></a> <span aria-hidden="true">→</span> <code>BES.Order10.paid</code> <span aria-hidden="true">→</span> <code>BES.Order10.askedFor</code> <span aria-hidden="true">→</span> <code>BES.Order10.trace</code> <span aria-hidden="true">→</span> <code>BES.Order10.run</code> <span aria-hidden="true">→</span> <code>BES.Order10.run._f</code> <span aria-hidden="true">→</span> <code>BES.Order10.scan</code> <span aria-hidden="true">→</span> <code>BES.Order10.visit</code></p>
+<p class="track"><a href="#BES.Order10.sequentialLimit"><code>sequentialLimit</code></a> <span aria-hidden="true">→</span> <a href="#BES.Order10.bound"><code>bound</code></a> <span aria-hidden="true">→</span> <a href="#BES.Order10.finite"><code>finite</code></a> <span aria-hidden="true">→</span> <a href="#BES.Order10.sequentialLight"><code>sequentialLight</code></a> <span aria-hidden="true">→</span> <a href="#BES.Order10.sequential"><code>sequential</code></a> <span aria-hidden="true">→</span> <a href="../logs/index.html#BES.Revision.Sparse.byBlocks"><code>byBlocks</code></a> <span aria-hidden="true">→</span> <a href="../logs/index.html#BES.Revision.Sparse.gainVia83"><code>gainVia83</code></a></p>
+<p class="track"><a href="#BES.Order10.sequentialLimit"><code>sequentialLimit</code></a> <span aria-hidden="true">→</span> <a href="../logs/index.html#BES.Revision.revisedLower"><code>revisedLower</code></a></p>
+<p class="note">箭头从结论指向它直接引用的声明。完整记录还列出跨份候选、赋值、计费及其余传递路径。三个文件的公开定理都只用 propext、Classical.choice 和 Quot.sound。</p>
+<h2>一　引理 8.2 的两个取等例</h2>
+<details><summary><span><code>fourFacts</code><b>四边取等例有 11 个短见证点对，另有 4 个点对</b><em class="tag ind">单查</em></span></summary>
+<section id="BES.Sharp82.fourFacts"><div class="links"><a href="#BES.Sharp82.fourFacts">本项链接</a><a href="Sharp82.lean">Sharp82.lean 第 25–27 行</a><a href="#src-Sharp82">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">BES.Sharp82.fourFacts : BES.Adm 12 BES.Sharp82.four ∧
+  BES.Tight BES.Sharp82.four ∧
+    Finset.card BES.Sharp82.four = 4 ∧
+      Finset.card (BES.Block.near BES.Sharp82.four) = 11 ∧ (BES.Block.U BES.Sharp82.four).card = 4</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem fourFacts : Adm 12 four ∧ Tight four ∧ four.card = 4 ∧
+    (near four).card = 11 ∧ (U four).card = 4 := by
+  exact count (C := four) (j := 4) (b := 11) (by decide +kernel)</pre></section></details>
+<details><summary><span><code>sixFacts</code><b>六边取等例有 16 个短见证点对，另有 12 个点对</b><em class="tag ind">单查</em></span></summary>
+<section id="BES.Sharp82.sixFacts"><div class="links"><a href="#BES.Sharp82.sixFacts">本项链接</a><a href="Sharp82.lean">Sharp82.lean 第 30–32 行</a><a href="#src-Sharp82">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">BES.Sharp82.sixFacts : BES.Adm 12 BES.Sharp82.six ∧
+  BES.Tight BES.Sharp82.six ∧
+    Finset.card BES.Sharp82.six = 6 ∧
+      Finset.card (BES.Block.near BES.Sharp82.six) = 16 ∧ (BES.Block.U BES.Sharp82.six).card = 12</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem sixFacts : Adm 12 six ∧ Tight six ∧ six.card = 6 ∧
+    (near six).card = 16 ∧ (U six).card = 12 := by
+  exact count (C := six) (j := 6) (b := 16) (by decide +kernel)</pre></section></details>
+<details><summary><span><code>sharp</code><b>任意可容许系统中的两类块都不超过这两个例子</b><em class="tag ind">单查</em></span></summary>
+<section id="BES.Sharp82.sharp"><div class="links"><a href="#BES.Sharp82.sharp">本项链接</a><a href="Sharp82.lean">Sharp82.lean 第 36–41 行</a><a href="#src-Sharp82">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">@BES.Sharp82.sharp : ∀ {α : Type} [inst : DecidableEq α] {G C : BES.Fam α},
+  BES.Adm 12 G →
+    C ⊆ G →
+      BES.Tight C →
+        (Finset.card C = 4 → (BES.Block.U C).card ≤ (BES.Block.U BES.Sharp82.four).card) ∧
+          (Finset.card C = 6 → (BES.Block.U C).card ≤ (BES.Block.U BES.Sharp82.six).card)</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem sharp {α : Type} [DecidableEq α] {G C : Fam α} (a : Adm 12 G)
+    (h : C ⊆ G) (t : Tight C) :
+    (C.card = 4 → (U C).card ≤ (U four).card) ∧
+    (C.card = 6 → (U C).card ≤ (U six).card) := by
+  rw [fourFacts.2.2.2.2,sixFacts.2.2.2.2]
+  exact lemma82 a h t</pre></section></details>
+<h2>二　第 10 节的次序与赋值</h2>
+<details><summary><span><code>orderExists</code><b>只要顶点类型非空就有配对规则</b><em class="tag">已使用</em></span></summary>
+<section id="BES.Order10.orderExists"><div class="links"><a href="#BES.Order10.orderExists">本项链接</a><a href="Order10.lean">Order10.lean 第 22–29 行</a><a href="#src-Order10">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">@BES.Order10.orderExists : ∀ {α : Type} [inst : DecidableEq α], Nonempty α → Nonempty (BES.Order10.Order α)</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem orderExists (a : Nonempty α) : Nonempty (Order α) := by
+  have ok (x : Node) (p : Finset α) :
+      ∃ f : ℕ → α, p.card = 2 → (born x).image f = p := by
+    by_cases h : p.card = 2
+    · obtain ⟨f,e⟩ := mapPair (bornTwo x) h
+      exact ⟨f,fun _ =&gt; e⟩
+    exact ⟨fun _ =&gt; a.some,fun t =&gt; (h t).elim⟩
+  exact ⟨⟨fun x p =&gt; (ok x p).choose,fun x p =&gt; (ok x p).choose_spec⟩⟩</pre></section></details>
+<details><summary><span><code>completion</code><b>按给定的根赋值和顶点配对规则补全模型</b><em class="tag">已使用</em></span></summary>
+<section id="BES.Order10.completion"><div class="links"><a href="#BES.Order10.completion">本项链接</a><a href="Order10.lean">Order10.lean 第 67–86 行</a><a href="#src-Order10">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">@BES.Order10.completion : ∀ {α : Type} [inst : DecidableEq α] {L R D : BES.Fam α},
+  BES.Seven.Clean L →
+    ∀ (o : BES.Order10.Order α) (m : ℕ) (r : ℕ → α),
+      BES.Seven.First L R D →
+        Finset.image r BES.Tree.base = BES.V R →
+          Finset.image r BES.Tree.seed ∈ BES.TypeA.gaps D →
+            ∃ t, t.R = R ∧ t.D = D ∧ (∀ i ∈ BES.Tree.base, t.f i = r i) ∧ BES.Order10.follows t o</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem completion (a : Clean L) (o : Order α) (m : ℕ) (r : ℕ → α)
+    (l : First L R D) (b : base.image r = V R) (u : seed.image r ∈ gaps D) :
+    ∃ t : Model m L, t.R = R ∧ t.D = D ∧ (∀ i ∈ base, t.f i = r i) ∧ follows t o := by
+  have g : Good ((forest (3*m)).biUnion id) :=
+    big (P:=forest (3*m)) (f:=id) fun _ i =&gt; (fstMem.mp i).1.1
+  obtain ⟨f,e,w⟩ := fillAll L o g r
+  have fits (x : Node) (h : x ∈ (forest (3*m)).biUnion id) : Fits L f x := by
+    intro c
+    obtain ⟨d,k⟩ := takeSpec c
+    obtain ⟨s,z⟩ := mem_powersetCard.mp (mem_sdiff.mp k).1
+    have q := diaBox a d
+    have y : (other L (x.image f)).card = 2 := by
+      rw [other,card_sdiff_of_subset s,z,q.t.2,q.c]
+    have ex : (born x).image f = other L (x.image f) :=
+      (image_congr (w x h c)).trans (o.sends _ _ y)
+    rw [room,image_union,ex,other,union_sdiff_of_subset s]
+  have b&#x27; : base.image f = V R := (image_congr e).trans b
+  have z : seed.image f = seed.image r :=
+    image_congr fun i h =&gt; e i ((by decide : seed ⊆ base) h)
+  exact ⟨⟨R,D,f,l,b&#x27;,by rwa [z],fits⟩,rfl,rfl,e,w⟩</pre></section></details>
+<details><summary><span><code>Prefix.bounds</code><b>已填集合包含旧层，且只包含通过检验的菱形</b><em class="tag">已使用</em></span></summary>
+<section id="BES.Order10.Prefix.bounds"><div class="links"><a href="#BES.Order10.Prefix.bounds">本项链接</a><a href="Order10.lean">Order10.lean 第 119–128 行</a><a href="#src-Order10">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">@BES.Order10.Prefix.bounds : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α} {m n : ℕ} {t : BES.Ten.Model m L}
+  {s : BES.Order10.Register α} {A : Finset BES.Tree.Shape},
+  BES.Order10.Prefix t n A s → BES.Tree.pack t.ok n ⊆ s.done ∧ BES.Tree.OK t.ok s.done</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem Prefix.bounds (z : Prefix t n A s) :
+    Tree.pack t.ok n ⊆ s.done ∧ OK t.ok s.done := by
+  rw [z.done]
+  refine ⟨subset_union_left,?_⟩
+  intro x h
+  rcases mem_union.mp h with v|v
+  · exact packOK _ _ x v
+  obtain ⟨J,k,rfl⟩ := mem_image.mp v
+  obtain ⟨⟨p,_⟩,w⟩ := succMem.mp (mem_inter.mp k).2
+  exact w _ p.mem</pre></section></details>
+<details><summary><span><code>Prefix.eligible</code><b>本层已读部分不改变下一个候选的资格</b><em class="tag">已使用</em></span></summary>
+<section id="BES.Order10.Prefix.eligible"><div class="links"><a href="#BES.Order10.Prefix.eligible">本项链接</a><a href="Order10.lean">Order10.lean 第 132–139 行</a><a href="#src-Order10">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">@BES.Order10.Prefix.eligible : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α} {m n : ℕ} {I : BES.Tree.Shape}
+  {t : BES.Ten.Model m L} {s : BES.Order10.Register α} {A : Finset BES.Tree.Shape},
+  BES.Order10.Prefix t n A s →
+    I ∈ BES.Tree.state ∅ (n + 1) 1 → (BES.Tree.prev I ⊆ s.done ↔ I ∈ BES.Tree.query t.ok (n + 1))</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem Prefix.eligible (z : Prefix t n A s) (h : I ∈ state ∅ (n+1) 1) :
+    prev I ⊆ s.done ↔ I ∈ query t.ok (n+1) := by
+  obtain ⟨b,c⟩ := st.mp h
+  constructor
+  · exact fun p =&gt; qry.mpr ⟨⟨b,c⟩,fun x v =&gt; z.bounds.2 x (p v)⟩
+  intro w
+  exact (inPack b.before.1 (qry.mp w).2
+    (show (prev I).card ≤ n by have := b.sz;omega)).trans z.bounds.1</pre></section></details>
+<details><summary><span><code>Prefix.image</code><b>当场计算的附着点对与模型一致</b><em class="tag">已使用</em></span></summary>
+<section id="BES.Order10.Prefix.image"><div class="links"><a href="#BES.Order10.Prefix.image">本项链接</a><a href="Order10.lean">Order10.lean 第 141–143 行</a><a href="#src-Order10">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">@BES.Order10.Prefix.image : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α} {m n : ℕ} {I : BES.Tree.Shape}
+  {t : BES.Ten.Model m L} {s : BES.Order10.Register α} {A : Finset BES.Tree.Shape},
+  BES.Order10.Prefix t n A s →
+    I ∈ BES.Tree.state ∅ (n + 1) 1 →
+      BES.Tree.prev I ⊆ s.done → Finset.image s.f (BES.Tree.key I) = t.pair (BES.Tree.key I)</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem Prefix.image (z : Prefix t n A s) (h : I ∈ state ∅ (n+1) 1)
+    (v : prev I ⊆ s.done) : (key I).image s.f = t.pair (key I) :=
+  image_congr fun i y =&gt; z.coord i (ptMono v ((legalInfo (st.mp h).1.before.2).1 y))</pre></section></details>
+<details><summary><span><code>Prefix.next</code><b>再读一个理想后，三个集合和已赋值顶点仍然吻合</b><em class="tag">已使用</em></span></summary>
+<section id="BES.Order10.Prefix.next"><div class="links"><a href="#BES.Order10.Prefix.next">本项链接</a><a href="Order10.lean">Order10.lean 第 165–210 行</a><a href="#src-Order10">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">@BES.Order10.Prefix.next : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α} {m n : ℕ} {I : BES.Tree.Shape}
+  {o : BES.Order10.Order α} {t : BES.Ten.Model m L} {s : BES.Order10.Register α} {A : Finset BES.Tree.Shape},
+  BES.Order10.Prefix t n A s →
+    BES.Order10.follows t o →
+      n + 1 ≤ 3 * m → I ∈ BES.Tree.state ∅ (n + 1) 1 → BES.Order10.Prefix t n (insert I A) (BES.Order10.visit L o s I)</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem Prefix.next (z : Prefix t n A s) (e : follows t o) (l : n+1 ≤ 3*m)
+    (h : I ∈ state ∅ (n+1) 1) : Prefix t n (insert I A) (visit L o s I) := by
+  have f : I ∈ miss t.ok (n+1) ↔ I ∈ query t.ok (n+1) ∧ ¬t.ok (key I) := mem_filter
+  by_cases y : prev I ⊆ s.done
+  · have q := (z.eligible h).mp y
+    have fp := z.image h y
+    rw [visit,ite_eq_left y,fp]
+    change Prefix t n _ (if t.ok (key I) then _ else _)
+    by_cases c : t.ok (key I)
+    · rw [ite_eq_left c]
+      have b : I ∉ miss t.ok (n+1) := fun r =&gt; (f.mp r).2 c
+      refine ⟨?_,?_,?_,?_⟩
+      · dsimp only
+        rw [z.done,hit (succIff.mpr ⟨q,c⟩),image_insert,union_insert]
+      · dsimp only
+        rw [z.asked,hit q]
+      · dsimp only
+        rw [z.missed,skip b]
+      change ∀ i ∈ pts (insert (key I) s.done), write L o (key I) s.f i = t.f i
+      rw [ptIns]
+      intro i hi
+      have k : key I ∈ (forest (3*m)).biUnion id := by
+        have g := st.mp h
+        exact mem_biUnion.mpr ⟨I,fstMem.mpr ⟨g.1,g.2.le.trans l⟩,g.1.mem⟩
+      unfold write
+      by_cases r : i ∈ born (key I)
+      · rw [ite_eq_left r,fp]
+        exact (e _ k c i r).symm
+      rw [ite_eq_right r]
+      exact z.coord _ ((mem_union.mp hi).resolve_right r)
+    rw [ite_eq_right c]
+    have b : I ∉ success t.ok (n+1) := fun r =&gt; c (succIff.mp r).2
+    refine ⟨?_,?_,?_,z.coord⟩
+    · rw [skip b];exact z.done
+    · dsimp only
+      rw [z.asked,hit q]
+    · dsimp only
+      rw [z.missed,hit (f.mpr ⟨q,c⟩)]
+  have u : I ∉ query t.ok (n+1) := fun q =&gt; y ((z.eligible h).mpr q)
+  have v : I ∉ success t.ok (n+1) := fun q =&gt; u (succIff.mp q).1
+  have b : I ∉ miss t.ok (n+1) := fun q =&gt; u (f.mp q).1
+  rw [visit,ite_eq_right y]
+  refine ⟨?_,?_,?_,z.coord⟩
+  · rw [skip v];exact z.done
+  · rw [skip u];exact z.asked
+  rw [skip b];exact z.missed</pre></section></details>
+<details><summary><span><code>everyPrefix</code><b>检查表中任意一段开头的候选</b><em class="tag">已使用</em></span></summary>
+<section id="BES.Order10.everyPrefix"><div class="links"><a href="#BES.Order10.everyPrefix">本项链接</a><a href="Order10.lean">Order10.lean 第 216–228 行</a><a href="#src-Order10">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">@BES.Order10.everyPrefix : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α} {m n : ℕ} {o : BES.Order10.Order α}
+  {t : BES.Ten.Model m L} {s : BES.Order10.Register α},
+  BES.Order10.follows t o →
+    n + 1 ≤ 3 * m →
+      s.done = BES.Tree.pack t.ok n →
+        BES.Order10.fixedOn t s →
+          ∀ (xs : List BES.Tree.Shape),
+            xs.toFinset ⊆ BES.Tree.state ∅ (n + 1) 1 → BES.Order10.Prefix t n xs.toFinset (BES.Order10.scan L o s xs)</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem everyPrefix (e : follows t o) (l : n+1 ≤ 3*m)
+    (w : s.done = Tree.pack t.ok n) (k : fixedOn t s) (xs : List Shape)
+    (h : xs.toFinset ⊆ state ∅ (n+1) 1) :
+    Prefix t n xs.toFinset (scan L o s xs) := by
+  induction xs using List.reverseRecOn with
+  | nil =&gt;
+    refine ⟨?_,?_,?_,k⟩ &lt;;&gt; simp [scan,clear,w]
+  | append_singleton ys I ih =&gt;
+    simp only [List.toFinset_append,List.toFinset_cons,List.toFinset_nil,union_insert,union_empty] at h ⊢
+    have y := ih ((subset_insert _ _).trans h)
+    unfold scan
+    rw [List.foldl_append,List.foldl_cons,List.foldl_nil]
+    exact y.next e l (h (mem_insert_self _ _))</pre></section></details>
+<details><summary><span><code>level</code><b>一层结束时的已填、请求、未填集合与模型相同</b><em class="tag">已使用</em></span></summary>
+<section id="BES.Order10.level"><div class="links"><a href="#BES.Order10.level">本项链接</a><a href="Order10.lean">Order10.lean 第 246–259 行</a><a href="#src-Order10">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">@BES.Order10.level : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α} {m n : ℕ} {o : BES.Order10.Order α}
+  {t : BES.Ten.Model m L} {s : BES.Order10.Register α},
+  BES.Order10.follows t o →
+    n + 1 ≤ 3 * m →
+      s.done = BES.Tree.pack t.ok n →
+        BES.Order10.fixedOn t s →
+          ∀ (xs : List BES.Tree.Shape),
+            xs.toFinset = BES.Tree.state ∅ (n + 1) 1 →
+              have u := BES.Order10.scan L o s xs;
+              u.done = BES.Tree.pack t.ok (n + 1) ∧
+                u.asked = BES.Tree.query t.ok (n + 1) ∧ u.missed = BES.Tree.miss t.ok (n + 1) ∧ BES.Order10.fixedOn t u</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem level (e : follows t o) (l : n+1 ≤ 3*m)
+    (w : s.done = Tree.pack t.ok n) (k : fixedOn t s)
+    (xs : List Shape) (h : xs.toFinset = state ∅ (n+1) 1) :
+    let u := scan L o s xs
+    u.done = Tree.pack t.ok (n+1) ∧ u.asked = query t.ok (n+1) ∧
+      u.missed = miss t.ok (n+1) ∧ fixedOn t u := by
+  have p := everyPrefix e l w k xs h.le
+  have b : success t.ok (n+1) ⊆ xs.toFinset := h.symm ▸ filter_subset _ _
+  have q : query t.ok (n+1) ⊆ xs.toFinset := h.symm ▸ filter_subset _ _
+  have f : miss t.ok (n+1) ⊆ xs.toFinset := (filter_subset _ _).trans q
+  refine ⟨?_,?_,?_,p.coord⟩
+  · rw [p.done,inter_eq_right.mpr b,packed]
+  · rw [p.asked,inter_eq_right.mpr q]
+  rw [p.missed,inter_eq_right.mpr f]</pre></section></details>
+<details><summary><span><code>scheduleExists</code><b>每层都有无重复的枚举</b><em class="tag">已使用</em></span></summary>
+<section id="BES.Order10.scheduleExists"><div class="links"><a href="#BES.Order10.scheduleExists">本项链接</a><a href="Order10.lean">Order10.lean 第 269–270 行</a><a href="#src-Order10">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">BES.Order10.scheduleExists : Nonempty BES.Order10.Schedule</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem scheduleExists : Nonempty Schedule :=
+  ⟨⟨fun j =&gt; (state ∅ j 1).toList, fun _ =&gt; toList_toFinset _, fun _ =&gt; nodup_toList _⟩⟩</pre></section></details>
+<details><summary><span><code>exactRun</code><b>包括停下来的那一层，逐层证明状态对应</b><em class="tag">已使用</em></span></summary>
+<section id="BES.Order10.exactRun"><div class="links"><a href="#BES.Order10.exactRun">本项链接</a><a href="Order10.lean">Order10.lean 第 307–333 行</a><a href="#src-Order10">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">@BES.Order10.exactRun : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α} {m j : ℕ} {o : BES.Order10.Order α}
+  {t : BES.Ten.Model m L} {r : ℕ → α},
+  BES.Order10.follows t o →
+    (∀ i ∈ BES.Tree.base, t.f i = r i) →
+      ∀ (u : BES.Order10.Schedule), j ≤ 3 * m → BES.Order10.exactAt t j (BES.Order10.run L o r u j)</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem exactRun (e : follows t o) (f : ∀ i ∈ base, t.f i = r i)
+    (u : Schedule) (l : j ≤ 3*m) : exactAt t j (run L o r u j) := by
+  induction j with
+  | zero =&gt;
+    have v : runs t.ok 1 := fun i x y =&gt; by omega
+    have z : runs t.ok 0 := v.down (by omega)
+    refine ⟨⟨fun _ =&gt; v,fun _ =&gt; True.intro⟩,fun _ =&gt; ⟨?_,?_,?_⟩,fun w =&gt; (w z).elim⟩
+    · simp [run,Tree.pack,forest]
+    · intro i h
+      have h&#x27; : i ∈ base := by simpa [run,pts,babies] using h
+      exact (f i h&#x27;).symm
+    omega
+  | succ j ih =&gt;
+    obtain ⟨v,b,_⟩ := ih (by omega)
+    rw [run]
+    dsimp only
+    by_cases h : runs t.ok (j+1)
+    · rw [ite_eq_left (v.mpr h)]
+      obtain ⟨w,k,_⟩ := b (h.down (by omega))
+      obtain ⟨p,q,z,g⟩ := level e l w k _ (u.covers _)
+      refine ⟨?_,fun _ =&gt; ⟨p,g,fun _ =&gt; ⟨q,z⟩⟩,fun w =&gt; (w h).elim⟩
+      dsimp only
+      rw [z,stepRuns,and_iff_right h]
+      rfl
+    rw [ite_eq_right (fun a =&gt; h (v.mp a))]
+    exact ⟨⟨False.elim,fun k =&gt; (h (k.down (by omega))).elim⟩,
+      fun k =&gt; (h k).elim,fun _ =&gt; ⟨rfl,rfl⟩⟩</pre></section></details>
+<details><summary><span><code>requests</code><b>每个理想何时产生请求，何时计为未填</b><em class="tag">已使用</em></span></summary>
+<section id="BES.Order10.requests"><div class="links"><a href="#BES.Order10.requests">本项链接</a><a href="Order10.lean">Order10.lean 第 338–352 行</a><a href="#src-Order10">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">@BES.Order10.requests : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α} {m j : ℕ} {o : BES.Order10.Order α}
+  {t : BES.Ten.Model m L} {r : ℕ → α},
+  BES.Order10.follows t o →
+    (∀ i ∈ BES.Tree.base, t.f i = r i) →
+      ∀ (u : BES.Order10.Schedule),
+        2 ≤ j →
+          j ≤ 3 * m →
+            ∀ (I : BES.Tree.Shape),
+              have z := BES.Order10.run L o r u j;
+              (I ∈ z.reg.asked ↔ t.Req I j) ∧
+                (I ∈ z.reg.missed ↔ t.Req I j ∧ ¬t.ok (BES.Tree.key I)) ∧ (z.live ↔ BES.Tree.runs t.ok (j + 1))</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem requests (e : follows t o) (f : ∀ i ∈ base, t.f i = r i)
+    (u : Schedule) (a : 2 ≤ j) (l : j ≤ 3*m) (I : Shape) :
+    let z := run L o r u j
+    (I ∈ z.reg.asked ↔ t.Req I j) ∧
+    (I ∈ z.reg.missed ↔ t.Req I j ∧ ¬ t.ok (key I)) ∧
+    (z.live ↔ runs t.ok (j+1)) := by
+  obtain ⟨v,b,c⟩ := exactRun e f u l
+  by_cases y : runs t.ok j
+  · obtain ⟨q,h⟩ := (b y).2.2 (by omega)
+    dsimp only
+    rw [q,h,miss,mem_filter]
+    simp [Model.Req,l,y,v]
+  dsimp only
+  rw [(c y).1,(c y).2]
+  simp [Model.Req,y,v]</pre></section></details>
+<details><summary><span><code>actualPairs</code><b>实际计算的请求点对与模型一致</b><em class="tag">已使用</em></span></summary>
+<section id="BES.Order10.actualPairs"><div class="links"><a href="#BES.Order10.actualPairs">本项链接</a><a href="Order10.lean">Order10.lean 第 357–366 行</a><a href="#src-Order10">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">@BES.Order10.actualPairs : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α} {m j : ℕ} {I : BES.Tree.Shape}
+  {o : BES.Order10.Order α} {t : BES.Ten.Model m L} {r : ℕ → α},
+  BES.Order10.follows t o →
+    (∀ i ∈ BES.Tree.base, t.f i = r i) →
+      ∀ (u : BES.Order10.Schedule),
+        t.Req I j →
+          have z := (BES.Order10.run L o r u j).reg;
+          z.done = BES.Tree.pack t.ok j ∧ Finset.image z.f (BES.Tree.key I) = t.pair (BES.Tree.key I)</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem actualPairs (e : follows t o) (f : ∀ i ∈ base, t.f i = r i)
+    (u : Schedule) (h : t.Req I j) :
+    let z := (run L o r u j).reg
+    z.done = Tree.pack t.ok j ∧ (key I).image z.f = t.pair (key I) := by
+  obtain ⟨v,w,_⟩ := (exactRun e f u h.2.1).2.1 h.2.2
+  refine ⟨v,image_congr fun i b =&gt; w i ?_⟩
+  have p : prev I ⊆ Tree.pack t.ok j :=
+    inPack h.key.before.1 (qry.mp h.1).2 (by have := h.num;omega)
+  rw [v]
+  exact ptMono p ((legalInfo h.key.before.2).1 b)</pre></section></details>
+<details><summary><span><code>orderIndependent</code><b>先定根和配对方式，再取适用于全部枚举的同一模型</b><em class="tag ind">单查</em></span></summary>
+<section id="BES.Order10.orderIndependent"><div class="links"><a href="#BES.Order10.orderIndependent">本项链接</a><a href="Order10.lean">Order10.lean 第 370–388 行</a><a href="#src-Order10">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">@BES.Order10.orderIndependent : ∀ {α : Type} [inst : DecidableEq α] {L R D : BES.Fam α},
+  BES.Seven.Clean L →
+    ∀ (o : BES.Order10.Order α) (m : ℕ) (r : ℕ → α),
+      BES.Seven.First L R D →
+        Finset.image r BES.Tree.base = BES.V R →
+          Finset.image r BES.Tree.seed ∈ BES.TypeA.gaps D →
+            ∃ t,
+              t.R = R ∧
+                t.D = D ∧
+                  (∀ i ∈ BES.Tree.base, t.f i = r i) ∧
+                    ∀ (u : BES.Order10.Schedule) (f : ℕ → α),
+                      (∀ i ∈ BES.Tree.base, f i = r i) →
+                        ∀ (j : ℕ),
+                          2 ≤ j →
+                            j ≤ 3 * m →
+                              have z := BES.Order10.run L o f u j;
+                              (z.live ↔ BES.Tree.runs t.ok (j + 1)) ∧
+                                (BES.Tree.runs t.ok j →
+                                    z.reg.done = BES.Tree.pack t.ok j ∧ BES.Order10.fixedOn t z.reg) ∧
+                                  ∀ (I : BES.Tree.Shape),
+                                    (I ∈ z.reg.asked ↔ t.Req I j) ∧
+                                      (I ∈ z.reg.missed ↔ t.Req I j ∧ ¬t.ok (BES.Tree.key I)) ∧
+                                        (t.Req I j → Finset.image z.reg.f (BES.Tree.key I) = t.pair (BES.Tree.key I))</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem orderIndependent (a : Clean L) (o : Order α) (m : ℕ)
+    (r : ℕ → α) (l : First L R D) (b : base.image r = V R) (g : seed.image r ∈ gaps D) :
+    ∃ t : Model m L, t.R = R ∧ t.D = D ∧ (∀ i ∈ base, t.f i = r i) ∧
+      ∀ (u : Schedule) (f : ℕ → α), (∀ i ∈ base, f i = r i) →
+      ∀ j, 2 ≤ j → j ≤ 3*m →
+      let z := run L o f u j
+      (z.live ↔ runs t.ok (j+1)) ∧
+      (runs t.ok j → z.reg.done = Tree.pack t.ok j ∧ fixedOn t z.reg) ∧
+      ∀ I, (I ∈ z.reg.asked ↔ t.Req I j) ∧
+        (I ∈ z.reg.missed ↔ t.Req I j ∧ ¬ t.ok (key I)) ∧
+        (t.Req I j → (key I).image z.reg.f = t.pair (key I)) := by
+  obtain ⟨t,p,q,y,h⟩ := completion a o m r l b g
+  refine ⟨t,p,q,y,?_⟩
+  intro u f w j c k
+  have e : ∀ i ∈ base, t.f i = f i := fun i s =&gt; (y i s).trans (w i s).symm
+  have z := exactRun h e u k
+  refine ⟨z.1,fun v =&gt; ⟨(z.2.1 v).1,(z.2.1 v).2.1⟩,fun I =&gt; ?_⟩
+  have x := requests h e u c k I
+  exact ⟨x.1,x.2.1,fun v =&gt; (actualPairs h e u v).2⟩</pre></section></details>
+<details><summary><span><code>modelOrder</code><b>从一个已有模型反向恢复顶点配对规则</b><em class="tag ind">单查</em></span></summary>
+<section id="BES.Order10.modelOrder"><div class="links"><a href="#BES.Order10.modelOrder">本项链接</a><a href="Order10.lean">Order10.lean 第 393–418 行</a><a href="#src-Order10">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">@BES.Order10.modelOrder : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α} {m : ℕ},
+  BES.Seven.Clean L → ∀ (t : BES.Ten.Model m L), ∃ o, BES.Order10.follows t o</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem modelOrder (a : Clean L) (t : Model m L) : ∃ o : Order α, follows t o := by
+  obtain ⟨v⟩ := orderExists (show Nonempty α from ⟨t.f 0⟩)
+  let o : Order α := {
+    put := fun x p =&gt; if p = (born x).image t.f then t.f else v.put x p
+    sends := by
+      intro x p h
+      split
+      · exact Eq.symm (by assumption)
+      exact v.sends x p h }
+  refine ⟨o,?_⟩
+  intro x k h i hi
+  obtain ⟨d,y⟩ := takeSpec h
+  obtain ⟨s,c⟩ := mem_powersetCard.mp (mem_sdiff.mp y).1
+  have b := diaBox a d
+  have sz : (other L (x.image t.f)).card = 2 := by
+    rw [other,card_sdiff_of_subset s,c,b.t.2,b.c]
+  have g := t.fit x k h
+  rw [room,image_union] at g
+  have sub : other L (x.image t.f) ⊆ (born x).image t.f := by
+    unfold other
+    rw [← g]
+    exact fun u hu =&gt; (mem_union.mp (mem_sdiff.mp hu).1).resolve_left (mem_sdiff.mp hu).2
+  have eq := eq_of_subset_of_card_le sub
+    (card_image_le.trans (le_of_eq ((bornTwo x).trans sz.symm)))
+  dsimp only [o]
+  rw [ite_eq_left eq]</pre></section></details>
+<details><summary><span><code>realizeModel</code><b>指定计费模型后，给出重现它的逐次计算</b><em class="tag ind">单查</em></span></summary>
+<section id="BES.Order10.realizeModel"><div class="links"><a href="#BES.Order10.realizeModel">本项链接</a><a href="Order10.lean">Order10.lean 第 422–437 行</a><a href="#src-Order10">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">@BES.Order10.realizeModel : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α} {m : ℕ},
+  BES.Seven.Clean L →
+    ∀ (t : BES.Ten.Model m L),
+      ∃ o,
+        ∀ (u : BES.Order10.Schedule) (r : ℕ → α),
+          (∀ i ∈ BES.Tree.base, t.f i = r i) →
+            ∀ (j : ℕ),
+              2 ≤ j →
+                j ≤ 3 * m →
+                  have z := BES.Order10.run L o r u j;
+                  (z.live ↔ BES.Tree.runs t.ok (j + 1)) ∧
+                    (BES.Tree.runs t.ok j → z.reg.done = BES.Tree.pack t.ok j ∧ BES.Order10.fixedOn t z.reg) ∧
+                      ∀ (I : BES.Tree.Shape),
+                        (I ∈ z.reg.asked ↔ t.Req I j) ∧
+                          (I ∈ z.reg.missed ↔ t.Req I j ∧ ¬t.ok (BES.Tree.key I)) ∧
+                            (t.Req I j → Finset.image z.reg.f (BES.Tree.key I) = t.pair (BES.Tree.key I))</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem realizeModel (a : Clean L) (t : Model m L) :
+    ∃ o : Order α, ∀ (u : Schedule) (r : ℕ → α), (∀ i ∈ base, t.f i = r i) →
+    ∀ j, 2 ≤ j → j ≤ 3*m →
+      let z := run L o r u j
+      (z.live ↔ runs t.ok (j+1)) ∧
+      (runs t.ok j → z.reg.done = Tree.pack t.ok j ∧ fixedOn t z.reg) ∧
+      ∀ I, (I ∈ z.reg.asked ↔ t.Req I j) ∧
+        (I ∈ z.reg.missed ↔ t.Req I j ∧ ¬ t.ok (key I)) ∧
+        (t.Req I j → (key I).image z.reg.f = t.pair (key I)) := by
+  obtain ⟨o,h⟩ := modelOrder a t
+  refine ⟨o,?_⟩
+  intro u r e j c k
+  have z := exactRun h e u k
+  refine ⟨z.1,fun v =&gt; ⟨(z.2.1 v).1,(z.2.1 v).2.1⟩,fun I =&gt; ?_⟩
+  have x := requests h e u c k I
+  exact ⟨x.1,x.2.1,fun v =&gt; (actualPairs h e u v).2⟩</pre></section></details>
+<details><summary><span><code>interleaving</code><b>交错处理不同主菱形与单独处理各份相容</b><em class="tag ind">单查</em></span></summary>
+<section id="BES.Order10.interleaving"><div class="links"><a href="#BES.Order10.interleaving">本项链接</a><a href="Order10.lean">Order10.lean 第 452–461 行</a><a href="#src-Order10">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">@BES.Order10.interleaving : ∀ {α : Type} [inst : DecidableEq α] {ι : Type} [inst_1 : DecidableEq ι] (L : BES.Fam α)
+  (o : ι → BES.Order10.Order α) (s : ι → BES.Order10.Register α) (xs : List (ι × BES.Tree.Shape)) (i : ι),
+  List.foldl (BES.Order10.step L o) s xs i = List.foldl (BES.Order10.visit L (o i)) (s i) (BES.Order10.project i xs)</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem interleaving (L : Fam α) (o : ι → Order α) (s : ι → Register α)
+    (xs : List (ι × Shape)) (i : ι) :
+    xs.foldl (step L o) s i = (project i xs).foldl (visit L (o i)) (s i) := by
+  induction xs generalizing s with
+  | nil =&gt; rfl
+  | cons z xs ih =&gt;
+    rw [List.foldl_cons,ih]
+    by_cases h : z.1 = i
+    · simp [project,h,step]
+    simp [project,h,step]</pre></section></details>
+<details><summary><span><code>globalLevel</code><b>交错处理后，各主菱形的一层仍与模型吻合</b><em class="tag ind">单查</em></span></summary>
+<section id="BES.Order10.globalLevel"><div class="links"><a href="#BES.Order10.globalLevel">本项链接</a><a href="Order10.lean">Order10.lean 第 463–471 行</a><a href="#src-Order10">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">@BES.Order10.globalLevel : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α} {m n : ℕ} {t : BES.Ten.Model m L}
+  {ι : Type} [inst_1 : DecidableEq ι] (o : ι → BES.Order10.Order α) (s : ι → BES.Order10.Register α)
+  (xs : List (ι × BES.Tree.Shape)) (i : ι),
+  BES.Order10.follows t (o i) →
+    n + 1 ≤ 3 * m →
+      (s i).done = BES.Tree.pack t.ok n →
+        BES.Order10.fixedOn t (s i) →
+          (BES.Order10.project i xs).toFinset = BES.Tree.state ∅ (n + 1) 1 →
+            have z := List.foldl (BES.Order10.step L o) (fun i =&gt; BES.Order10.clear (s i)) xs i;
+            z.done = BES.Tree.pack t.ok (n + 1) ∧
+              z.asked = BES.Tree.query t.ok (n + 1) ∧ z.missed = BES.Tree.miss t.ok (n + 1) ∧ BES.Order10.fixedOn t z</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem globalLevel (o : ι → Order α) (s : ι → Register α)
+    (xs : List (ι × Shape)) (i : ι) (e : follows t (o i)) (l : n+1 ≤ 3*m)
+    (w : (s i).done = Tree.pack t.ok n) (k : fixedOn t (s i))
+    (h : (project i xs).toFinset = state ∅ (n+1) 1) :
+    let z := xs.foldl (step L o) (fun i =&gt; clear (s i)) i
+    z.done = Tree.pack t.ok (n+1) ∧ z.asked = query t.ok (n+1) ∧
+      z.missed = miss t.ok (n+1) ∧ fixedOn t z := by
+  rw [interleaving]
+  exact level e l w k _ h</pre></section></details>
+<details><summary><span><code>visitsOnce</code><b>每个候选恰在自己的层被检查一次</b><em class="tag ind">单查</em></span></summary>
+<section id="BES.Order10.visitsOnce"><div class="links"><a href="#BES.Order10.visitsOnce">本项链接</a><a href="Order10.lean">Order10.lean 第 477–485 行</a><a href="#src-Order10">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">@BES.Order10.visitsOnce : ∀ {I : BES.Tree.Shape} (u : BES.Order10.Schedule),
+  BES.Tree.main I → List.count I (u.row (Finset.card I)) = 1 ∧ ∀ (i : ℕ), i ≠ Finset.card I → I ∉ u.row i</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem visitsOnce (u : Schedule) (g : main I) :
+    (u.row I.card).count I = 1 ∧ ∀ i, i ≠ I.card → I ∉ u.row i := by
+  constructor
+  · apply List.count_eq_one_of_mem (u.once _)
+    rw [← List.mem_toFinset,u.covers,st]
+    exact ⟨g,rfl⟩
+  intro i h k
+  rw [← List.mem_toFinset,u.covers,st] at k
+  exact h k.2.symm</pre></section></details>
+<details><summary><span><code>Prefix.fresh</code><b>新填入的两个点不会覆盖任何已赋值的顶点</b><em class="tag ind">单查</em></span></summary>
+<section id="BES.Order10.Prefix.fresh"><div class="links"><a href="#BES.Order10.Prefix.fresh">本项链接</a><a href="Order10.lean">Order10.lean 第 489–502 行</a><a href="#src-Order10">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">@BES.Order10.Prefix.fresh : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α} {m n : ℕ} {I : BES.Tree.Shape}
+  {t : BES.Ten.Model m L} {s : BES.Order10.Register α} {A : Finset BES.Tree.Shape},
+  BES.Order10.Prefix t n A s →
+    I ∈ BES.Tree.state ∅ (n + 1) 1 →
+      I ∉ A → BES.Tree.key I ∉ s.done ∧ Disjoint (BES.Tree.born (BES.Tree.key I)) (BES.Tree.pts s.done)</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem Prefix.fresh (z : Prefix t n A s) (h : I ∈ state ∅ (n+1) 1) (p : I ∉ A) :
+    key I ∉ s.done ∧ Disjoint (born (key I)) (pts s.done) := by
+  have v : key I ∉ s.done := by
+    obtain ⟨g,f⟩ := st.mp h
+    rw [z.done]
+    intro k
+    rcases mem_union.mp k with a|a
+    · obtain ⟨J,⟨b,c⟩,_,u⟩ := packMem.mp a
+      rw [b.uniq g u,f] at c
+      omega
+    obtain ⟨J,w,u⟩ := mem_image.mp a
+    obtain ⟨q,d⟩ := mem_inter.mp w
+    exact p (((succMem.mp d).1.1.uniq g u) ▸ q)
+  exact ⟨v,kidsDis v⟩</pre></section></details>
+<details><summary><span><code>initialImages</code><b>任一主菱形的初始赋值都存在</b><em class="tag">已使用</em></span></summary>
+<section id="BES.Order10.initialImages"><div class="links"><a href="#BES.Order10.initialImages">本项链接</a><a href="Order10.lean">Order10.lean 第 506–509 行</a><a href="#src-Order10">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">@BES.Order10.initialImages : ∀ {α : Type} [inst : DecidableEq α] {L R D : BES.Fam α},
+  BES.Seven.Clean L →
+    BES.Seven.First L R D →
+      ∃ r, Finset.image r BES.Tree.base = BES.V R ∧ Finset.image r BES.Tree.seed ∈ BES.TypeA.gaps D</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem initialImages (a : Clean L) (h : First L R D) :
+    ∃ r : ℕ → α, base.image r = V R ∧ seed.image r ∈ gaps D := by
+  obtain ⟨t,u,v⟩ := modelExists a h 1
+  exact ⟨t.f,t.baseEq.trans (congrArg V v),u ▸ t.seedGap⟩</pre></section></details>
+<details><summary><span><code>compareRuns</code><b>直接比较两次计算，允许不同的枚举和域外初值</b><em class="tag ind">单查</em></span></summary>
+<section id="BES.Order10.compareRuns"><div class="links"><a href="#BES.Order10.compareRuns">本项链接</a><a href="Order10.lean">Order10.lean 第 514–551 行</a><a href="#src-Order10">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">@BES.Order10.compareRuns : ∀ {α : Type} [inst : DecidableEq α] {L R D : BES.Fam α},
+  BES.Seven.Clean L →
+    ∀ (o : BES.Order10.Order α) (m : ℕ) (r f : ℕ → α),
+      BES.Seven.First L R D →
+        Finset.image r BES.Tree.base = BES.V R →
+          Finset.image r BES.Tree.seed ∈ BES.TypeA.gaps D →
+            (∀ i ∈ BES.Tree.base, r i = f i) →
+              ∀ (u v : BES.Order10.Schedule) (j : ℕ),
+                2 ≤ j →
+                  j ≤ 3 * m →
+                    have y := BES.Order10.run L o r u j;
+                    have z := BES.Order10.run L o f v j;
+                    (y.live ↔ z.live) ∧
+                      y.reg.asked = z.reg.asked ∧
+                        y.reg.missed = z.reg.missed ∧
+                          y.reg.done = z.reg.done ∧ ∀ i ∈ BES.Tree.pts y.reg.done, y.reg.f i = z.reg.f i</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem compareRuns (a : Clean L) (o : Order α) (m : ℕ)
+    (r f : ℕ → α) (l : First L R D) (b : base.image r = V R) (g : seed.image r ∈ gaps D)
+    (same : ∀ i ∈ base, r i = f i) (u v : Schedule) (j : ℕ) (c : 2 ≤ j) (k : j ≤ 3*m) :
+    let y := run L o r u j
+    let z := run L o f v j
+    (y.live ↔ z.live) ∧ y.reg.asked = z.reg.asked ∧ y.reg.missed = z.reg.missed ∧
+      (y.reg.done = z.reg.done ∧ ∀ i ∈ pts y.reg.done, y.reg.f i = z.reg.f i) := by
+  obtain ⟨t,_,_,w,h⟩ := completion a o m r l b g
+  have wf : ∀ i ∈ base, t.f i = f i := fun i e =&gt; (w i e).trans (same i e)
+  have eq : ∀ n, n ≤ 3*m →
+      let y := (run L o r u n).reg
+      let z := (run L o f v n).reg
+      y.done = z.done ∧ ∀ i ∈ pts y.done, y.f i = z.f i := by
+    intro n
+    induction n with
+    | zero =&gt;
+      intro _
+      exact ⟨rfl,fun i b =&gt; same i (by simpa [run,pts,babies] using b)⟩
+    | succ n ih =&gt;
+      intro d
+      by_cases q : runs t.ok (n+1)
+      · obtain ⟨a₁,b₁,_⟩ := (exactRun h w u d).2.1 q
+        obtain ⟨a₂,b₂,_⟩ := (exactRun h wf v d).2.1 q
+        have m&#x27; := a₁.trans a₂.symm
+        refine ⟨m&#x27;,fun i x =&gt; (b₁ i x).trans (b₂ i ?_).symm⟩
+        rw [← m&#x27;]
+        exact x
+      have old := ih (by omega)
+      have e₁ := (exactRun h w u (show n ≤ 3*m by omega)).1
+      have e₂ := (exactRun h wf v (show n ≤ 3*m by omega)).1
+      simp only [run,ite_eq_right (mt e₁.mp q),ite_eq_right (mt e₂.mp q)]
+      exact old
+  dsimp only
+  refine ⟨(exactRun h w u k).1.trans (exactRun h wf v k).1.symm,?_,?_,eq j k⟩
+  · ext I
+    exact (requests h w u c k I).1.trans (requests h wf v c k I).1.symm
+  ext I
+  exact (requests h w u c k I).2.1.trans (requests h wf v c k I).2.1.symm</pre></section></details>
+<h2>三　第 10、11 节的费用与极限</h2>
+<details><summary><span><code>choicesExist</code><b>即使不存在主菱形，初始选择仍可定义</b><em class="tag">已使用</em></span></summary>
+<section id="BES.Order10.choicesExist"><div class="links"><a href="#BES.Order10.choicesExist">本项链接</a><a href="Weights10.lean">Weights10.lean 第 28–33 行</a><a href="#src-Weights10">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">@BES.Order10.choicesExist : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α},
+  BES.Seven.Clean L → Nonempty (BES.Order10.Choices L)</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem choicesExist (a : Clean L) : Nonempty (Choices L) := by
+  have r (R D : Fam α) (h : First L R D) := initialImages a h
+  refine ⟨⟨fun R D h =&gt; (r R D h).choose,
+    fun R D h =&gt; (r R D h).choose_spec.1,fun R D h =&gt; (r R D h).choose_spec.2,?_⟩⟩
+  intro D h
+  exact (orderExists (show Nonempty α from ⟨(r h.choose D h.choose_spec).choose 0⟩)).some</pre></section></details>
+<details><summary><span><code>selectModels</code><b>为所有主菱形各选恰好一个符合初始选择的模型</b><em class="tag">已使用</em></span></summary>
+<section id="BES.Order10.selectModels"><div class="links"><a href="#BES.Order10.selectModels">本项链接</a><a href="Weights10.lean">Weights10.lean 第 45–74 行</a><a href="#src-Weights10">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">@BES.Order10.selectModels : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α},
+  BES.Seven.Clean L →
+    ∀ (a : BES.Order10.Choices L) (m : ℕ),
+      ∃ Ξ, BES.Ten.Model.coherent Ξ ∧ Ξ.card = (BES.Ten.Model.prim L).card ∧ BES.Order10.Controls a Ξ</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem selectModels (w : Clean L) (a : Choices L) (m : ℕ) :
+    ∃ Ξ : Finset (Model m L), coherent Ξ ∧ Ξ.card = (prim L).card ∧ Controls a Ξ := by
+  suffices ∀ Y ⊆ prim L, ∃ Ξ : Finset (Model m L), coherent Ξ ∧
+      Ξ.image (fun t =&gt; t.D) = Y ∧ Controls a Ξ by
+    obtain ⟨Ξ,c,h,k⟩ := this _ Subset.rfl
+    exact ⟨Ξ,c,by rw [← h,card_image_of_injOn c],k⟩
+  intro Y
+  induction Y using Finset.induction_on with
+  | empty =&gt; exact fun _ =&gt; ⟨∅,by simp [coherent],by simp,by simp [Controls]⟩
+  | @insert D Y n ih =&gt;
+    intro sub
+    obtain ⟨Ξ,c,e,z⟩ := ih ((subset_insert _ _).trans sub)
+    obtain ⟨R,y⟩ := (mem_filter.mp (sub (mem_insert_self _ _))).2
+    obtain ⟨t,u,b,f,k⟩ := completion w (a.order D ⟨R,y⟩) m (a.root R D y) y
+      (a.vertices _ _ _) (a.tip _ _ _)
+    have ne : ∀ v ∈ Ξ, v.D ≠ t.D := fun v i r =&gt;
+      n (by rw [← e];exact mem_image.mpr ⟨_,i,r.trans b⟩)
+    refine ⟨insert t Ξ,?_,by rw [image_insert,e,b],?_⟩
+    · intro p x q r eq
+      change p.D = q.D at eq
+      rcases mem_insert.mp x with rfl|i &lt;;&gt; rcases mem_insert.mp r with rfl|j
+      · rfl
+      · exact (ne _ j eq.symm).elim
+      · exact (ne _ i eq).elim
+      exact c i j eq
+    intro v hv
+    rcases mem_insert.mp hv with rfl|i
+    · subst D R
+      exact ⟨k,f⟩
+    exact z v i</pre></section></details>
+<details><summary><span><code>askedForIff</code><b>从当层的记录读出请求，恢复原请求谓词</b><em class="tag">已使用</em></span></summary>
+<section id="BES.Order10.askedForIff"><div class="links"><a href="#BES.Order10.askedForIff">本项链接</a><a href="Weights10.lean">Weights10.lean 第 86–96 行</a><a href="#src-Weights10">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">@BES.Order10.askedForIff : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α} {m j : ℕ} {p : Finset α}
+  {Ξ : Finset (BES.Ten.Model m L)} (a : BES.Order10.Choices L) (u : BES.Order10.Timetable m L),
+  BES.Order10.Controls a Ξ → 2 ≤ j → (BES.Order10.askedFor a u Ξ p j ↔ BES.Revision.Sparse.request Ξ p j)</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem askedForIff (a : Choices L) (u : Timetable m L) (q₀ : Controls a Ξ) (w : 2 ≤ j) :
+    askedFor a u Ξ p j ↔ request Ξ p j := by
+  constructor
+  · rintro ⟨_,l,t,b,I,x,q⟩
+    obtain ⟨y,h⟩ := q₀ t b
+    have s := (requests y h (u t) w l I).1.mp x
+    exact ⟨t,b,I,s,(actualPairs y h (u t) s).2.symm.trans q⟩
+  rintro ⟨t,b,I,s,q⟩
+  obtain ⟨y,h⟩ := q₀ t b
+  exact ⟨w,s.2.1,t,b,I,(requests y h (u t) w s.2.1 I).1.mpr s,
+    (actualPairs y h (u t) s).2.trans q⟩</pre></section></details>
+<details><summary><span><code>optionsEq</code><b>五边请求层的继续标志确定跨份候选点对集</b><em class="tag">已使用</em></span></summary>
+<section id="BES.Order10.optionsEq"><div class="links"><a href="#BES.Order10.optionsEq">本项链接</a><a href="Weights10.lean">Weights10.lean 第 104–114 行</a><a href="#src-Weights10">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">@BES.Order10.optionsEq : ∀ {α : Type} [inst : DecidableEq α] {L R : BES.Fam α} {m : ℕ} {Ξ : Finset (BES.Ten.Model m L)}
+  (a : BES.Order10.Choices L) (u : BES.Order10.Timetable m L),
+  BES.Order10.Controls a Ξ → 2 ≤ m → BES.Order10.options a u Ξ R = BES.Ten.Model.extraPairs Ξ R</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem optionsEq (a : Choices L) (u : Timetable m L) (q₀ : Controls a Ξ) (hm : 2 ≤ m) :
+    options a u Ξ R = extraPairs Ξ R := by
+  have k (t : Model m L) (i : t ∈ Ξ) : (trace a u t 3).live ↔ t.Big :=
+    (exactRun (q₀ t i).1 (q₀ t i).2 (u t) (show 3 ≤ 3*m by omega)).1
+  ext p
+  rw [options,extraPairs,mem_filter,mem_filter]
+  constructor
+  · rintro ⟨g,t,i,w,B,b,n,y,q⟩
+    exact ⟨g,t,i,w,B,⟨b,n,(k t i).mp y⟩,q⟩
+  rintro ⟨g,t,i,w,B,c,q⟩
+  exact ⟨g,t,i,w,B,c.b,c.ne,(k t i).mpr c.big,q⟩</pre></section></details>
+<details><summary><span><code>bonusIff</code><b>在同一候选集上用同一选择函数，每个合格的根只取一对</b><em class="tag">已使用</em></span></summary>
+<section id="BES.Order10.bonusIff"><div class="links"><a href="#BES.Order10.bonusIff">本项链接</a><a href="Weights10.lean">Weights10.lean 第 121–127 行</a><a href="#src-Weights10">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">@BES.Order10.bonusIff : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α} {m : ℕ} {p : Finset α}
+  {Ξ : Finset (BES.Ten.Model m L)} (a : BES.Order10.Choices L) (u : BES.Order10.Timetable m L),
+  BES.Order10.Controls a Ξ → 2 ≤ m → (BES.Order10.bonus a u Ξ p ↔ BES.Revision.Sparse.crossPair Ξ p)</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem bonusIff (a : Choices L) (u : Timetable m L) (q₀ : Controls a Ξ) (hm : 2 ≤ m) :
+    bonus a u Ξ p ↔ crossPair Ξ p := by
+  have e : ∀ R, one (options a u Ξ R) = extra Ξ R := by
+    intro R
+    rw [optionsEq a u q₀ hm]
+    rfl
+  simp only [bonus,e,crossPair]</pre></section></details>
+<details><summary><span><code>paidEq</code><b>逐点计算的整数权重与修订证明的权重完全相同</b><em class="tag">已使用</em></span></summary>
+<section id="BES.Order10.paidEq"><div class="links"><a href="#BES.Order10.paidEq">本项链接</a><a href="Weights10.lean">Weights10.lean 第 141–154 行</a><a href="#src-Weights10">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">@BES.Order10.paidEq : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α} {m : ℕ} {Ξ : Finset (BES.Ten.Model m L)}
+  {C E : Finset (BES.Fam α)} (a : BES.Order10.Choices L) (u : BES.Order10.Timetable m L),
+  BES.Order10.Controls a Ξ → 2 ≤ m → BES.Order10.paid a u Ξ C E = BES.Revision.Sparse.weight Ξ C E</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem paidEq (a : Choices L) (u : Timetable m L) (q₀ : Controls a Ξ) (hm : 2 ≤ m) :
+    paid a u Ξ C E = weight Ξ C E := by
+  funext p
+  have l : (∃ j, 4 ≤ j ∧ askedFor a u Ξ p j) ↔ ∃ j, 4 ≤ j ∧ request Ξ p j := by
+    constructor
+    · rintro ⟨j,x,y⟩
+      exact ⟨j,x,(askedForIff a u q₀ (by omega)).mp y⟩
+    rintro ⟨j,x,y⟩
+    exact ⟨j,x,(askedForIff a u q₀ (by omega)).mpr y⟩
+  have e : askedFor a u Ξ p 2 ↔ early Ξ p := askedForIff a u q₀ le_rfl
+  by_cases k : p ∈ near L
+  · simp [paid,weight,k]
+  simp only [paid,weight,Model.low,units,k,not_false_eq_true,and_true,
+    l,e,askedForIff a u q₀ (by decide : 2 ≤ 3),bonusIff a u q₀ hm]</pre></section></details>
+<details><summary><span><code>budgets</code><b>核对剩余系统的总费用和恢复块后的净增量</b><em class="tag ind">单查</em></span></summary>
+<section id="BES.Order10.budgets"><div class="links"><a href="#BES.Order10.budgets">本项链接</a><a href="Weights10.lean">Weights10.lean 第 159–167 行</a><a href="#src-Weights10">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">@BES.Order10.budgets : ∀ {α : Type} [inst : DecidableEq α] {G M L : BES.Fam α} {m : ℕ} {Ξ : Finset (BES.Ten.Model m L)}
+  {C E : Finset (BES.Fam α)},
+  BES.Nine.Residual 12 m G →
+    2 ≤ m →
+      BES.Eight.Frame G M L C E →
+        ∀ (a : BES.Order10.Choices L) (u : BES.Order10.Timetable m L),
+          BES.Order10.Controls a Ξ →
+            BES.Ten.Model.coherent Ξ →
+              Ξ.card = (BES.Ten.Model.prim L).card →
+                have w := BES.Order10.paid a u Ξ C E;
+                (450 * BES.Ten.Model.factor m - 150) * Finset.card L ≤
+                    (∑ p ∈ BES.Six.allP L, w p) * BES.Ten.Model.factor m ∧
+                  ∑ p ∈ BES.Six.allP L, w p + 450 * (4 * C.card + 6 * E.card) ≤
+                    ∑ p ∈ BES.Six.allP G, BES.Revision.Sparse.update C E w p</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem budgets (h : Residual 12 m G) (hm : 2 ≤ m) (f : Frame G M L C E)
+    (a : Choices L) (u : Timetable m L) (q₀ : Controls a Ξ)
+    (c : coherent Ξ) (e : Ξ.card = (prim L).card) :
+    let w := paid a u Ξ C E
+    (450*factor m-150)*L.card ≤ (∑ p ∈ allP L, w p)*factor m ∧
+    (∑ p ∈ allP L, w p) + 450*(4*C.card+6*E.card) ≤
+      ∑ p ∈ allP G, Revision.Sparse.update C E w p := by
+  rw [paidEq a u q₀ hm]
+  exact ⟨exactTotal f.clean (restrictOrd (weaken h) f.ll) hm c e,gainVia83 h hm f c e⟩</pre></section></details>
+<details><summary><span><code>sequential</code><b>先选分解和模型，对所有枚举得到支撑、总量与逐点上界</b><em class="tag">已使用</em></span></summary>
+<section id="BES.Order10.sequential"><div class="links"><a href="#BES.Order10.sequential">本项链接</a><a href="Weights10.lean">Weights10.lean 第 179–201 行</a><a href="#src-Weights10">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">@BES.Order10.sequential : ∀ {α : Type} [inst : DecidableEq α] {G : BES.Fam α} {m : ℕ},
+  2 ≤ m →
+    BES.Nine.Residual 12 m G →
+      ∃ M L C E,
+        BES.Eight.Frame G M L C E ∧
+          Nonempty (BES.Order10.Choices L) ∧
+            ∀ (a : BES.Order10.Choices L),
+              ∃ Ξ,
+                BES.Ten.Model.coherent Ξ ∧
+                  Ξ.card = (BES.Ten.Model.prim L).card ∧
+                    BES.Order10.Controls a Ξ ∧
+                      ∀ (u : BES.Order10.Timetable m L),
+                        BES.Order10.paid a u Ξ C E = BES.Revision.Sparse.weight Ξ C E ∧
+                          BES.Nine.Weights (6 * m) L (BES.Ten.Model.coeff m) (BES.Order10.beforeBlocks a u Ξ C E) ∧
+                            BES.Nine.Weights (12 * m) G (BES.Ten.Model.coeff m) (BES.Order10.afterBlocks a u Ξ C E) ∧
+                              BES.Nine.Thin G (BES.Order10.afterBlocks a u Ξ C E) ∧
+                                ∀ (p : Finset α), BES.Order10.afterBlocks a u Ξ C E p ≠ 0 → p ∈ BES.pairs G (6 * m)</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem sequential (hm : 2 ≤ m) (h : Residual 12 m G) :
+    ∃ M L C E, Frame G M L C E ∧ Nonempty (Choices L) ∧ ∀ a : Choices L,
+      ∃ Ξ : Finset (Model m L), coherent Ξ ∧ Ξ.card = (prim L).card ∧
+        Controls a Ξ ∧ ∀ u : Timetable m L,
+          paid a u Ξ C E = weight Ξ C E ∧
+          Weights (6*m) L (coeff m) (beforeBlocks a u Ξ C E) ∧
+          Weights (12*m) G (coeff m) (afterBlocks a u Ξ C E) ∧
+          Thin G (afterBlocks a u Ξ C E) ∧
+          ∀ p, afterBlocks a u Ξ C E p ≠ 0 → p ∈ pairs G (6*m) := by
+  obtain ⟨M,L,C,E,f⟩ := decompose h.small
+  refine ⟨M,L,C,E,f,choicesExist f.clean,fun a =&gt; ?_⟩
+  obtain ⟨Ξ,c,e,b⟩ := selectModels f.clean a m
+  refine ⟨Ξ,c,e,b,fun u =&gt; ⟨paidEq a u b hm,?_⟩⟩
+  have x : beforeBlocks a u Ξ C E = assign Ξ C E := by
+    funext p
+    rw [beforeBlocks,paidEq a u b hm]
+    rfl
+  have z : afterBlocks a u Ξ C E = restored Ξ C E := by
+    funext p
+    rw [afterBlocks,paidEq a u b hm]
+    rfl
+  rw [x,z]
+  exact byBlocks h hm f c e</pre></section></details>
+<details><summary><span><code>sequentialLight</code><b>从逐次计算得到引理 9.4 所需的剩余系统结论</b><em class="tag">已使用</em></span></summary>
+<section id="BES.Order10.sequentialLight"><div class="links"><a href="#BES.Order10.sequentialLight">本项链接</a><a href="Weights10.lean">Weights10.lean 第 203–208 行</a><a href="#src-Weights10">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">@BES.Order10.sequentialLight : ∀ {α : Type} [inst : DecidableEq α] {m : ℕ},
+  2 ≤ m → BES.Nine.LightInput α m (BES.Ten.Model.coeff m)</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem sequentialLight (hm : 2 ≤ m) : LightInput α m (coeff m) := by
+  intro G h
+  obtain ⟨_,L,_,_,_,v,f⟩ := sequential hm h
+  obtain ⟨_,_,_,_,b⟩ := f v.some
+  obtain ⟨_,_,w,u,_⟩ := b (fun _ =&gt; scheduleExists.some)
+  exact ⟨_,w,u⟩</pre></section></details>
+<details><summary><span><code>finite</code><b>恢复到每个对 12m 可容许的有限系统</b><em class="tag">已使用</em></span></summary>
+<section id="BES.Order10.finite"><div class="links"><a href="#BES.Order10.finite">本项链接</a><a href="Weights10.lean">Weights10.lean 第 213–216 行</a><a href="#src-Weights10">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">@BES.Order10.finite : ∀ {α : Type} [inst : DecidableEq α] {G : BES.Fam α} {m : ℕ},
+  2 ≤ m → BES.Adm (12 * m) G → BES.Ten.Model.coeff m * ↑(Finset.card G) ≤ ↑(BES.pairs G (12 * m)).card</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem finite (hm : 2 ≤ m) (a : Adm (12*m) G) :
+    coeff m * G.card ≤ ((pairs G (12*m)).card : ℝ) := by
+  obtain ⟨p,q⟩ := coeffBounds m
+  exact Revision.Subsums.finite94 hm p q (sequentialLight hm) a</pre></section></details>
+<details><summary><span><code>bound</code><b>换算成按顶点数平方归一化的上界</b><em class="tag">已使用</em></span></summary>
+<section id="BES.Order10.bound"><div class="links"><a href="#BES.Order10.bound">本项链接</a><a href="Weights10.lean">Weights10.lean 第 222–243 行</a><a href="#src-Weights10">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">@BES.Order10.bound : ∀ {α : Type} [inst : DecidableEq α] {G : BES.Fam α} {m : ℕ},
+  2 ≤ m → BES.Adm (12 * m) G → ↑(Finset.card G) ≤ BES.answer (12 * m) * ↑(BES.V G).card ^ 2</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem bound (hm : 2 ≤ m) (a : Adm (12*m) G) :
+    (G.card : ℝ) ≤ answer (12*m) * (V G).card^2 := by
+  have b : 2*((V G).card.choose 2 : ℝ) ≤ ((V G).card:ℝ)^2 := by
+    have z : 2*(V G).card.choose 2 ≤ (V G).card^2 := by
+      rw [Nat.choose_two_right,pow_two]
+      have u := Nat.mul_le_mul_left (V G).card (Nat.sub_le (V G).card 1)
+      omega
+    exact_mod_cast z
+  have p := (coeffBounds m).1
+  have y := finite hm a
+  have u : ((pairs G (12*m)).card:ℝ) ≤ ((V G).card.choose 2 : ℝ) := by
+    exact_mod_cast pcount G (12*m)
+  have eq : answer (12*m) = 1/(2*coeff m) := by
+    rw [answer,ite_eq_right (by omega),ite_eq_right (by omega)]
+    have nn := Nat.cast_nonneg (α:=ℝ) (BES.D (12*m))
+    rw [div_eq_div_iff (by linarith) (by linarith)]
+    unfold coeff
+    have z : 2*(BES.D (12*m):ℝ)+1 ≠ 0 := by linarith
+    field_simp
+    ring
+  rw [eq,div_mul_eq_mul_div,le_div_iff₀ (by linarith : 0 &lt; 2*coeff m)]
+  linarith</pre></section></details>
+<details><summary><span><code>sequentialLimit</code><b>用逐次计算所得上界与修订稿下界推出 12m 的密度极限</b><em class="tag">已使用</em></span></summary>
+<section id="BES.Order10.sequentialLimit"><div class="links"><a href="#BES.Order10.sequentialLimit">本项链接</a><a href="Weights10.lean">Weights10.lean 第 247–255 行</a><a href="#src-Weights10">文件全文</a></div>
+<h3>Lean 实际类型</h3><pre class="type">BES.Order10.sequentialLimit : ∀ (m : ℕ),
+  2 ≤ m →
+    Filter.Tendsto (BES.density (12 * m)) Filter.atTop
+      (nhds ((2 * ↑(BES.D (12 * m)) + 1) / (12 * ↑(BES.D (12 * m)) + 4)))</pre><p class="note">#print axioms　propext · Classical.choice · Quot.sound</p>
+<h3>证明</h3><pre class="proof">theorem sequentialLimit (m : ℕ) (hm : 2 ≤ m) :
+    Tendsto (density (12*m)) atTop
+      (𝓝 ((2*(BES.D (12*m):ℝ)+1)/(12*(BES.D (12*m):ℝ)+4))) := by
+  have h : answer (12*m) = (2*(BES.D (12*m):ℝ)+1)/(12*(BES.D (12*m):ℝ)+4) := by
+    rw [answer,ite_eq_right (by omega),ite_eq_right (by omega)]
+  rw [← h]
+  refine tendsto_order.mpr ⟨Revision.revisedLower _ (by omega) ⟨6*m,by omega⟩,?_⟩
+  exact fun _ l =&gt; eventuallyFrom (fun _ hn =&gt; envelopeFrom (by omega) (baseline _)
+    (fun _ =&gt; bound hm) hn) l</pre></section></details>
+<h2 id="source">完整源文件</h2><p>这里也可以查看定义、参数、局部引理和使用的选项。</p>
+<details class="src"><summary>Sharp82.lean</summary><section id="src-Sharp82"><a href="Sharp82.lean">读取原文件</a><pre>module
+public import Counterexample
+
+/- Two tests independent of both main proofs.  We keep exactly the same
+   admissibility, tightness and internal witness definitions as Lemma 8.2. -/
+@[expose] public section
+namespace BES.Sharp82
+open Finset Block Obstruction
+
+def four : Fam ℕ := {{0,2,3},{1,2,3},{0,4,5},{1,4,5}}
+def six : Fam ℕ := insert {0,6,7} (insert {1,6,7} four)
+
+private theorem count {C : Fam ℕ} {j b : ℕ}
+    (ok : check 12 C = true ∧ C.card = j ∧ 0 &lt; C.card ∧ (V C).card = C.card + 2 ∧
+            (scan C 2).card = b) :
+    Adm 12 C ∧ Tight C ∧ C.card = j ∧ (near C).card = b ∧
+    (U C).card = Nat.choose (j+2) 2 - b := by
+  obtain ⟨ok,sz,ne,vt,h⟩ := ok
+  rw [scan_eq,LinkCount.short] at h
+  refine ⟨sound ok,⟨card_pos.mp ne,vt⟩,sz,h,?_⟩
+  have sub : near C ⊆ (V C).powersetCard 2 := fun _ hp =&gt; mem_powersetCard.mpr (nv hp)
+  rw [U,card_sdiff_of_subset sub,card_powersetCard,vt,sz,h]
+
+set_option maxHeartbeats 6000000 in
+theorem fourFacts : Adm 12 four ∧ Tight four ∧ four.card = 4 ∧
+    (near four).card = 11 ∧ (U four).card = 4 := by
+  exact count (C := four) (j := 4) (b := 11) (by decide +kernel)
+
+set_option maxHeartbeats 6000000 in
+theorem sixFacts : Adm 12 six ∧ Tight six ∧ six.card = 6 ∧
+    (near six).card = 16 ∧ (U six).card = 12 := by
+  exact count (C := six) (j := 6) (b := 16) (by decide +kernel)
+
+/-- Both constants in Lemma 8.2 are attained. Compare with a block of any
+    12-admissible system, without a restriction on the vertex type. -/
+theorem sharp {α : Type} [DecidableEq α] {G C : Fam α} (a : Adm 12 G)
+    (h : C ⊆ G) (t : Tight C) :
+    (C.card = 4 → (U C).card ≤ (U four).card) ∧
+    (C.card = 6 → (U C).card ≤ (U six).card) := by
+  rw [fourFacts.2.2.2.2,sixFacts.2.2.2.2]
+  exact lemma82 a h t
+
+end BES.Sharp82
+end
+</pre></section></details>
+<details class="src"><summary>Order10.lean</summary><section id="src-Order10"><a href="Order10.lean">读取原文件</a><pre>module
+public import TenPath
+
+/- A separate check for Section 10. Enumerate the principal ideals of each
+   level in a list. Only vertices already assigned may be used in a query.
+   The image function has arbitrary values away from these vertices.
+   Each successful query immediately assigns its two new vertices.
+   The stop test is performed only after the whole list. -/
+@[expose] public section
+namespace BES.Order10
+open Finset BES.Tree Seven Ten TypeA
+open scoped Classical
+noncomputable section
+variable {α : Type} [DecidableEq α] {L R D : Fam α} {m n j : ℕ} {I J : Shape} {x : Node}
+
+/-- A choice of the order for mapping the two new vertices at a node to
+    a given pair. Only two-element targets will be used. -/
+structure Order (α : Type) [DecidableEq α] where
+  put : Node → Finset α → ℕ → α
+  sends : ∀ x p, p.card = 2 → (born x).image (put x p) = p
+
+theorem orderExists (a : Nonempty α) : Nonempty (Order α) := by
+  have ok (x : Node) (p : Finset α) :
+      ∃ f : ℕ → α, p.card = 2 → (born x).image f = p := by
+    by_cases h : p.card = 2
+    · obtain ⟨f,e⟩ := mapPair (bornTwo x) h
+      exact ⟨f,fun _ =&gt; e⟩
+    exact ⟨fun _ =&gt; a.some,fun t =&gt; (h t).elim⟩
+  exact ⟨⟨fun x p =&gt; (ok x p).choose,fun x p =&gt; (ok x p).choose_spec⟩⟩
+
+def other (L : Fam α) (p : Finset α) := V (takeD L p) \ p
+
+def write (L : Fam α) (o : Order α) (x : Node) (f : ℕ → α) (i : ℕ) :=
+  if i ∈ born x then o.put x (other L (x.image f)) i else f i
+
+def agrees (o : Order α) (f : ℕ → α) (L : Fam α) (x : Node) :=
+  Can L (x.image f) → ∀ i ∈ born x, f i = o.put x (other L (x.image f)) i
+
+variable {o : Order α} {t : Model m L}
+
+private theorem fillAll (L : Fam α) (o : Order α) (w : Good I) (r : ℕ → α) :
+    ∃ f : ℕ → α, (∀ i ∈ base, f i = r i) ∧ ∀ x ∈ I, agrees o f L x := by
+  induction w with
+  | nil =&gt; exact ⟨r,fun _ _ =&gt; rfl,by simp⟩
+  | @step J y w k ih =&gt;
+    obtain ⟨f,old,v⟩ := ih
+    have fixed (i : ℕ) (h : i ∈ pts J) : write L o y f i = f i :=
+      ite_eq_right (fun z =&gt; disjoint_left.mp (kidsDis (legalInfo k).2.2) z h)
+    have eq (q : Node) (h : q ⊆ pts J) : q.image (write L o y f) = q.image f :=
+      image_congr fun i u =&gt; fixed i (h u)
+    refine ⟨write L o y f, fun i h =&gt;
+      (fixed i (mem_union_left _ h)).trans (old i h), ?_⟩
+    intro x u
+    rcases mem_insert.mp u with rfl|h
+    · unfold agrees
+      rw [eq _ (legalInfo k).1]
+      exact fun _ _ z =&gt; ite_eq_left z
+    unfold agrees
+    rw [eq _ (w.info h).1]
+    exact fun c i z =&gt; (fixed i (bornSub h z)).trans (v x h c i z)
+
+def follows (t : Model m L) (o : Order α) :=
+  ∀ x ∈ (forest (3*m)).biUnion id, agrees o t.f L x
+
+/-- Every ordering choice is represented by a compatible model. Only the
+    root images and its attachment are fixed before the first step. -/
+theorem completion (a : Clean L) (o : Order α) (m : ℕ) (r : ℕ → α)
+    (l : First L R D) (b : base.image r = V R) (u : seed.image r ∈ gaps D) :
+    ∃ t : Model m L, t.R = R ∧ t.D = D ∧ (∀ i ∈ base, t.f i = r i) ∧ follows t o := by
+  have g : Good ((forest (3*m)).biUnion id) :=
+    big (P:=forest (3*m)) (f:=id) fun _ i =&gt; (fstMem.mp i).1.1
+  obtain ⟨f,e,w⟩ := fillAll L o g r
+  have fits (x : Node) (h : x ∈ (forest (3*m)).biUnion id) : Fits L f x := by
+    intro c
+    obtain ⟨d,k⟩ := takeSpec c
+    obtain ⟨s,z⟩ := mem_powersetCard.mp (mem_sdiff.mp k).1
+    have q := diaBox a d
+    have y : (other L (x.image f)).card = 2 := by
+      rw [other,card_sdiff_of_subset s,z,q.t.2,q.c]
+    have ex : (born x).image f = other L (x.image f) :=
+      (image_congr (w x h c)).trans (o.sends _ _ y)
+    rw [room,image_union,ex,other,union_sdiff_of_subset s]
+  have b&#x27; : base.image f = V R := (image_congr e).trans b
+  have z : seed.image f = seed.image r :=
+    image_congr fun i h =&gt; e i ((by decide : seed ⊆ base) h)
+  exact ⟨⟨R,D,f,l,b&#x27;,by rwa [z],fits⟩,rfl,rfl,e,w⟩
+
+
+/-- The register for one primary. Only the new vertices of filled
+    diamonds and the three original vertices have assigned images. -/
+structure Register (α : Type) where
+  done : Shape
+  asked : Finset Shape
+  missed : Finset Shape
+  f : ℕ → α
+
+def visit (L : Fam α) (o : Order α) (s : Register α) (I : Shape) : Register α :=
+  if prev I ⊆ s.done then
+    if Can L ((key I).image s.f) then
+      ⟨insert (key I) s.done,insert I s.asked,s.missed,write L o (key I) s.f⟩
+    else ⟨s.done,insert I s.asked,insert I s.missed,s.f⟩
+  else s
+
+def clear (s : Register α) : Register α := ⟨s.done,∅,∅,s.f⟩
+
+def fixedOn (t : Model m L) (s : Register α) :=
+  ∀ i ∈ pts s.done, s.f i = t.f i
+
+/-- After any prefix A of the current list, the recorded sets are the
+    restrictions of the corresponding level sets. -/
+structure Prefix (t : Model m L) (n : ℕ) (A : Finset Shape) (s : Register α) : Prop where
+  done : s.done = Tree.pack t.ok n ∪ (A ∩ success t.ok (n+1)).image key
+  asked : s.asked = A ∩ query t.ok (n+1)
+  missed : s.missed = A ∩ miss t.ok (n+1)
+  coord : fixedOn t s
+
+variable {s : Register α} {A : Finset Shape}
+
+theorem Prefix.bounds (z : Prefix t n A s) :
+    Tree.pack t.ok n ⊆ s.done ∧ OK t.ok s.done := by
+  rw [z.done]
+  refine ⟨subset_union_left,?_⟩
+  intro x h
+  rcases mem_union.mp h with v|v
+  · exact packOK _ _ x v
+  obtain ⟨J,k,rfl⟩ := mem_image.mp v
+  obtain ⟨⟨p,_⟩,w⟩ := succMem.mp (mem_inter.mp k).2
+  exact w _ p.mem
+
+/-- Eligibility cannot change during a level, even though the register
+    is updated immediately after each successful request. -/
+theorem Prefix.eligible (z : Prefix t n A s) (h : I ∈ state ∅ (n+1) 1) :
+    prev I ⊆ s.done ↔ I ∈ query t.ok (n+1) := by
+  obtain ⟨b,c⟩ := st.mp h
+  constructor
+  · exact fun p =&gt; qry.mpr ⟨⟨b,c⟩,fun x v =&gt; z.bounds.2 x (p v)⟩
+  intro w
+  exact (inPack b.before.1 (qry.mp w).2
+    (show (prev I).card ≤ n by have := b.sz;omega)).trans z.bounds.1
+
+theorem Prefix.image (z : Prefix t n A s) (h : I ∈ state ∅ (n+1) 1)
+    (v : prev I ⊆ s.done) : (key I).image s.f = t.pair (key I) :=
+  image_congr fun i y =&gt; z.coord i (ptMono v ((legalInfo (st.mp h).1.before.2).1 y))
+
+private theorem succIff : I ∈ success t.ok j ↔ I ∈ query t.ok j ∧ t.ok (key I) := by
+  rw [succMem,qry]
+  constructor
+  · exact fun ⟨⟨b,c⟩,w⟩ =&gt; ⟨⟨⟨b,c⟩,fun p v =&gt; w p (mem_erase.mp v).2⟩,w _ b.mem⟩
+  rintro ⟨⟨⟨b,c⟩,w⟩,v⟩
+  refine ⟨⟨b,c⟩,fun p h =&gt; ?_⟩
+  by_cases e : p = key I
+  · rwa [e]
+  exact w p (mem_erase.mpr ⟨e,h⟩)
+
+private theorem hit {B : Finset Shape} (h : I ∈ B) : insert I A ∩ B = insert I (A ∩ B) := by
+  ext q
+  simp only [mem_inter,mem_insert]
+  grind
+
+private theorem skip {B : Finset Shape} (h : I ∉ B) : insert I A ∩ B = A ∩ B := by
+  ext q
+  simp only [mem_inter,mem_insert]
+  grind
+
+theorem Prefix.next (z : Prefix t n A s) (e : follows t o) (l : n+1 ≤ 3*m)
+    (h : I ∈ state ∅ (n+1) 1) : Prefix t n (insert I A) (visit L o s I) := by
+  have f : I ∈ miss t.ok (n+1) ↔ I ∈ query t.ok (n+1) ∧ ¬t.ok (key I) := mem_filter
+  by_cases y : prev I ⊆ s.done
+  · have q := (z.eligible h).mp y
+    have fp := z.image h y
+    rw [visit,ite_eq_left y,fp]
+    change Prefix t n _ (if t.ok (key I) then _ else _)
+    by_cases c : t.ok (key I)
+    · rw [ite_eq_left c]
+      have b : I ∉ miss t.ok (n+1) := fun r =&gt; (f.mp r).2 c
+      refine ⟨?_,?_,?_,?_⟩
+      · dsimp only
+        rw [z.done,hit (succIff.mpr ⟨q,c⟩),image_insert,union_insert]
+      · dsimp only
+        rw [z.asked,hit q]
+      · dsimp only
+        rw [z.missed,skip b]
+      change ∀ i ∈ pts (insert (key I) s.done), write L o (key I) s.f i = t.f i
+      rw [ptIns]
+      intro i hi
+      have k : key I ∈ (forest (3*m)).biUnion id := by
+        have g := st.mp h
+        exact mem_biUnion.mpr ⟨I,fstMem.mpr ⟨g.1,g.2.le.trans l⟩,g.1.mem⟩
+      unfold write
+      by_cases r : i ∈ born (key I)
+      · rw [ite_eq_left r,fp]
+        exact (e _ k c i r).symm
+      rw [ite_eq_right r]
+      exact z.coord _ ((mem_union.mp hi).resolve_right r)
+    rw [ite_eq_right c]
+    have b : I ∉ success t.ok (n+1) := fun r =&gt; c (succIff.mp r).2
+    refine ⟨?_,?_,?_,z.coord⟩
+    · rw [skip b];exact z.done
+    · dsimp only
+      rw [z.asked,hit q]
+    · dsimp only
+      rw [z.missed,hit (f.mpr ⟨q,c⟩)]
+  have u : I ∉ query t.ok (n+1) := fun q =&gt; y ((z.eligible h).mpr q)
+  have v : I ∉ success t.ok (n+1) := fun q =&gt; u (succIff.mp q).1
+  have b : I ∉ miss t.ok (n+1) := fun q =&gt; u (f.mp q).1
+  rw [visit,ite_eq_right y]
+  refine ⟨?_,?_,?_,z.coord⟩
+  · rw [skip v];exact z.done
+  · rw [skip u];exact z.asked
+  rw [skip b];exact z.missed
+
+
+def scan (L : Fam α) (o : Order α) (s : Register α) (xs : List Shape) :=
+  xs.foldl (visit L o) (clear s)
+
+theorem everyPrefix (e : follows t o) (l : n+1 ≤ 3*m)
+    (w : s.done = Tree.pack t.ok n) (k : fixedOn t s) (xs : List Shape)
+    (h : xs.toFinset ⊆ state ∅ (n+1) 1) :
+    Prefix t n xs.toFinset (scan L o s xs) := by
+  induction xs using List.reverseRecOn with
+  | nil =&gt;
+    refine ⟨?_,?_,?_,k⟩ &lt;;&gt; simp [scan,clear,w]
+  | append_singleton ys I ih =&gt;
+    simp only [List.toFinset_append,List.toFinset_cons,List.toFinset_nil,union_insert,union_empty] at h ⊢
+    have y := ih ((subset_insert _ _).trans h)
+    unfold scan
+    rw [List.foldl_append,List.foldl_cons,List.foldl_nil]
+    exact y.next e l (h (mem_insert_self _ _))
+
+private theorem packed (d : Node → Prop) (n : ℕ) :
+    Tree.pack d (n+1) = Tree.pack d n ∪ (success d (n+1)).image key := by
+  ext p
+  rw [packMem,mem_union,packMem,mem_image]
+  constructor
+  · rintro ⟨I,⟨g,l⟩,a,rfl⟩
+    rcases Nat.lt_or_eq_of_le l with h|h
+    · exact .inl ⟨_,⟨g,by omega⟩,a,rfl⟩
+    exact .inr ⟨_,succMem.mpr ⟨⟨g,h⟩,a⟩,rfl⟩
+  rintro (⟨I,⟨g,l⟩,a,rfl⟩|⟨I,w,rfl⟩)
+  · exact ⟨_,⟨g,by omega⟩,a,rfl⟩
+  obtain ⟨⟨g,l⟩,a⟩ := succMem.mp w
+  exact ⟨I,⟨g,l.le⟩,a,rfl⟩
+
+/-- An arbitrary listing gives exactly the same three sets at the end
+    of the level. The assignments agree on all vertices in use. -/
+theorem level (e : follows t o) (l : n+1 ≤ 3*m)
+    (w : s.done = Tree.pack t.ok n) (k : fixedOn t s)
+    (xs : List Shape) (h : xs.toFinset = state ∅ (n+1) 1) :
+    let u := scan L o s xs
+    u.done = Tree.pack t.ok (n+1) ∧ u.asked = query t.ok (n+1) ∧
+      u.missed = miss t.ok (n+1) ∧ fixedOn t u := by
+  have p := everyPrefix e l w k xs h.le
+  have b : success t.ok (n+1) ⊆ xs.toFinset := h.symm ▸ filter_subset _ _
+  have q : query t.ok (n+1) ⊆ xs.toFinset := h.symm ▸ filter_subset _ _
+  have f : miss t.ok (n+1) ⊆ xs.toFinset := (filter_subset _ _).trans q
+  refine ⟨?_,?_,?_,p.coord⟩
+  · rw [p.done,inter_eq_right.mpr b,packed]
+  · rw [p.asked,inter_eq_right.mpr q]
+  rw [p.missed,inter_eq_right.mpr f]
+
+
+/-- One enumeration for each level, including the given first diamond
+    at level 1. No particular order within a level is prescribed. -/
+structure Schedule where
+  row : ℕ → List Shape
+  covers : ∀ j, (row j).toFinset = state ∅ j 1
+  once : ∀ j, (row j).Nodup
+
+theorem scheduleExists : Nonempty Schedule :=
+  ⟨⟨fun j =&gt; (state ∅ j 1).toList, fun _ =&gt; toList_toFinset _, fun _ =&gt; nodup_toList _⟩⟩
+
+structure Trace (α : Type) where
+  reg : Register α
+  live : Prop
+
+def limit (j : ℕ) := if j ≤ 2 then 1 else if j = 3 then 5 else 50
+
+/-- Work in increasing size. The first level initializes the primary.
+    Never reactivate a stopped copy. The counts in the register always
+    concern just the last level, even after a stop. -/
+def run (L : Fam α) (o : Order α) (r : ℕ → α) (u : Schedule) : ℕ → Trace α
+  | 0 =&gt; ⟨⟨∅,∅,∅,r⟩,True⟩
+  | i+1 =&gt;
+    let h := run L o r u i
+    if h.live then
+      let s := scan L o h.reg (u.row (i+1))
+      ⟨s, ¬ (2 ≤ i+1 ∧ limit (i+1) ≤ s.missed.card)⟩
+    else ⟨clear h.reg,False⟩
+
+def exactAt (t : Model m L) (j : ℕ) (h : Trace α) :=
+    (h.live ↔ runs t.ok (j+1)) ∧
+    (runs t.ok j → h.reg.done = Tree.pack t.ok j ∧ fixedOn t h.reg ∧
+      (0 &lt; j → h.reg.asked = query t.ok j ∧ h.reg.missed = miss t.ok j)) ∧
+    (¬runs t.ok j → h.reg.asked = ∅ ∧ h.reg.missed = ∅)
+
+variable {r : ℕ → α}
+
+private theorem stepRuns {d : Node → Prop} : runs d (j+1) ↔
+    runs d j ∧ ¬(2 ≤ j ∧ stop d j) := by
+  constructor
+  · exact fun h =&gt; ⟨h.down (by omega),fun y =&gt; h _ y.1 (by omega) y.2⟩
+  rintro ⟨g,h⟩ i a w k
+  rcases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ w) with b|rfl
+  · exact g _ a b k
+  exact h ⟨a,k⟩
+
+theorem exactRun (e : follows t o) (f : ∀ i ∈ base, t.f i = r i)
+    (u : Schedule) (l : j ≤ 3*m) : exactAt t j (run L o r u j) := by
+  induction j with
+  | zero =&gt;
+    have v : runs t.ok 1 := fun i x y =&gt; by omega
+    have z : runs t.ok 0 := v.down (by omega)
+    refine ⟨⟨fun _ =&gt; v,fun _ =&gt; True.intro⟩,fun _ =&gt; ⟨?_,?_,?_⟩,fun w =&gt; (w z).elim⟩
+    · simp [run,Tree.pack,forest]
+    · intro i h
+      have h&#x27; : i ∈ base := by simpa [run,pts,babies] using h
+      exact (f i h&#x27;).symm
+    omega
+  | succ j ih =&gt;
+    obtain ⟨v,b,_⟩ := ih (by omega)
+    rw [run]
+    dsimp only
+    by_cases h : runs t.ok (j+1)
+    · rw [ite_eq_left (v.mpr h)]
+      obtain ⟨w,k,_⟩ := b (h.down (by omega))
+      obtain ⟨p,q,z,g⟩ := level e l w k _ (u.covers _)
+      refine ⟨?_,fun _ =&gt; ⟨p,g,fun _ =&gt; ⟨q,z⟩⟩,fun w =&gt; (w h).elim⟩
+      dsimp only
+      rw [z,stepRuns,and_iff_right h]
+      rfl
+    rw [ite_eq_right (fun a =&gt; h (v.mp a))]
+    exact ⟨⟨False.elim,fun k =&gt; (h (k.down (by omega))).elim⟩,
+      fun k =&gt; (h k).elim,fun _ =&gt; ⟨rfl,rfl⟩⟩
+
+
+/-- The ordinary requests from size 3 through K/2-1 and their status,
+    including all requests on the stopping level itself. -/
+theorem requests (e : follows t o) (f : ∀ i ∈ base, t.f i = r i)
+    (u : Schedule) (a : 2 ≤ j) (l : j ≤ 3*m) (I : Shape) :
+    let z := run L o r u j
+    (I ∈ z.reg.asked ↔ t.Req I j) ∧
+    (I ∈ z.reg.missed ↔ t.Req I j ∧ ¬ t.ok (key I)) ∧
+    (z.live ↔ runs t.ok (j+1)) := by
+  obtain ⟨v,b,c⟩ := exactRun e f u l
+  by_cases y : runs t.ok j
+  · obtain ⟨q,h⟩ := (b y).2.2 (by omega)
+    dsimp only
+    rw [q,h,miss,mem_filter]
+    simp [Model.Req,l,y,v]
+  dsimp only
+  rw [(c y).1,(c y).2]
+  simp [Model.Req,y,v]
+
+/-- If a level was reached, all and only the filled nodes up through that
+    level have assigned images. Even unfilled requests have the claimed
+    image for their attachment pair. -/
+theorem actualPairs (e : follows t o) (f : ∀ i ∈ base, t.f i = r i)
+    (u : Schedule) (h : t.Req I j) :
+    let z := (run L o r u j).reg
+    z.done = Tree.pack t.ok j ∧ (key I).image z.f = t.pair (key I) := by
+  obtain ⟨v,w,_⟩ := (exactRun e f u h.2.1).2.1 h.2.2
+  refine ⟨v,image_congr fun i b =&gt; w i ?_⟩
+  have p : prev I ⊆ Tree.pack t.ok j :=
+    inPack h.key.before.1 (qry.mp h.1).2 (by have := h.num;omega)
+  rw [v]
+  exact ptMono p ((legalInfo h.key.before.2).1 b)
+
+/-- The same orientation choices and root assignment work for all lists,
+    with arbitrary initial values away from the root vertices. -/
+theorem orderIndependent (a : Clean L) (o : Order α) (m : ℕ)
+    (r : ℕ → α) (l : First L R D) (b : base.image r = V R) (g : seed.image r ∈ gaps D) :
+    ∃ t : Model m L, t.R = R ∧ t.D = D ∧ (∀ i ∈ base, t.f i = r i) ∧
+      ∀ (u : Schedule) (f : ℕ → α), (∀ i ∈ base, f i = r i) →
+      ∀ j, 2 ≤ j → j ≤ 3*m →
+      let z := run L o f u j
+      (z.live ↔ runs t.ok (j+1)) ∧
+      (runs t.ok j → z.reg.done = Tree.pack t.ok j ∧ fixedOn t z.reg) ∧
+      ∀ I, (I ∈ z.reg.asked ↔ t.Req I j) ∧
+        (I ∈ z.reg.missed ↔ t.Req I j ∧ ¬ t.ok (key I)) ∧
+        (t.Req I j → (key I).image z.reg.f = t.pair (key I)) := by
+  obtain ⟨t,p,q,y,h⟩ := completion a o m r l b g
+  refine ⟨t,p,q,y,?_⟩
+  intro u f w j c k
+  have e : ∀ i ∈ base, t.f i = f i := fun i s =&gt; (y i s).trans (w i s).symm
+  have z := exactRun h e u k
+  refine ⟨z.1,fun v =&gt; ⟨(z.2.1 v).1,(z.2.1 v).2.1⟩,fun I =&gt; ?_⟩
+  have x := requests h e u c k I
+  exact ⟨x.1,x.2.1,fun v =&gt; (actualPairs h e u v).2⟩
+
+
+/-- Conversely, the exact model used by the weight calculation can be
+    realized by choosing the orders of its two new vertices. -/
+theorem modelOrder (a : Clean L) (t : Model m L) : ∃ o : Order α, follows t o := by
+  obtain ⟨v⟩ := orderExists (show Nonempty α from ⟨t.f 0⟩)
+  let o : Order α := {
+    put := fun x p =&gt; if p = (born x).image t.f then t.f else v.put x p
+    sends := by
+      intro x p h
+      split
+      · exact Eq.symm (by assumption)
+      exact v.sends x p h }
+  refine ⟨o,?_⟩
+  intro x k h i hi
+  obtain ⟨d,y⟩ := takeSpec h
+  obtain ⟨s,c⟩ := mem_powersetCard.mp (mem_sdiff.mp y).1
+  have b := diaBox a d
+  have sz : (other L (x.image t.f)).card = 2 := by
+    rw [other,card_sdiff_of_subset s,c,b.t.2,b.c]
+  have g := t.fit x k h
+  rw [room,image_union] at g
+  have sub : other L (x.image t.f) ⊆ (born x).image t.f := by
+    unfold other
+    rw [← g]
+    exact fun u hu =&gt; (mem_union.mp (mem_sdiff.mp hu).1).resolve_left (mem_sdiff.mp hu).2
+  have eq := eq_of_subset_of_card_le sub
+    (card_image_le.trans (le_of_eq ((bornTwo x).trans sz.symm)))
+  dsimp only [o]
+  rw [ite_eq_left eq]
+
+/-- No choice of model in the counting proof needs a different
+    hypothesis. For that very model all listings give the same observations. -/
+theorem realizeModel (a : Clean L) (t : Model m L) :
+    ∃ o : Order α, ∀ (u : Schedule) (r : ℕ → α), (∀ i ∈ base, t.f i = r i) →
+    ∀ j, 2 ≤ j → j ≤ 3*m →
+      let z := run L o r u j
+      (z.live ↔ runs t.ok (j+1)) ∧
+      (runs t.ok j → z.reg.done = Tree.pack t.ok j ∧ fixedOn t z.reg) ∧
+      ∀ I, (I ∈ z.reg.asked ↔ t.Req I j) ∧
+        (I ∈ z.reg.missed ↔ t.Req I j ∧ ¬ t.ok (key I)) ∧
+        (t.Req I j → (key I).image z.reg.f = t.pair (key I)) := by
+  obtain ⟨o,h⟩ := modelOrder a t
+  refine ⟨o,?_⟩
+  intro u r e j c k
+  have z := exactRun h e u k
+  refine ⟨z.1,fun v =&gt; ⟨(z.2.1 v).1,(z.2.1 v).2.1⟩,fun I =&gt; ?_⟩
+  have x := requests h e u c k I
+  exact ⟨x.1,x.2.1,fun v =&gt; (actualPairs h e u v).2⟩
+
+section Several
+variable {ι : Type} [DecidableEq ι]
+
+/-- Retain only the entries for primary i, in their original order. -/
+def project (i : ι) (xs : List (ι × Shape)) :=
+  xs.filterMap fun z =&gt; if z.1 = i then some z.2 else none
+
+/-- One global step reads and writes just the selected register.
+    Inactive primaries can be omitted from the list. -/
+def step (L : Fam α) (o : ι → Order α) (s : ι → Register α)
+    (z : ι × Shape) (i : ι) :=
+  if z.1 = i then visit L (o i) (s i) z.2 else s i
+
+theorem interleaving (L : Fam α) (o : ι → Order α) (s : ι → Register α)
+    (xs : List (ι × Shape)) (i : ι) :
+    xs.foldl (step L o) s i = (project i xs).foldl (visit L (o i)) (s i) := by
+  induction xs generalizing s with
+  | nil =&gt; rfl
+  | cons z xs ih =&gt;
+    rw [List.foldl_cons,ih]
+    by_cases h : z.1 = i
+    · simp [project,h,step]
+    simp [project,h,step]
+
+theorem globalLevel (o : ι → Order α) (s : ι → Register α)
+    (xs : List (ι × Shape)) (i : ι) (e : follows t (o i)) (l : n+1 ≤ 3*m)
+    (w : (s i).done = Tree.pack t.ok n) (k : fixedOn t (s i))
+    (h : (project i xs).toFinset = state ∅ (n+1) 1) :
+    let z := xs.foldl (step L o) (fun i =&gt; clear (s i)) i
+    z.done = Tree.pack t.ok (n+1) ∧ z.asked = query t.ok (n+1) ∧
+      z.missed = miss t.ok (n+1) ∧ fixedOn t z := by
+  rw [interleaving]
+  exact level e l w k _ h
+
+end Several
+
+
+/-- Each candidate is inspected once at its own level. -/
+theorem visitsOnce (u : Schedule) (g : main I) :
+    (u.row I.card).count I = 1 ∧ ∀ i, i ≠ I.card → I ∉ u.row i := by
+  constructor
+  · apply List.count_eq_one_of_mem (u.once _)
+    rw [← List.mem_toFinset,u.covers,st]
+    exact ⟨g,rfl⟩
+  intro i h k
+  rw [← List.mem_toFinset,u.covers,st] at k
+  exact h k.2.symm
+
+/-- For a fresh candidate, writing to its two new positions cannot
+    overwrite any image previously assigned. -/
+theorem Prefix.fresh (z : Prefix t n A s) (h : I ∈ state ∅ (n+1) 1) (p : I ∉ A) :
+    key I ∉ s.done ∧ Disjoint (born (key I)) (pts s.done) := by
+  have v : key I ∉ s.done := by
+    obtain ⟨g,f⟩ := st.mp h
+    rw [z.done]
+    intro k
+    rcases mem_union.mp k with a|a
+    · obtain ⟨J,⟨b,c⟩,_,u⟩ := packMem.mp a
+      rw [b.uniq g u,f] at c
+      omega
+    obtain ⟨J,w,u⟩ := mem_image.mp a
+    obtain ⟨q,d⟩ := mem_inter.mp w
+    exact p (((succMem.mp d).1.1.uniq g u) ▸ q)
+  exact ⟨v,kidsDis v⟩
+
+/-- The root hypotheses of the forward correspondence are available
+    for each primary. -/
+theorem initialImages (a : Clean L) (h : First L R D) :
+    ∃ r : ℕ → α, base.image r = V R ∧ seed.image r ∈ gaps D := by
+  obtain ⟨t,u,v⟩ := modelExists a h 1
+  exact ⟨t.f,t.baseEq.trans (congrArg V v),u ▸ t.seedGap⟩
+
+/-- Two listings agree on live status, requests and missing sets even
+    after stopping. They also agree on the whole filled
+    set and on all assigned vertices. -/
+theorem compareRuns (a : Clean L) (o : Order α) (m : ℕ)
+    (r f : ℕ → α) (l : First L R D) (b : base.image r = V R) (g : seed.image r ∈ gaps D)
+    (same : ∀ i ∈ base, r i = f i) (u v : Schedule) (j : ℕ) (c : 2 ≤ j) (k : j ≤ 3*m) :
+    let y := run L o r u j
+    let z := run L o f v j
+    (y.live ↔ z.live) ∧ y.reg.asked = z.reg.asked ∧ y.reg.missed = z.reg.missed ∧
+      (y.reg.done = z.reg.done ∧ ∀ i ∈ pts y.reg.done, y.reg.f i = z.reg.f i) := by
+  obtain ⟨t,_,_,w,h⟩ := completion a o m r l b g
+  have wf : ∀ i ∈ base, t.f i = f i := fun i e =&gt; (w i e).trans (same i e)
+  have eq : ∀ n, n ≤ 3*m →
+      let y := (run L o r u n).reg
+      let z := (run L o f v n).reg
+      y.done = z.done ∧ ∀ i ∈ pts y.done, y.f i = z.f i := by
+    intro n
+    induction n with
+    | zero =&gt;
+      intro _
+      exact ⟨rfl,fun i b =&gt; same i (by simpa [run,pts,babies] using b)⟩
+    | succ n ih =&gt;
+      intro d
+      by_cases q : runs t.ok (n+1)
+      · obtain ⟨a₁,b₁,_⟩ := (exactRun h w u d).2.1 q
+        obtain ⟨a₂,b₂,_⟩ := (exactRun h wf v d).2.1 q
+        have m&#x27; := a₁.trans a₂.symm
+        refine ⟨m&#x27;,fun i x =&gt; (b₁ i x).trans (b₂ i ?_).symm⟩
+        rw [← m&#x27;]
+        exact x
+      have old := ih (by omega)
+      have e₁ := (exactRun h w u (show n ≤ 3*m by omega)).1
+      have e₂ := (exactRun h wf v (show n ≤ 3*m by omega)).1
+      simp only [run,ite_eq_right (mt e₁.mp q),ite_eq_right (mt e₂.mp q)]
+      exact old
+  dsimp only
+  refine ⟨(exactRun h w u k).1.trans (exactRun h wf v k).1.symm,?_,?_,eq j k⟩
+  · ext I
+    exact (requests h w u c k I).1.trans (requests h wf v c k I).1.symm
+  ext I
+  exact (requests h w u c k I).2.1.trans (requests h wf v c k I).2.1.symm
+
+end
+end BES.Order10
+end
+</pre></section></details>
+<details class="src"><summary>Weights10.lean</summary><section id="src-Weights10"><a href="Weights10.lean">读取原文件</a><pre>module
+public import Order10
+public import Revision
+
+/- Use the records of the sequential procedure to pay for the requests.
+   The extra request is chosen once per root after level 3. Its outcome
+   never changes the lists, filled nodes, or stopping rule. -/
+@[expose] public section
+namespace BES.Order10
+open Finset BES.Tree Seven Ten Ten.Model TypeA Six Eight Nine Block
+open BES.Revision.Sparse
+open scoped Classical
+noncomputable section
+
+variable {α : Type} [DecidableEq α] {G M L R : Fam α} {m j : ℕ} {p : Finset α}
+  {Ξ : Finset (Model m L)} {C E : Finset (Fam α)}
+
+abbrev Timetable (m : ℕ) (L : Fam α) := Model m L → Schedule
+
+/-- Before scanning, choose the images of the three root vertices and
+    an ordering rule at each primary. At this point no model is needed. -/
+structure Choices (L : Fam α) where
+  root : (R D : Fam α) → First L R D → ℕ → α
+  vertices : ∀ R D h, base.image (root R D h) = V R
+  tip : ∀ R D h, seed.image (root R D h) ∈ gaps D
+  order : (D : Fam α) → primary L D → Order α
+
+theorem choicesExist (a : Clean L) : Nonempty (Choices L) := by
+  have r (R D : Fam α) (h : First L R D) := initialImages a h
+  refine ⟨⟨fun R D h =&gt; (r R D h).choose,
+    fun R D h =&gt; (r R D h).choose_spec.1,fun R D h =&gt; (r R D h).choose_spec.2,?_⟩⟩
+  intro D h
+  exact (orderExists (show Nonempty α from ⟨(r h.choose D h.choose_spec).choose 0⟩)).some
+
+def Choices.face (a : Choices L) (t : Model m L) :=
+  a.order t.D ⟨t.R,t.first⟩
+
+def initial (a : Choices L) (t : Model m L) := a.root t.R t.D t.first
+
+def Controls (a : Choices L) (Ξ : Finset (Model m L)) :=
+  ∀ t ∈ Ξ, follows t (a.face t) ∧ ∀ i ∈ base, t.f i = initial a t i
+
+/-- Complete exactly one copy for each primary, respecting all choices.
+    The family is independent of the schedules used later. -/
+theorem selectModels (w : Clean L) (a : Choices L) (m : ℕ) :
+    ∃ Ξ : Finset (Model m L), coherent Ξ ∧ Ξ.card = (prim L).card ∧ Controls a Ξ := by
+  suffices ∀ Y ⊆ prim L, ∃ Ξ : Finset (Model m L), coherent Ξ ∧
+      Ξ.image (fun t =&gt; t.D) = Y ∧ Controls a Ξ by
+    obtain ⟨Ξ,c,h,k⟩ := this _ Subset.rfl
+    exact ⟨Ξ,c,by rw [← h,card_image_of_injOn c],k⟩
+  intro Y
+  induction Y using Finset.induction_on with
+  | empty =&gt; exact fun _ =&gt; ⟨∅,by simp [coherent],by simp,by simp [Controls]⟩
+  | @insert D Y n ih =&gt;
+    intro sub
+    obtain ⟨Ξ,c,e,z⟩ := ih ((subset_insert _ _).trans sub)
+    obtain ⟨R,y⟩ := (mem_filter.mp (sub (mem_insert_self _ _))).2
+    obtain ⟨t,u,b,f,k⟩ := completion w (a.order D ⟨R,y⟩) m (a.root R D y) y
+      (a.vertices _ _ _) (a.tip _ _ _)
+    have ne : ∀ v ∈ Ξ, v.D ≠ t.D := fun v i r =&gt;
+      n (by rw [← e];exact mem_image.mpr ⟨_,i,r.trans b⟩)
+    refine ⟨insert t Ξ,?_,by rw [image_insert,e,b],?_⟩
+    · intro p x q r eq
+      change p.D = q.D at eq
+      rcases mem_insert.mp x with rfl|i &lt;;&gt; rcases mem_insert.mp r with rfl|j
+      · rfl
+      · exact (ne _ j eq.symm).elim
+      · exact (ne _ i eq).elim
+      exact c i j eq
+    intro v hv
+    rcases mem_insert.mp hv with rfl|i
+    · subst D R
+      exact ⟨k,f⟩
+    exact z v i
+
+def trace (a : Choices L) (u : Timetable m L) (t : Model m L) (j : ℕ) :=
+  run L (a.face t) (initial a t) (u t) j
+
+/-- Read the image in the register, with no reference to the static
+    request predicate. Only levels 2 through 3m are request levels. -/
+def askedFor (a : Choices L) (u : Timetable m L) (Ξ : Finset (Model m L))
+    (p : Finset α) (j : ℕ) :=
+  2 ≤ j ∧ j ≤ 3*m ∧ ∃ t ∈ Ξ, ∃ I ∈ (trace a u t j).reg.asked,
+    (key I).image (trace a u t j).reg.f = p
+
+theorem askedForIff (a : Choices L) (u : Timetable m L) (q₀ : Controls a Ξ) (w : 2 ≤ j) :
+    askedFor a u Ξ p j ↔ request Ξ p j := by
+  constructor
+  · rintro ⟨_,l,t,b,I,x,q⟩
+    obtain ⟨y,h⟩ := q₀ t b
+    have s := (requests y h (u t) w l I).1.mp x
+    exact ⟨t,b,I,s,(actualPairs y h (u t) s).2.symm.trans q⟩
+  rintro ⟨t,b,I,s,q⟩
+  obtain ⟨y,h⟩ := q₀ t b
+  exact ⟨w,s.2.1,t,b,I,(requests y h (u t) w s.2.1 I).1.mpr s,
+    (actualPairs y h (u t) s).2.trans q⟩
+
+/-- Cross a continuing primary with any different primary at that root.
+    Use the status just after size five, not after all requests. -/
+def options (a : Choices L) (u : Timetable m L) (Ξ : Finset (Model m L)) (R : Fam α) :=
+  (allP L).filter fun p =&gt; ∃ t ∈ Ξ, t.R = R ∧ ∃ B, First L t.R B ∧ B ≠ t.D ∧
+    (trace a u t 3).live ∧ p ∈ locks (t.R ∪ t.D ∪ B)
+
+theorem optionsEq (a : Choices L) (u : Timetable m L) (q₀ : Controls a Ξ) (hm : 2 ≤ m) :
+    options a u Ξ R = extraPairs Ξ R := by
+  have k (t : Model m L) (i : t ∈ Ξ) : (trace a u t 3).live ↔ t.Big :=
+    (exactRun (q₀ t i).1 (q₀ t i).2 (u t) (show 3 ≤ 3*m by omega)).1
+  ext p
+  rw [options,extraPairs,mem_filter,mem_filter]
+  constructor
+  · rintro ⟨g,t,i,w,B,b,n,y,q⟩
+    exact ⟨g,t,i,w,B,⟨b,n,(k t i).mp y⟩,q⟩
+  rintro ⟨g,t,i,w,B,c,q⟩
+  exact ⟨g,t,i,w,B,c.b,c.ne,(k t i).mpr c.big,q⟩
+
+def one (s : Fam α) : Fam α := if h : s.Nonempty then {h.choose} else ∅
+
+def bonus (a : Choices L) (u : Timetable m L) (Ξ : Finset (Model m L)) (p : Finset α) :=
+  ∃ R ∈ ones L, p ∈ one (options a u Ξ R)
+
+theorem bonusIff (a : Choices L) (u : Timetable m L) (q₀ : Controls a Ξ) (hm : 2 ≤ m) :
+    bonus a u Ξ p ↔ crossPair Ξ p := by
+  have e : ∀ R, one (options a u Ξ R) = extra Ξ R := by
+    intro R
+    rw [optionsEq a u q₀ hm]
+    rfl
+  simp only [bonus,e,crossPair]
+
+/-- A pair in the two-shadow receives 150. On other pairs the first
+    request level pays for gaps. Only the next level and the bonus use
+    the rate 30. Higher levels use 3. -/
+def paid (a : Choices L) (u : Timetable m L) (Ξ : Finset (Model m L))
+    (C E : Finset (Fam α)) (p : Finset α) : ℕ :=
+  if p ∈ near L then 150 else
+    (if askedFor a u Ξ p 2 then
+      if Ext L (mark L p) 5 then 150 else split75 C E (mark L p) p
+    else 0) +
+    (if askedFor a u Ξ p 3 ∨ bonus a u Ξ p then 30
+     else if ∃ j, 4 ≤ j ∧ askedFor a u Ξ p j then 3 else 0)
+
+theorem paidEq (a : Choices L) (u : Timetable m L) (q₀ : Controls a Ξ) (hm : 2 ≤ m) :
+    paid a u Ξ C E = weight Ξ C E := by
+  funext p
+  have l : (∃ j, 4 ≤ j ∧ askedFor a u Ξ p j) ↔ ∃ j, 4 ≤ j ∧ request Ξ p j := by
+    constructor
+    · rintro ⟨j,x,y⟩
+      exact ⟨j,x,(askedForIff a u q₀ (by omega)).mp y⟩
+    rintro ⟨j,x,y⟩
+    exact ⟨j,x,(askedForIff a u q₀ (by omega)).mpr y⟩
+  have e : askedFor a u Ξ p 2 ↔ early Ξ p := askedForIff a u q₀ le_rfl
+  by_cases k : p ∈ near L
+  · simp [paid,weight,k]
+  simp only [paid,weight,Model.low,units,k,not_false_eq_true,and_true,
+    l,e,askedForIff a u q₀ (by decide : 2 ≤ 3),bonusIff a u q₀ hm]
+
+
+/-- The two integer estimates for the actual scan, including the gain
+    when all pairs in the deleted blocks are assigned full weight. -/
+theorem budgets (h : Residual 12 m G) (hm : 2 ≤ m) (f : Frame G M L C E)
+    (a : Choices L) (u : Timetable m L) (q₀ : Controls a Ξ)
+    (c : coherent Ξ) (e : Ξ.card = (prim L).card) :
+    let w := paid a u Ξ C E
+    (450*factor m-150)*L.card ≤ (∑ p ∈ allP L, w p)*factor m ∧
+    (∑ p ∈ allP L, w p) + 450*(4*C.card+6*E.card) ≤
+      ∑ p ∈ allP G, Revision.Sparse.update C E w p := by
+  rw [paidEq a u q₀ hm]
+  exact ⟨exactTotal f.clean (restrictOrd (weaken h) f.ll) hm c e,gainVia83 h hm f c e⟩
+
+def beforeBlocks (a : Choices L) (u : Timetable m L) (Ξ : Finset (Model m L))
+    (C E : Finset (Fam α)) (p : Finset α) : ℝ := paid a u Ξ C E p / (150 : ℝ)
+
+def afterBlocks (a : Choices L) (u : Timetable m L) (Ξ : Finset (Model m L))
+    (C E : Finset (Fam α)) (p : Finset α) : ℝ :=
+  Revision.Sparse.update C E (paid a u Ξ C E) p / (150 : ℝ)
+
+/-- No hypothesis on the models or the schedules remains. The structural
+    assumptions are those in the residual step. Choices come before the
+    lists. Every enumeration has the same pointwise weight. -/
+theorem sequential (hm : 2 ≤ m) (h : Residual 12 m G) :
+    ∃ M L C E, Frame G M L C E ∧ Nonempty (Choices L) ∧ ∀ a : Choices L,
+      ∃ Ξ : Finset (Model m L), coherent Ξ ∧ Ξ.card = (prim L).card ∧
+        Controls a Ξ ∧ ∀ u : Timetable m L,
+          paid a u Ξ C E = weight Ξ C E ∧
+          Weights (6*m) L (coeff m) (beforeBlocks a u Ξ C E) ∧
+          Weights (12*m) G (coeff m) (afterBlocks a u Ξ C E) ∧
+          Thin G (afterBlocks a u Ξ C E) ∧
+          ∀ p, afterBlocks a u Ξ C E p ≠ 0 → p ∈ pairs G (6*m) := by
+  obtain ⟨M,L,C,E,f⟩ := decompose h.small
+  refine ⟨M,L,C,E,f,choicesExist f.clean,fun a =&gt; ?_⟩
+  obtain ⟨Ξ,c,e,b⟩ := selectModels f.clean a m
+  refine ⟨Ξ,c,e,b,fun u =&gt; ⟨paidEq a u b hm,?_⟩⟩
+  have x : beforeBlocks a u Ξ C E = assign Ξ C E := by
+    funext p
+    rw [beforeBlocks,paidEq a u b hm]
+    rfl
+  have z : afterBlocks a u Ξ C E = restored Ξ C E := by
+    funext p
+    rw [afterBlocks,paidEq a u b hm]
+    rfl
+  rw [x,z]
+  exact byBlocks h hm f c e
+
+theorem sequentialLight (hm : 2 ≤ m) : LightInput α m (coeff m) := by
+  intro G h
+  obtain ⟨_,L,_,_,_,v,f⟩ := sequential hm h
+  obtain ⟨_,_,_,_,b⟩ := f v.some
+  obtain ⟨_,_,w,u,_⟩ := b (fun _ =&gt; scheduleExists.some)
+  exact ⟨_,w,u⟩
+
+/-- Feed the scan into the restoration argument for arbitrary admissible
+    systems. This conclusion does not assume a decomposition, weights,
+    regularity, or a choice of order. -/
+theorem finite (hm : 2 ≤ m) (a : Adm (12*m) G) :
+    coeff m * G.card ≤ ((pairs G (12*m)).card : ℝ) := by
+  obtain ⟨p,q⟩ := coeffBounds m
+  exact Revision.Subsums.finite94 hm p q (sequentialLight hm) a
+
+
+section Limit
+open Filter Topology Construct
+
+theorem bound (hm : 2 ≤ m) (a : Adm (12*m) G) :
+    (G.card : ℝ) ≤ answer (12*m) * (V G).card^2 := by
+  have b : 2*((V G).card.choose 2 : ℝ) ≤ ((V G).card:ℝ)^2 := by
+    have z : 2*(V G).card.choose 2 ≤ (V G).card^2 := by
+      rw [Nat.choose_two_right,pow_two]
+      have u := Nat.mul_le_mul_left (V G).card (Nat.sub_le (V G).card 1)
+      omega
+    exact_mod_cast z
+  have p := (coeffBounds m).1
+  have y := finite hm a
+  have u : ((pairs G (12*m)).card:ℝ) ≤ ((V G).card.choose 2 : ℝ) := by
+    exact_mod_cast pcount G (12*m)
+  have eq : answer (12*m) = 1/(2*coeff m) := by
+    rw [answer,ite_eq_right (by omega),ite_eq_right (by omega)]
+    have nn := Nat.cast_nonneg (α:=ℝ) (BES.D (12*m))
+    rw [div_eq_div_iff (by linarith) (by linarith)]
+    unfold coeff
+    have z : 2*(BES.D (12*m):ℝ)+1 ≠ 0 := by linarith
+    field_simp
+    ring
+  rw [eq,div_mul_eq_mul_div,le_div_iff₀ (by linarith : 0 &lt; 2*coeff m)]
+  linarith
+
+/-- Exactly the part of the extremal limit that uses Sections 10 and 11.
+    The lower bound is shared with the revised main proof. -/
+theorem sequentialLimit (m : ℕ) (hm : 2 ≤ m) :
+    Tendsto (density (12*m)) atTop
+      (𝓝 ((2*(BES.D (12*m):ℝ)+1)/(12*(BES.D (12*m):ℝ)+4))) := by
+  have h : answer (12*m) = (2*(BES.D (12*m):ℝ)+1)/(12*(BES.D (12*m):ℝ)+4) := by
+    rw [answer,ite_eq_right (by omega),ite_eq_right (by omega)]
+  rw [← h]
+  refine tendsto_order.mpr ⟨Revision.revisedLower _ (by omega) ⟨6*m,by omega⟩,?_⟩
+  exact fun _ l =&gt; eventuallyFrom (fun _ hn =&gt; envelopeFrom (by omega) (baseline _)
+    (fun _ =&gt; bound hm) hn) l
+
+end Limit
+
+end
+end BES.Order10
+end
+</pre></section></details>
+<details class="src"><summary>ReviewChecks.lean</summary><section id="src-ReviewChecks"><a href="ReviewChecks.lean">读取原文件</a><pre>import Extended
+import Sharp82
+import Weights10
+
+-- Inspect all public results in the three supplementary files.
+#check @BES.Sharp82.fourFacts
+#print axioms BES.Sharp82.fourFacts
+#check @BES.Sharp82.sixFacts
+#print axioms BES.Sharp82.sixFacts
+#check @BES.Sharp82.sharp
+#print axioms BES.Sharp82.sharp
+#check @BES.Order10.orderExists
+#print axioms BES.Order10.orderExists
+#check @BES.Order10.completion
+#print axioms BES.Order10.completion
+#check @BES.Order10.Prefix.bounds
+#print axioms BES.Order10.Prefix.bounds
+#check @BES.Order10.Prefix.eligible
+#print axioms BES.Order10.Prefix.eligible
+#check @BES.Order10.Prefix.image
+#print axioms BES.Order10.Prefix.image
+#check @BES.Order10.Prefix.next
+#print axioms BES.Order10.Prefix.next
+#check @BES.Order10.everyPrefix
+#print axioms BES.Order10.everyPrefix
+#check @BES.Order10.level
+#print axioms BES.Order10.level
+#check @BES.Order10.scheduleExists
+#print axioms BES.Order10.scheduleExists
+#check @BES.Order10.exactRun
+#print axioms BES.Order10.exactRun
+#check @BES.Order10.requests
+#print axioms BES.Order10.requests
+#check @BES.Order10.actualPairs
+#print axioms BES.Order10.actualPairs
+#check @BES.Order10.orderIndependent
+#print axioms BES.Order10.orderIndependent
+#check @BES.Order10.modelOrder
+#print axioms BES.Order10.modelOrder
+#check @BES.Order10.realizeModel
+#print axioms BES.Order10.realizeModel
+#check @BES.Order10.interleaving
+#print axioms BES.Order10.interleaving
+#check @BES.Order10.globalLevel
+#print axioms BES.Order10.globalLevel
+#check @BES.Order10.visitsOnce
+#print axioms BES.Order10.visitsOnce
+#check @BES.Order10.Prefix.fresh
+#print axioms BES.Order10.Prefix.fresh
+#check @BES.Order10.initialImages
+#print axioms BES.Order10.initialImages
+#check @BES.Order10.compareRuns
+#print axioms BES.Order10.compareRuns
+#check @BES.Order10.choicesExist
+#print axioms BES.Order10.choicesExist
+#check @BES.Order10.selectModels
+#print axioms BES.Order10.selectModels
+#check @BES.Order10.askedForIff
+#print axioms BES.Order10.askedForIff
+#check @BES.Order10.optionsEq
+#print axioms BES.Order10.optionsEq
+#check @BES.Order10.bonusIff
+#print axioms BES.Order10.bonusIff
+#check @BES.Order10.paidEq
+#print axioms BES.Order10.paidEq
+#check @BES.Order10.budgets
+#print axioms BES.Order10.budgets
+#check @BES.Order10.sequential
+#print axioms BES.Order10.sequential
+#check @BES.Order10.sequentialLight
+#print axioms BES.Order10.sequentialLight
+#check @BES.Order10.finite
+#print axioms BES.Order10.finite
+#check @BES.Order10.bound
+#print axioms BES.Order10.bound
+#check @BES.Order10.sequentialLimit
+#print axioms BES.Order10.sequentialLimit
+</pre></section></details>
+<footer><a href="../START.html">返回阅读首页</a>　·　<a href="../Weights.zh.html#part-7">逐层证明导读</a></footer></main>
+<script>
+function jump(){let el=document.getElementById(location.hash.slice(1));if(!el)return;let z=el.closest("details");if(z){z.open=true;z.scrollIntoView({block:"start"});}}
+window.addEventListener("hashchange",jump);jump();
+</script>
+</body></html>

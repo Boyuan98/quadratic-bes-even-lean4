@@ -1,0 +1,126 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Started 2026-12-26T06:26:29+00:00 LEAN_NUM_THREADS = 1
+Separate control, same proof term for both equations
+Positive   4 + 5 + 5 + 5 + 5 = 24 5449fe9c556171e6cdabfba4a1af44a65c5606a6b4e30dd034182a1ff48a1e30
+Negative   4 + 5 + 5 + 5 + 5 = 19 2b9882aa2ad61d66c22db5a476b2219431505f41d296f5ba00622755cec7eca8
+Tool leanchecker --from-export binary SHA-256 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798 2026-12-26T06:26:31+00:00
+Lean default kernel accepts the solution
+leanchecker exit 0 elapsed 0.07 s cumulative child peak RSS (Linux KiB) 740088
+Tool leanchecker --from-export binary SHA-256 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798 2026-12-26T06:26:31+00:00
+Lean default kernel rejects the solution: while replaying declaration 'TinyCount':
+(kernel) declaration type mismatch, 'TinyCount' has type
+  Eq (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd 4 5) 5) 5) 5) (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd 4 5) 5) 5) 5)
+but it is expected to have type
+  Eq (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd 4 5) 5) 5) 5) 19
+leanchecker exit 1 elapsed 0.12 s cumulative child peak RSS (Linux KiB) 740088
+Result leanchecker PASS
+Tool nanoda_bin binary SHA-256 8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8 2026-12-26T06:26:31+00:00
+Checked 37 declarations with no errors
+nanoda_bin exit 0 elapsed 0.01 s cumulative child peak RSS (Linux KiB) 740088
+Tool nanoda_bin binary SHA-256 8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8 2026-12-26T06:26:31+00:00
+thread 'main' (34) panicked at src/tc.rs:955:71:
+assertion failed: self.def_eq(u, v)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+nanoda_bin exit 101 elapsed 0.01 s cumulative child peak RSS (Linux KiB) 740088
+Result nanoda_bin PASS
+Tool leanchecker-paranoid --from-export binary SHA-256 cd9a6ddb5fbf8f649c789dc905236e1ddee9fb32a323c141a4e63478f72e47b6 2026-12-26T06:26:31+00:00
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0 elapsed 0.02 s cumulative child peak RSS (Linux KiB) 740088
+Tool leanchecker-paranoid --from-export binary SHA-256 cd9a6ddb5fbf8f649c789dc905236e1ddee9fb32a323c141a4e63478f72e47b6 2026-12-26T06:26:31+00:00
+Lean default kernel rejects the solution: while replaying declaration 'TinyCount':
+(kernel) declaration type mismatch, 'TinyCount' has type
+  Eq.{1} Nat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (OfNat.ofNat.{0} Nat 4 (instOfNatNat 4)) (OfNat.ofNat.{0} Nat 5 (instOfNatNat 5))) (OfNat.ofNat.{0} Nat 5 (instOfNatNat 5))) (OfNat.ofNat.{0} Nat 5 (instOfNatNat 5))) (OfNat.ofNat.{0} Nat 5 (instOfNatNat 5))) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (OfNat.ofNat.{0} Nat 4 (instOfNatNat 4)) (OfNat.ofNat.{0} Nat 5 (instOfNatNat 5))) (OfNat.ofNat.{0} Nat 5 (instOfNatNat 5))) (OfNat.ofNat.{0} Nat 5 (instOfNatNat 5))) (OfNat.ofNat.{0} Nat 5 (instOfNatNat 5)))
+but it is expected to have type
+  Eq.{1} Nat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (OfNat.ofNat.{0} Nat 4 (instOfNatNat 4)) (OfNat.ofNat.{0} Nat 5 (instOfNatNat 5))) (OfNat.ofNat.{0} Nat 5 (instOfNatNat 5))) (OfNat.ofNat.{0} Nat 5 (instOfNatNat 5))) (OfNat.ofNat.{0} Nat 5 (instOfNatNat 5))) (OfNat.ofNat.{0} Nat 19 (instOfNatNat 19))
+leanchecker-paranoid exit 1 elapsed 0.02 s cumulative child peak RSS (Linux KiB) 740088
+Result leanchecker-paranoid PASS
+Tool lean4lean --import binary SHA-256 baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97 2026-12-26T06:26:31+00:00
+checked 22 declarations
+lean4lean exit 0 elapsed 0.04 s cumulative child peak RSS (Linux KiB) 740088
+Tool lean4lean --import binary SHA-256 baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97 2026-12-26T06:26:31+00:00
+PANIC at _private.Lean.Environment.0.Lean.EnvExtension.getStateImpl Lean.Environment:1376:4: invalid environment extension has been accessed
+backtrace:
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x14b7d15) [0x562d4d8c9d15]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x14aec97) [0x562d4d8c0c97]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x14aed7b) [0x562d4d8c0d7b]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x655eff) [0x562d4ca67eff]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x6a6b2e) [0x562d4cab8b2e]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x6acc22) [0x562d4cabec22]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x14bd489) [0x562d4d8cf489]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x6aec95) [0x562d4cac0c95]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x6af3fd) [0x562d4cac13fd]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x6af299) [0x562d4cac1299]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x6af3fd) [0x562d4cac13fd]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x6af3ec) [0x562d4cac13ec]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x6af3ec) [0x562d4cac13ec]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x6b0265) [0x562d4cac2265]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x509660) [0x562d4c91b660]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x50bb9b) [0x562d4c91db9b]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x50d4de) [0x562d4c91f4de]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x50e7c8) [0x562d4c9207c8]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x50e75b) [0x562d4c92075b]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x5109a4) [0x562d4c9229a4]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x42c092) [0x562d4c83e092]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x14662c7) [0x562d4d8782c7]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x146693a) [0x562d4d87893a]
+/lib/x86_64-linux-gnu/libc.so.6(+0x9273b) [0x7f7b6c39473b]
+/lib/x86_64-linux-gnu/libc.so.6(+0x1104f8) [0x7f7b6c4124f8]
+PANIC at _private.Lean.Environment.0.Lean.EnvExtension.getStateImpl Lean.Environment:1376:4: invalid environment extension has been accessed
+backtrace:
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x14b7d15) [0x562d4d8c9d15]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x14aec97) [0x562d4d8c0c97]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x14aed7b) [0x562d4d8c0d7b]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x655eff) [0x562d4ca67eff]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x6a6b2e) [0x562d4cab8b2e]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x6acc22) [0x562d4cabec22]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x14bd489) [0x562d4d8cf489]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x6aec95) [0x562d4cac0c95]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x6af3fd) [0x562d4cac13fd]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x6af299) [0x562d4cac1299]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x6af3fd) [0x562d4cac13fd]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x6b0265) [0x562d4cac2265]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x509660) [0x562d4c91b660]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x50bb9b) [0x562d4c91db9b]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x50d4de) [0x562d4c91f4de]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x50e7c8) [0x562d4c9207c8]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x50e75b) [0x562d4c92075b]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x5109a4) [0x562d4c9229a4]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x42c092) [0x562d4c83e092]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x14662c7) [0x562d4d8782c7]
+/workspace/scratch/c00e8ad6a992/lean-4.36.0-linux/bin/lean4lean(+0x146693a) [0x562d4d87893a]
+/lib/x86_64-linux-gnu/libc.so.6(+0x9273b) [0x7f7b6c39473b]
+/lib/x86_64-linux-gnu/libc.so.6(+0x1104f8) [0x7f7b6c4124f8]
+uncaught exception: at TinyCount: (kernel) declaration type mismatch, 'TinyCount' has type
+  [Error pretty printing expression: (`Inhabited.default` for `IO.Error`). Falling back to raw printer.]
+  Eq.{1} Nat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (OfNat.ofNat.{0} Nat 4 (instOfNatNat 4)) (OfNat.ofNat.{0} Nat 5 (instOfNatNat 5))) (OfNat.ofNat.{0} Nat 5 (instOfNatNat 5))) (OfNat.ofNat.{0} Nat 5 (instOfNatNat 5))) (OfNat.ofNat.{0} Nat 5 (instOfNatNat 5))) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (OfNat.ofNat.{0} Nat 4 (instOfNatNat 4)) (OfNat.ofNat.{0} Nat 5 (instOfNatNat 5))) (OfNat.ofNat.{0} Nat 5 (instOfNatNat 5))) (OfNat.ofNat.{0} Nat 5 (instOfNatNat 5))) (OfNat.ofNat.{0} Nat 5 (instOfNatNat 5)))
+but it is expected to have type
+  [Error pretty printing expression: (`Inhabited.default` for `IO.Error`). Falling back to raw printer.]
+  Eq.{1} Nat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (OfNat.ofNat.{0} Nat 4 (instOfNatNat 4)) (OfNat.ofNat.{0} Nat 5 (instOfNatNat 5))) (OfNat.ofNat.{0} Nat 5 (instOfNatNat 5))) (OfNat.ofNat.{0} Nat 5 (instOfNatNat 5))) (OfNat.ofNat.{0} Nat 5 (instOfNatNat 5))) (OfNat.ofNat.{0} Nat 19 (instOfNatNat 19))
+lean4lean exit 1 elapsed 0.07 s cumulative child peak RSS (Linux KiB) 740088
+Result lean4lean PASS
+Tool con-leche --verified --jobs=2 binary SHA-256 a6380d68b4fb364189821dd4692569c11536de0a1e3aaefea06028c0d67bb193 2026-12-26T06:26:31+00:00
+con-leche: accepted 22 declarations (--verified)
+con-leche exit 0 elapsed 0.02 s cumulative child peak RSS (Linux KiB) 740088
+Tool con-leche --verified --jobs=2 binary SHA-256 a6380d68b4fb364189821dd4692569c11536de0a1e3aaefea06028c0d67bb193 2026-12-26T06:26:31+00:00
+con-leche: invalid: type mismatch in theorem TinyCount [at theorem TinyCount, fold position 26] (--verified) t=0.0s
+con-leche exit 1 elapsed 0.02 s cumulative child peak RSS (Linux KiB) 740088
+Result con-leche PASS
+Tool con-ron --verified --jobs=1 --progress=2500 binary SHA-256 4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef 2026-12-26T06:26:31+00:00
+con-ron: parse done: 27 fold records — 19 declarations after the 8 built-in prelude records (3 stream copies of prelude records dropped) t=0.020s (parse 0.020s)
+con-ron: install 0/27 basis t=0.020s
+con-ron: install done: 27/27 declarations installed, 14 checks pending t=0.027s (install 0.007s)
+con-ron: check done: 14/14 t=0.028s (check 0.001s)
+con-ron: done: parse 0.020s, install 0.007s, check 0.001s, 1 worker t=0.028s
+con-ron: accepted 22 declarations (--verified)
+con-ron exit 0 elapsed 0.04 s cumulative child peak RSS (Linux KiB) 740088
+Tool con-ron --verified --jobs=1 --progress=2500 binary SHA-256 4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef 2026-12-26T06:26:31+00:00
+con-ron: parse done: 27 fold records — 19 declarations after the 8 built-in prelude records (3 stream copies of prelude records dropped) t=0.022s (parse 0.022s)
+con-ron: install 0/27 basis t=0.022s
+con-ron: install done: 27/27 declarations installed, 14 checks pending t=0.025s (install 0.003s)
+con-ron: check failed at fold position 26 t=0.026s (check 0.001s)
+con-ron: done: parse 0.022s, install 0.003s, check 0.001s, 1 worker t=0.026s
+con-ron: rejected: type mismatch in declaration [at thm TinyCount, fold position 26] (--verified) t=0.026s
+con-ron exit 1 elapsed 0.03 s cumulative child peak RSS (Linux KiB) 740088
+Result con-ron PASS
+6 of 6 checks passed 2026-12-26T06:26:31+00:00
+CONTROL PASS

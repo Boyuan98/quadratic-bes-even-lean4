@@ -1,0 +1,41 @@
+proof.jsonl cumulative 6542983 expressions, 49670 declarations
+  top-level records 47557 {'axiom': 3, 'def': 9491, 'inductive': 1006, 'opaque': 2, 'quot': 4, 'thm': 37051}
+  individual declarations 49670 {'axiom': 3, 'ctor': 1105, 'def': 9491, 'inductive': 1006, 'opaque': 2, 'quot': 4, 'rec': 1008, 'thm': 37051}
+independent.append.jsonl cumulative 6571295 expressions, 49805 declarations
+  top-level records 47692 {'axiom': 3, 'def': 9523, 'inductive': 1006, 'opaque': 2, 'quot': 4, 'thm': 37154}
+  individual declarations 49805 {'axiom': 3, 'ctor': 1105, 'def': 9523, 'inductive': 1006, 'opaque': 2, 'quot': 4, 'rec': 1008, 'thm': 37154}
+steps.append.jsonl cumulative 6603459 expressions, 49972 declarations
+  top-level records 47847 {'axiom': 3, 'def': 9565, 'inductive': 1012, 'opaque': 2, 'quot': 4, 'thm': 37261}
+  individual declarations 49972 {'axiom': 3, 'ctor': 1111, 'def': 9565, 'inductive': 1012, 'opaque': 2, 'quot': 4, 'rec': 1014, 'thm': 37261}
+Extra public declarations 36
+Sequential limit reaches 19404 declarations including library dependencies.
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Type references ['BES.D', 'BES.density', 'DivInvMonoid.toDiv', 'Filter.Tendsto', 'Filter.atTop', 'HAdd.hAdd', 'HDiv.hDiv', 'HMul.hMul', 'LE.le', 'Nat', 'Nat.cast', 'Nat.instAtLeastTwoHAddOfNat', 'Nat.instNeZeroSucc', 'Nat.instPreorder', 'OfNat.ofNat', 'One.toOfNat1', 'PseudoMetricSpace.toUniformSpace', 'Real', 'Real.instAdd', 'Real.instDivInvMonoid', 'Real.instMul', 'Real.instNatCast', 'Real.instOne', 'Real.pseudoMetricSpace', 'UniformSpace.toTopologicalSpace', 'instHAdd', 'instHDiv', 'instHMul', 'instLENat', 'instMulNat', 'instOfNatAtLeastTwo', 'instOfNatNat', 'nhds']
+main has no dependency on the new results.
+alternative has no dependency on the new results.
+templates has no dependency on the new results.
+Not used: BES.Tile.cert6, BES.Revision.revisedLimit, BES.Revision.revisedUpper, BES.theorem11Standalone, BES.Revision.alternateStandalone, BES.Revision.Sparse.light, BES.Revision.admBound, BES.Construct.throughAssembly, BES.theorem11Raw
+BES.Order10.sequentialLimit -> BES.Revision.revisedLower
+BES.Order10.sequentialLimit -> BES.Order10.bound -> BES.Order10.finite -> BES.Revision.Subsums.finite94
+BES.Order10.sequentialLimit -> BES.Order10.bound -> BES.Order10.finite -> BES.Order10.sequentialLight -> BES.Order10.sequential -> BES.Revision.Sparse.byBlocks
+BES.Order10.sequentialLimit -> BES.Order10.bound -> BES.Order10.finite -> BES.Order10.sequentialLight -> BES.Order10.sequential -> BES.Revision.Sparse.byBlocks -> BES.Revision.Sparse.exactMass -> BES.Revision.Sparse.exactTotal
+BES.Order10.sequentialLimit -> BES.Order10.bound -> BES.Order10.finite -> BES.Order10.sequentialLight -> BES.Order10.sequential -> BES.Revision.Sparse.byBlocks -> BES.Revision.Sparse.gainVia83
+BES.Order10.sequentialLimit -> BES.Order10.bound -> BES.Order10.finite -> BES.Order10.sequentialLight -> BES.Order10.sequential -> BES.Order10.selectModels
+BES.Order10.sequentialLimit -> BES.Order10.bound -> BES.Order10.finite -> BES.Order10.sequentialLight -> BES.Order10.sequential -> BES.Order10.selectModels -> BES.Order10.completion
+BES.Order10.sequentialLimit -> BES.Order10.bound -> BES.Order10.finite -> BES.Order10.sequentialLight -> BES.Order10.sequential -> BES.Order10.paidEq
+BES.Order10.sequentialLimit -> BES.Order10.bound -> BES.Order10.finite -> BES.Order10.sequentialLight -> BES.Order10.sequential -> BES.Order10.paidEq -> BES.Order10.askedForIff
+BES.Order10.sequentialLimit -> BES.Order10.bound -> BES.Order10.finite -> BES.Order10.sequentialLight -> BES.Order10.sequential -> BES.Order10.paidEq -> BES.Order10.bonusIff -> BES.Order10.optionsEq
+BES.Order10.sequentialLimit -> BES.Order10.bound -> BES.Order10.finite -> BES.Order10.sequentialLight -> BES.Order10.sequential -> BES.Order10.paidEq -> BES.Order10.askedForIff -> BES.Order10.actualPairs
+BES.Order10.sequentialLimit -> BES.Order10.bound -> BES.Order10.finite -> BES.Order10.sequentialLight -> BES.Order10.sequential -> BES.Order10.paidEq -> BES.Order10.askedForIff -> BES.Order10.actualPairs -> BES.Order10.exactRun -> BES.Order10.level -> BES.Order10.everyPrefix
+BES.Order10.sequentialLimit -> BES.Order10.bound -> BES.Order10.finite -> BES.Order10.sequentialLight -> BES.Order10.sequential -> BES.Order10.paidEq -> BES.Order10.askedForIff -> BES.Order10.actualPairs -> BES.Order10.exactRun -> BES.Order10.level -> BES.Order10.everyPrefix -> BES.Order10.Prefix.next -> BES.Order10.Prefix.eligible
+BES.Order10.sequentialLimit -> BES.Order10.bound -> BES.Order10.finite -> BES.Order10.sequentialLight -> BES.Order10.sequential -> BES.Order10.paidEq -> BES.Order10.askedForIff -> BES.Order10.actualPairs -> BES.Order10.exactRun -> BES.Order10.level -> BES.Order10.everyPrefix -> BES.Order10.Prefix.next -> BES.Order10.Prefix.image
+BES.Order10.sequentialLimit -> BES.Order10.bound -> BES.Order10.finite -> BES.Order10.sequentialLight -> BES.Order10.paid -> BES.Order10.askedFor -> BES.Order10.trace -> BES.Order10.run -> BES.Order10.run._f -> BES.Order10.scan -> BES.Order10.visit
+BES.Order10.sequentialLimit -> BES.Order10.bound -> BES.Order10.finite -> BES.Order10.sequentialLight -> BES.Order10.paid -> BES.Order10.askedFor -> BES.Order10.trace -> BES.Order10.run
+BES.Order10.sequentialLimit -> BES.Order10.bound -> BES.Order10.finite -> BES.Order10.sequentialLight -> BES.Order10.sequential -> BES.Order10.selectModels -> BES.Order10.completion -> _private.Order10.0.BES.Order10.fillAll -> BES.Order10.write
+BES.Sharp82.sharp -> BES.Block.lemma82 -> BES.Block.uncovered -> BES.Block.shortPairs -> BES.Block.forestCount
+BES.Sharp82.sharp -> BES.Block.lemma82 -> BES.Block.uncovered -> BES.Block.shortPairs -> BES.Block.shadowCount
+Additional public declarations used in the sequential limit:
+BES.Order10.Prefix.bounds, BES.Order10.Prefix.eligible, BES.Order10.Prefix.image, BES.Order10.Prefix.next, BES.Order10.actualPairs, BES.Order10.askedForIff, BES.Order10.bonusIff, BES.Order10.bound, BES.Order10.choicesExist, BES.Order10.completion, BES.Order10.everyPrefix, BES.Order10.exactRun, BES.Order10.finite, BES.Order10.initialImages, BES.Order10.level, BES.Order10.optionsEq, BES.Order10.orderExists, BES.Order10.paidEq, BES.Order10.requests, BES.Order10.scheduleExists, BES.Order10.selectModels, BES.Order10.sequential, BES.Order10.sequentialLight, BES.Order10.sequentialLimit
+Additional public declarations checked separately:
+BES.Order10.Prefix.fresh, BES.Order10.budgets, BES.Order10.compareRuns, BES.Order10.globalLevel, BES.Order10.interleaving, BES.Order10.modelOrder, BES.Order10.orderIndependent, BES.Order10.realizeModel, BES.Order10.visitsOnce, BES.Sharp82.fourFacts, BES.Sharp82.sharp, BES.Sharp82.sixFacts
+ADDITIONAL TRACE PASS

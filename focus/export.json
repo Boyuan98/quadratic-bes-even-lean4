@@ -1,0 +1,26 @@
+{
+  "exporter": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "version": "4.36.0"
+    }
+  },
+  "bytes": 368269489,
+  "sha256": "e1fc31e1f7f105deaa14642b155b2165eeedf378062e7e0a33d62b0239c86704",
+  "project_roots": 9,
+  "exported_theorems": 35629,
+  "exported_defs": 9227,
+  "inductive_groups": 983,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

@@ -1,0 +1,44 @@
+proof.jsonl cumulative 6542983 expressions, 49670 declarations
+  top-level records 47557 {'axiom': 3, 'def': 9491, 'inductive': 1006, 'opaque': 2, 'quot': 4, 'thm': 37051}
+  individual declarations 49670 {'axiom': 3, 'ctor': 1105, 'def': 9491, 'inductive': 1006, 'opaque': 2, 'quot': 4, 'rec': 1008, 'thm': 37051}
+independent.append.jsonl cumulative 6571295 expressions, 49805 declarations
+  top-level records 47692 {'axiom': 3, 'def': 9523, 'inductive': 1006, 'opaque': 2, 'quot': 4, 'thm': 37154}
+  individual declarations 49805 {'axiom': 3, 'ctor': 1105, 'def': 9523, 'inductive': 1006, 'opaque': 2, 'quot': 4, 'rec': 1008, 'thm': 37154}
+1674 project proof roots and 3 theorems with separate specifications.
+10 additional inversion theorems checked in the export.
+5962 project declarations in the certificate, 36245 direct project references. Kinds and references agree with Lean.
+Differences from imported Lean axiom lists: 10 in the export, zero project proof roots.
+All match the project-closed lists. The following rows show name, kind, imported list, export closure.
+DIFF	BES.Assembly.Inputs	inductive		Classical.choice,Quot.sound,propext
+DIFF	BES.Block.Branch.one	ctor	Quot.sound,propext	Classical.choice,Quot.sound,propext
+DIFF	BES.Block.Partition.empty	ctor	Quot.sound,propext	Classical.choice,Quot.sound,propext
+DIFF	BES.Construct.Built.first	ctor	Quot.sound,propext	Classical.choice,Quot.sound,propext
+DIFF	BES.Revision.Sampling.Components	inductive	Quot.sound,propext	Classical.choice,Quot.sound,propext
+DIFF	BES.Six.OK	inductive	Quot.sound,propext	Classical.choice,Quot.sound,propext
+DIFF	BES.Six.OK.card	thm	Quot.sound,propext	Classical.choice,Quot.sound,propext
+DIFF	BES.Six.OK.pos	thm	Quot.sound,propext	Classical.choice,Quot.sound,propext
+DIFF	BES.Six.OK.size	thm	Quot.sound,propext	Classical.choice,Quot.sound,propext
+DIFF	BES.Tree.Good.nil	ctor	Quot.sound,propext	Classical.choice,Quot.sound,propext
+701 additional imported declarations are outside the exported proofs.
+BES.theorem11Standalone
+  direct constants in type 90 | project dependencies of type, transitive 0
+  closure including root 20249 | project 3665 | axioms Classical.choice, Quot.sound, propext
+BES.Revision.alternateStandalone
+  direct constants in type 97 | project dependencies of type, transitive 0
+  closure including root 20460 | project 3821 | axioms Classical.choice, Quot.sound, propext
+BES.Templates.allFacts
+  direct constants in type 61 | project dependencies of type, transitive 39
+  closure including root 22374 | project 4540 | axioms Classical.choice, Quot.sound, propext
+Independent.verified
+  direct constants in type 1 | project dependencies of type, transitive 0
+  closure including root 46616 | project 4117 | axioms Classical.choice, Quot.sound, propext
+Independent.revisedVerified
+  direct constants in type 1 | project dependencies of type, transitive 0
+  closure including root 20520 | project 3849 | axioms Classical.choice, Quot.sound, propext
+Independent.templatesVerified
+  direct constants in type 1 | project dependencies of type, transitive 0
+  closure including root 22477 | project 4582 | axioms Classical.choice, Quot.sound, propext
+The three statements and the three proof roots never use the inversion addendum.
+Two main closures, shared project declarations 2966 | original only 699 | revision only 855
+Both lower and upper proofs found. Both use the proved conflict-free matching theorem.
+TRACE PASS. This checks dependency data. Run recheck.sh for kernel verification.

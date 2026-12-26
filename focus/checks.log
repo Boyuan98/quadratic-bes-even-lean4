@@ -1,0 +1,78 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Started 2026-12-26T08:53:23+00:00 LEAN_NUM_THREADS = 1
+Extended certificate 368269489 bytes, SHA-256 e1fc31e1f7f105deaa14642b155b2165eeedf378062e7e0a33d62b0239c86704
+Tool con-ron --verified --jobs=1 --progress=2500 binary SHA-256 4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef 2026-12-26T08:53:24+00:00
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: parse done: 45874 fold records — 45866 declarations after the 8 built-in prelude records (8 stream copies of prelude records dropped) t=2.425s (parse 2.425s)
+con-ron: install 0/45874 basis t=2.425s
+con-ron: install 2500/45874 thm CauSeq.addGroupWithOne._proof_9 t=7.227s
+con-ron: install 5000/45874 def Real.instNatCast t=8.404s
+con-ron: install 7500/45874 thm CauSeq.instPreorderAbs._proof_2 t=10.250s
+con-ron: install 10000/45874 thm Filter.map_eq_bot_iff t=11.460s
+con-ron: install 12500/45874 thm _private.Theorem62.0.BES.Six.remove._proof_1_2 t=13.758s
+con-ron: install 15000/45874 thm _private.Mathlib.Algebra.BigOperators.Ring.Finset.0.Finset.prod_sum._simp_1_5 t=14.501s
+con-ron: install 17500/45874 thm AddEquiv.toAddMonoidHom._proof_1 t=15.398s
+con-ron: install 20000/45874 thm WithTop.instMonoidWithZero._proof_6 t=16.449s
+con-ron: install 22500/45874 thm Mathlib.Meta.NormNum.IsInt.to_isRat t=17.731s
+con-ron: install 25000/45874 thm Asymptotics.IsLittleOTVS.zero t=20.728s
+con-ron: install 27500/45874 thm Fin.succ_eq_last_succ._simp_1 t=21.777s
+con-ron: install 30000/45874 thm Maximal.prop t=22.400s
+con-ron: install 32500/45874 thm _private.Mathlib.MeasureTheory.OuterMeasure.Induced.0.MeasureTheory.inducedOuterMeasure_eq_iInf._simp_1_1 t=23.193s
+con-ron: install 35000/45874 thm measurableSet_bddBelow_range t=23.887s
+con-ron: install 37500/45874 thm Ordinal.liftInitialSeg._proof_1 t=24.906s
+con-ron: install 40000/45874 thm Submodule.Quotient.mulAction'._proof_2 t=25.908s
+con-ron: install 42500/45874 thm Filter.HasBasis.prod_same_index_mono t=26.861s
+con-ron: install 45000/45874 thm BES.Revision.Subsums.enlarge t=27.734s
+con-ron: install done: 45874/45874 declarations installed, 44873 checks pending t=27.922s (install 25.497s)
+con-ron: check 2500/44873 theorem Nat.div_eq_sub_div t=29.149s
+con-ron: check 5000/44873 theorem List.concat_eq_append t=31.980s
+con-ron: check 7500/44873 definition Real.instRing t=35.097s
+con-ron: check 10000/44873 theorem _private.EightTotal.0.BES.Eight.payPair._proof_1_6 t=37.655s
+con-ron: check 12500/44873 theorem BES.Nine.Bundle.bound t=66.337s
+con-ron: check 15000/44873 theorem _private.Prune.0.BES.Construct.outIns._simp_1_2 t=102.180s
+con-ron: check 17500/44873 theorem Nat.bot_eq_zero t=105.724s
+con-ron: check 20000/44873 definition instTransOfIsTrans t=114.702s
+con-ron: check 22500/44873 theorem AddMonoid.End.instSemiring._proof_6 t=118.529s
+con-ron: check 25000/44873 theorem dist_pi_lt_iff t=123.876s
+con-ron: check 27500/44873 theorem Set.mem_Ico t=129.127s
+con-ron: check 30000/44873 theorem Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk t=133.963s
+con-ron: check 32500/44873 theorem TopologicalSpace.IsTopologicalBasis.exists_subset_of_mem_open t=138.196s
+con-ron: check 35000/44873 theorem RCLike.mul_re t=142.495s
+con-ron: check 37500/44873 definition SubsemiringClass.toNonAssocSemiring t=145.984s
+con-ron: check 40000/44873 definition _private.Mathlib.Basic.NNReal.Defs.0.NNReal.bddAbove_coe.match_1_5 t=150.158s
+con-ron: check 42500/44873 theorem RelIso.eq_iff_eq t=155.596s
+con-ron: check done: 44873/44873 t=179.534s (check 151.612s)
+con-ron: done: parse 2.425s, install 25.497s, check 151.612s, 1 worker t=179.535s
+con-ron: accepted 45844 declarations (--verified)
+con-ron exit 0 elapsed 181.34 s cumulative child peak RSS (Linux KiB) 1009740
+Result con-ron PASS
+Tool leanchecker --from-export binary SHA-256 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798 2026-12-26T08:56:26+00:00
+Lean default kernel accepts the solution
+leanchecker exit 0 elapsed 183.23 s cumulative child peak RSS (Linux KiB) 1009740
+Result leanchecker PASS
+Tool nanoda_bin binary SHA-256 8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8 2026-12-26T08:59:29+00:00
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 47912 declarations with no errors
+nanoda_bin exit 0 elapsed 110.49 s cumulative child peak RSS (Linux KiB) 1009740
+Result nanoda_bin PASS
+Tool leanchecker-paranoid --from-export binary SHA-256 cd9a6ddb5fbf8f649c789dc905236e1ddee9fb32a323c141a4e63478f72e47b6 2026-12-26T09:01:19+00:00
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0 elapsed 157.14 s cumulative child peak RSS (Linux KiB) 1009740
+Result leanchecker-paranoid PASS
+Tool lean4lean --import binary SHA-256 baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97 2026-12-26T09:03:57+00:00
+[anonymous]:thmDecl _private.NineOverlap.0.BES.Nine.splitIndex._proof_1_2: lean4lean took 1137
+checked 45845 declarations
+lean4lean exit 0 elapsed 133.97 s cumulative child peak RSS (Linux KiB) 1009740
+Result lean4lean PASS
+Tool con-leche --verified --jobs=2 binary SHA-256 a6380d68b4fb364189821dd4692569c11536de0a1e3aaefea06028c0d67bb193 2026-12-26T09:06:11+00:00
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 45844 declarations (--verified)
+con-leche exit 0 elapsed 126.79 s cumulative child peak RSS (Linux KiB) 1009740
+Result con-leche PASS
+6 of 6 checks passed 2026-12-26T09:08:17+00:00
+CHECK PASS

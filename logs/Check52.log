@@ -1,0 +1,18 @@
+@lemma52_paper : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α} {k : ℕ},
+  Adm k G →
+    2 ≤ k →
+      ∀ (choose : Fam α → Finset α → Finset α → Prop),
+        (SimpleGraph.induce (vertices G) (selectedGraph G choose)).IsAcyclic
+@check52 : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α} {k : ℕ},
+  Adm k G →
+    8 ≤ k →
+      Even k →
+        ∀ (choose : Fam α → Finset α → Finset α → Prop),
+          (SimpleGraph.induce (vertices G) (selectedGraph G choose)).IsAcyclic
+@checkExtraction : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α} {k : ℕ},
+  Adm k G →
+    2 ≤ k →
+      ∀ {x : Vertex α} {w : (allPairs G).Walk x x},
+        w.IsCycle → ∃ F ⊆ G, #F = k ∧ #(V F) ≤ k + 2 ∧ ∀ e ∈ F, ∃ B, Sum.inl B ∈ w.support ∧ e ∈ B
+'check52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'checkExtraction' depends on axioms: [propext, Classical.choice, Quot.sound]

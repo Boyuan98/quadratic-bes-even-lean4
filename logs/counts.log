@@ -1,0 +1,20 @@
+Direct generation, j=1: 1 ideals, row {1: 1}
+Direct generation, j=2: 2 ideals, row {1: 2}
+Direct generation, j=3: 13 ideals, row {1: 12, 2: 1}
+Direct generation, j=4: 166 ideals, row {1: 124, 2: 42}
+Direct generation, j=5: 3324 ideals, row {1: 1904, 2: 1350, 3: 70}
+All rows and binomial moments agree for 1 <= j <= 60.
+F(j,1) for j=1,...,9: [1, 2, 12, 124, 1904, 39672, 1056688, 34522640, 1342530816]
+k=12, D=15, pi=31/184
+k=24, D=41715, pi=83431/500584
+k=36, D=1378151859, pi=2756303719/16537822312
+k=48, D=186535104413523, pi=373070208827047/2238421252962280
+Fixed-ideal extension and marked inversion agree in 77531 entries for 0 <= b,m <= j <= 60.
+Proper divisors of 6: largest length avoiding subsum 6 is 5.
+Proper divisors of 12: largest length avoiding subsum 12 is 11.
+L=22: a=1,2,4 gives 271/5, 367/5, 1207/5, margin at a=2 is 7/5.
+L=11: a=1,2,4 gives 63, 411/5, 1251/5, margin at a=2 is 51/5.
+Row I, numerical test bounds including neighbour: four 97 <= 97, six 312 <= 316.
+Row II, numerical test bounds including neighbour: four 450 <= 450, six 1500 <= 1500.
+Extension endpoints checked for 24 <= K <= 1008 in steps of 12.
+All exact finite checks passed.

@@ -1,0 +1,28 @@
+@check61 : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {k : ℕ},
+  12 ≤ k →
+    6 ∣ k →
+      Adm k H →
+        (∀ S ⊆ H, Tight S → Finset.card S ≠ 6) →
+          11 * Finset.card H ≤ 4 * (pairs H 2).card + (pairs H 3 \ pairs H 2).card + (pairs H 4 \ pairs H 2).card
+@checkNested : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {k : ℕ},
+  12 ≤ k →
+    6 ∣ k →
+      Adm k H →
+        (∀ S ⊆ H, Tight S → Finset.card S ≠ 6) →
+          ∃ M,
+            (∀ p ∈ M,
+                p ∉ pairs H 2 ∧
+                  p.card = 2 ∧
+                    ∃ F A,
+                      F ⊂ A ∧
+                        A ⊆ H ∧
+                          Tight F ∧
+                            Tight A ∧ Finset.card F = 4 ∧ (Finset.card A = 5 ∨ Finset.card A = 7) ∧ p ⊆ V F ∧ p ⊆ V A) ∧
+              11 * Finset.card H ≤ 4 * (pairs H 2).card + (pairs H 3 \ pairs H 2).card + Finset.card M
+@check62 : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} (m : ℕ),
+  2 ≤ m → Adm (6 * m) H → 11 * Finset.card H ≤ 4 * (V H).card.choose 2
+checkPi62 : ∀ (m : ℕ), 2 ≤ m → Tendsto (density (6 * m)) atTop (𝓝 (piBES (6 * m))) ∧ piBES (6 * m) ≤ 2 / 11
+'check61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'checkNested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'check62' depends on axioms: [propext, Classical.choice, Quot.sound]
+'checkPi62' depends on axioms: [propext, Classical.choice, Quot.sound]

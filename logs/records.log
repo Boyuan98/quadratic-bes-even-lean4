@@ -1,0 +1,37 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Init propext SHA-256 ca720c553dd2ad2f25ca38c06e60555da7445ab622edc8277d8447810668daa1
+  top level 3 {'axiom': 1, 'inductive': 2}
+  expanded  7 {'axiom': 1, 'ctors': 2, 'recs': 2, 'types': 2}
+  nanoda_bin Checked 7 declarations with no errors
+  lean4lean checked 3 declarations
+  con-leche con-leche: accepted 3 declarations (--verified)
+  con-ron con-ron: accepted 3 declarations (--verified)
+Init Classical.choice SHA-256 4c69df9556fabae4225a4f7630c1d3088e9c55e851e728e144342232fe7cc011
+  top level 2 {'axiom': 1, 'inductive': 1}
+  expanded  4 {'axiom': 1, 'ctors': 1, 'recs': 1, 'types': 1}
+  nanoda_bin Checked 4 declarations with no errors
+  lean4lean checked 2 declarations
+  con-leche con-leche: accepted 2 declarations (--verified)
+  con-ron con-ron: accepted 2 declarations (--verified)
+Init Quot.lift SHA-256 60539072de156b353fda6215001addb996eb21e92f37c8a50fe0b27c3b0b4493
+  top level 5 {'inductive': 1, 'quot': 4}
+  expanded  7 {'ctors': 1, 'quot': 4, 'recs': 1, 'types': 1}
+  nanoda_bin Checked 7 declarations with no errors
+  lean4lean checked 2 declarations
+  con-leche con-leche: accepted 2 declarations (--verified)
+  con-ron con-ron: accepted 2 declarations (--verified)
+Init Quot.sound SHA-256 6f427f215f2e14532760fd07cfc341002f76cf03afdae4259c3fec773eb71431
+  top level 6 {'axiom': 1, 'inductive': 1, 'quot': 4}
+  expanded  8 {'axiom': 1, 'ctors': 1, 'quot': 4, 'recs': 1, 'types': 1}
+  nanoda_bin Checked 8 declarations with no errors
+  lean4lean checked 3 declarations
+  con-leche con-leche: accepted 2 declarations (--verified)
+  con-ron con-ron: accepted 2 declarations (--verified)
+Init propext Classical.choice Quot.sound SHA-256 c8c338ce27feb33493d5875c81db166175eaa4689a27cca4e94912a05a62f004
+  top level 10 {'axiom': 3, 'inductive': 3, 'quot': 4}
+  expanded  16 {'axiom': 3, 'ctors': 3, 'quot': 4, 'recs': 3, 'types': 3}
+  nanoda_bin Checked 16 declarations with no errors
+  lean4lean checked 7 declarations
+  con-leche con-leche: accepted 6 declarations (--verified)
+  con-ron con-ron: accepted 6 declarations (--verified)
+RECORD COUNT CONTROLS PASS

@@ -1,0 +1,43 @@
+@[expose] def Inversion.markedOver : Shape → ℕ → ℕ → Finset ((_ : Shape) × Shape) :=
+fun B j h => (above B j).sigma fun J => powersetCard h (live B J)
+'Inversion.markedOver' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[expose] def Inversion.choicesOver : Shape → ℕ → ℕ → Finset ((_ : Shape) × Shape) :=
+fun B j h => (above B j).sigma fun J => powersetCard h (legal J)
+'Inversion.choicesOver' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[expose] def Inversion.totalOver : Shape → ℕ → ℕ :=
+fun B j => #(above B j)
+'Inversion.totalOver' depends on axioms: [propext, Classical.choice, Quot.sound]
+@overBijection : ∀ {j h : ℕ} (B : Shape), h ≤ j → #(markedOver B j h) = #(choicesOver B (j - h) h)
+'Inversion.overBijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@overMoments : ∀ {j h : ℕ} (B : Shape),
+  h ≤ j → ∑ l ∈ range (j + 1), N B j l * l.choose h = totalOver B (j - h) * (M (j - h)).choose h
+'Inversion.overMoments' depends on axioms: [propext, Classical.choice, Quot.sound]
+@oneColumn : ∀ {j l m : ℕ},
+  l ≤ j → m ≤ j → ∑ t ∈ range (j - m + 1), (-1) ^ t * ↑((m + t).choose m) * ↑(l.choose (m + t)) = if l = m then 1 else 0
+'Inversion.oneColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@recover : ∀ {j m : ℕ} (B : Shape),
+  m ≤ j →
+    ↑(N B j m) =
+      ∑ t ∈ range (j - m + 1),
+        (-1) ^ t * ↑((m + t).choose m) * (↑(totalOver B (j - (m + t))) * ↑((M (j - (m + t))).choose (m + t)))
+'Inversion.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@totalStep : ∀ {B : Shape} {j : ℕ},
+  Good B →
+    #B < j →
+      ↑(totalOver B j) = ∑ t ∈ range j, (-1) ^ t * (↑(totalOver B (j - (t + 1))) * ↑((M (j - (t + 1))).choose (t + 1)))
+'Inversion.totalStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+@startSize : ∀ {B : Shape}, Good B → totalOver B #B = 1
+'Inversion.startSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+@beforeSize : ∀ {j : ℕ} (B : Shape), j < #B → totalOver B j = 0
+'Inversion.beforeSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+@sameTotals : ∀ {B E : Shape}, Good B → Good E → #B = #E → ∀ (j : ℕ), totalOver B j = totalOver E j
+'Inversion.sameTotals' depends on axioms: [propext, Classical.choice, Quot.sound]
+@sameColumns : ∀ {B E : Shape}, Good B → Good E → #B = #E → ∀ (j m : ℕ), N B j m = N E j m
+'Inversion.sameColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+@originalTable : ∀ {j m : ℕ},
+  1 ≤ j →
+    m ≤ j →
+      ↑(Rec.f j m) =
+        ∑ t ∈ range (j - m + 1),
+          (-1) ^ t * ↑((m + t).choose m) * (↑(A (j - (m + t))) * ↑((M (j - (m + t))).choose (m + t)))
+'Inversion.originalTable' depends on axioms: [propext, Classical.choice, Quot.sound]

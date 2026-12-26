@@ -1,0 +1,50 @@
+Sat Dec 26 07:08:54 UTC 2026
+Fresh source project /workspace/scratch/c00e8ad6a992/verify-final/EvenBES
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+Python 3.12.16
+Source scan PASS. 248 proof modules, 29386 lines, 2322 named declarations, 1674 handwritten theorems/lemmas, 10 tests.
+23 Mathlib entry modules. No proof placeholders, custom axioms, native_decide or proof-side metaprogram commands detected.
+MATHLIB_NO_CACHE_ON_UPDATE=1, LEAN_NUM_THREADS=3
+Materializing the pinned Git checkouts with lake --no-cache env
+PASS: all 9 dependency checkouts match the manifest with clean tracked files.
+Before build: 0 .olean modules under any build/lib/lean.
+  Other .olean file: .lake/config/1/lakefile.olean
+  Other .olean file: .lake/config/5/lakefile.olean
+Running lake --no-cache --rehash build
+Sat Dec 26 07:11:27 UTC 2026
+
+real	79m14.637s
+user	301m25.261s
+sys	41m52.362s
+Build completed successfully (6543 jobs).
+Warnings in dependency and project build: 0
+PASS: all 9 dependency checkouts match the manifest with clean tracked files.
+Compiled dependencies: [('Cli', 0), ('LeanSearchClient', 4), ('Qq', 14), ('aesop', 132), ('batteries', 75), ('importGraph', 38), ('mathlib', 2603), ('plausible', 13), ('proofwidgets', 13)]
+Compiled project modules: 248
+Testing CheckTarget
+Testing Check52
+Testing Check82
+Testing Example51
+Testing Check6
+Testing Check8
+Testing Check9
+Testing Check11
+Testing CheckProgress
+Alternative type PASS. 97 constants, zero project constants, no free variables or metavariables.
+Standalone type PASS. 90 referenced constants, zero project constants, no free variables or metavariables.
+No dependency on the supplement in either proof of the main theorem.
+{"modules": 248, "generated_duplicates": 5, "declarations": 6663, "kinds": {"def": 981, "inductive": 98, "thm": 5373, "ctor": 113, "rec": 98}, "named": 2322, "source_theorems": 1674, "references": 39456, "checked_prints": 1058, "target_prints": 450, "statement_constants": 90, "statement_project_constants": 0, "alternative_statement_constants": 97, "alternative_project_constants": 0, "alternative_constants": 3821, "alternative_modules": 184, "template_constants": 4540, "template_modules": 207, "template_axioms": ["propext", "Classical.choice", "Quot.sound"], "template_dependencies_of_main": 0, "alternative_axioms": ["propext", "Classical.choice", "Quot.sound"], "compiler_helpers": ["BES.Greedy.Tag.ctorIdx._impl"], "main_constants": 3665, "main_modules": 163, "main_axioms": ["propext", "Classical.choice", "Quot.sound"]}
+PASS: all imported project declarations, printed axiom lists and critical proof paths checked.
+Offline index: 2322 names, 38 and 64 and 41 nodes in the three proof diagrams.
+Exporting 1674 theorem roots from the source build
+
+real	1m16.786s
+user	0m41.882s
+sys	0m14.289s
+{"exporter": {"exporter": {"name": "lean4export", "version": "3.1.0"}, "format": {"version": "3.1.0"}, "lean": {"githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9", "version": "4.36.0"}}, "bytes": 368438676, "sha256": "9411a2de6535f618520a2cac43bbf21d64bcc8beb35f4bc4adfc60e33616bc03", "project_roots": 1674, "exported_theorems": 37051, "exported_defs": 9491, "inductive_groups": 1006, "axioms": ["Classical.choice", "Quot.sound", "propext"]}
+PASS: every named project theorem occurs as a theorem with its proof in the export. Exported axioms match the whitelist.
+The new proof export is byte-identical to the certificate.
+Sat Dec 26 08:35:34 UTC 2026
+SOURCE PASS
+Source build artifacts in /workspace/scratch/c00e8ad6a992/verify-final/EvenBES/run

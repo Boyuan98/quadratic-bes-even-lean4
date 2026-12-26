@@ -1,0 +1,54 @@
+kind	number	page	topic	declaration	file	start_line	end_line	used_by_standalone	axioms	note
+定理	1.1	1	偶数的极值密度	BES.theorem11Standalone	Paper.lean	85	136	yes	propext,Classical.choice,Quot.sound	展开唯一递推、最大值、极限和任意精度。上下界都对每个充分大的阶成立。
+定理	1.1	1	偶数的极值密度	BES.branches11	Paper.lean	53	61	no	propext,Classical.choice,Quot.sound	展开唯一递推、最大值、极限和任意精度。上下界都对每个充分大的阶成立。
+定理	1.1	1	偶数的极值密度	BES.squeeze11	Paper.lean	31	33	yes	propext,Classical.choice,Quot.sound	展开唯一递推、最大值、极限和任意精度。上下界都对每个充分大的阶成立。
+推论	1.2	2	十二倍数的下降及极限点	BES.error12	PaperMain.lean	35	37	no	propext,Classical.choice,Quot.sound	把指数中的大 O 换成明确的 15k 界，证明两个方向的子列刻画。
+推论	1.2	2	十二倍数的下降及极限点	BES.corollary12Rate	PaperMain.lean	40	50	no	propext,Classical.choice,Quot.sound	把指数中的大 O 换成明确的 15k 界，证明两个方向的子列刻画。
+推论	1.2	2	十二倍数的下降及极限点	BES.strictTwelve	PaperValue.lean	18	20	no	propext,Classical.choice,Quot.sound	把指数中的大 O 换成明确的 15k 界，证明两个方向的子列刻画。
+推论	1.2	2	十二倍数的下降及极限点	BES.corollary12	PaperMain.lean	62	73	no	propext,Classical.choice,Quot.sound	把指数中的大 O 换成明确的 15k 界，证明两个方向的子列刻画。
+定理	2.1	3	极限存在	BES.theorem21	PaperLower.lean	15	19	no	propext,Classical.choice,Quot.sound	用剪枝和重新打包证明原极值、可容许极值收敛到同一值。
+定理	2.1	3	极限存在	BES.Construct.limitBoth	PackReduction.lean	23	28	no	propext,Classical.choice,Quot.sound	用剪枝和重新打包证明原极值、可容许极值收敛到同一值。
+定理	2.2	3	有限模板的打包下界	BES.theorem22Any	PaperPairs.lean	62	66	no	propext,Classical.choice,Quot.sound	本文需要的三元情形有独立的离散匹配证明，不调用外部打包公理。
+定理	2.2	3	有限模板的打包下界	BES.Construct.packAll	PackAll.lean	32	34	yes	propext,Classical.choice,Quot.sound	本文需要的三元情形有独立的离散匹配证明，不调用外部打包公理。
+定理	2.2	3	有限模板的打包下界	BES.Greedy.matching	GreedyMatching.lean	74	101	yes	propext,Classical.choice,Quot.sound	本文需要的三元情形有独立的离散匹配证明，不调用外部打包公理。
+定理	3.1	3	不可除时的两条下界	BES.theorem31	PaperLower.lean	24	27	no	propext,Classical.choice,Quot.sound	分别处理 3 不整除 k 与 4 不整除 k。两个命题可同时适用。
+引理	3.2	3	随机提升	BES.lemma32Any	PaperSeed.lean	86	96	no	propext,Classical.choice,Quot.sound	保留原题容差和新阈值。用有限抽样、支撑计数与删除处理相关性。
+引理	3.2	3	随机提升	BES.Construct.profitableCopies	Profitable.lean	34	50	yes	propext,Classical.choice,Quot.sound	保留原题容差和新阈值。用有限抽样、支撑计数与删除处理相关性。
+引理	3.2	3	随机提升	BES.Construct.profitable	Profitable.lean	52	55	yes	propext,Classical.choice,Quot.sound	保留原题容差和新阈值。用有限抽样、支撑计数与删除处理相关性。
+定理	4.1	5	贪心构造与菱形下界	BES.theorem41	PaperLower.lean	50	55	no	propext,Classical.choice,Quot.sound	验证终止、规范标号下的顺序无关性、精确计数与粗界。
+定理	4.1	5	贪心构造与菱形下界	BES.exact41	PaperLower.lean	39	48	no	propext,Classical.choice,Quot.sound	验证终止、规范标号下的顺序无关性、精确计数与粗界。
+定理	4.1	5	贪心构造与菱形下界	BES.Construct.algorithm41	PaperBuild.lean	144	161	no	propext,Classical.choice,Quot.sound	验证终止、规范标号下的顺序无关性、精确计数与粗界。
+定理	4.1	5	贪心构造与菱形下界	BES.Construct.orderIndependent	PaperBuild.lean	119	123	no	propext,Classical.choice,Quot.sound	验证终止、规范标号下的顺序无关性、精确计数与粗界。
+引理	4.2	8	单个节点的后代比例	BES.Construct.lemma42Nodes	PaperIdeal.lean	119	130	no	propext,Classical.choice,Quot.sound	后代包括自身。用理想计数给出两种界和后续具体常数。
+引理	4.2	8	单个节点的后代比例	BES.Tree.lemma42	PaperLoss.lean	58	63	no	propext,Classical.choice,Quot.sound	后代包括自身。用理想计数给出两种界和后续具体常数。
+定理	5.1	9	三种森林计数的上界	BES.Growth.paper51	Paper5.lean	45	47	no	propext,Classical.choice,Quot.sound	验证保留差集项的加强不等式及极限形式。
+定理	5.1	9	三种森林计数的上界	BES.pi51	Paper.lean	17	19	no	propext,Classical.choice,Quot.sound	验证保留差集项的加强不等式及极限形式。
+引理	5.2	10	一般关联图无环	BES.Incidence.lemma52_paper	Lemma52.lean	460	463	no	propext,Classical.choice,Quot.sound	从环截取恰好 k 条不同边，推出支撑过小。
+引理	5.2	10	一般关联图无环	BES.Incidence.cycleExtract	Lemma52.lean	405	410	no	propext,Classical.choice,Quot.sound	从环截取恰好 k 条不同边，推出支撑过小。
+引理	5.3	10	核心的储备	BES.Reserve.lemma53	Reserve.lean	214	223	yes	propext,Classical.choice,Quot.sound	构造可用储备并证明相应的分离性质。
+引理	5.4	11	紧片的链	BES.Chains.lemma54	Chains.lean	175	190	yes	propext,Classical.choice,Quot.sound	证明边不交、精确接口、跨片紧子族中的核心以及端点不同。
+引理	5.5	12	A 类多重图	BES.TypeA.paper55	TypeA.lean	315	354	yes	propext,Classical.choice,Quot.sound	森林判据也排除由平行边构成的二环。
+引理	5.6	13	B 类片的构造	BES.Growth.paper56	Paper5.lean	10	21	no	propext,Classical.choice,Quot.sound	为紧片、两个标记和储备给出大小及分离约束。
+引理	5.7	15	B 类多重图	BES.Growth.paper57	Paper5.lean	24	43	no	propext,Classical.choice,Quot.sound	检验无环性和计数，供定理 5.1 汇总。
+定理	6.1	16	移除紧六边块后的费用	BES.Six.precise61	Theorem61.lean	22	53	yes	propext,Classical.choice,Quot.sound	指定集合中的点对有嵌在五边或七边紧集中的四边见证。
+定理	6.1	16	移除紧六边块后的费用	BES.Six.theorem61	Theorem61.lean	55	64	no	propext,Classical.choice,Quot.sound	指定集合中的点对有嵌在五边或七边紧集中的四边见证。
+定理	6.2	18	六的倍数上界	BES.Six.theorem62	Theorem62.lean	86	95	yes	propext,Classical.choice,Quot.sound	恢复紧六边块并传到极限，参数 m 至少为 2。
+定理	6.2	18	六的倍数上界	BES.theorem62	PaperLower.lean	57	58	no	propext,Classical.choice,Quot.sound	恢复紧六边块并传到极限，参数 m 至少为 2。
+引理	7.1	23	允许的实数分配	BES.Seven.real71	SevenReal.lean	61	84	no	propext,Classical.choice,Quot.sound	对任意满足原分摊条件的权重证明支撑、逐对容量和总费用。
+定理	8.1	24	十二边上界	BES.Eight.theorem81	Theorem81.lean	74	79	yes	propext,Classical.choice,Quot.sound	同时给出有限边数上界、权重支撑和外部点对上限。
+定理	8.1	24	十二边上界	BES.Eight.precise81	Theorem81.lean	54	72	no	propext,Classical.choice,Quot.sound	同时给出有限边数上界、权重支撑和外部点对上限。
+引理	8.2	24	四边与六边紧块的缺对	BES.Block.lemma82	Lemma82.lean	361	371	yes	propext,Classical.choice,Quot.sound	森林与影子计数统一推出缺对至多为 4 或 12。
+定理	9.1	28	一般传递	BES.Nine.theorem91	NineAccount.lean	121	127	yes	propext,Classical.choice,Quot.sound	保留式 (5)、(6) 的前提。先固定局部权重，再检验所有相应的外部系统。
+定理	9.1	28	一般传递	BES.pi91	PaperLower.lean	60	68	no	propext,Classical.choice,Quot.sound	保留式 (5)、(6) 的前提。先固定局部权重，再检验所有相应的外部系统。
+断言	9.2	29	外部见证约束	BES.Nine.claim92	Theorem91.lean	77	84	no	propext,Classical.choice,Quot.sound	核对相交接口、边不交条件及不能选出尺寸和为 d 的子族。
+定理	9.3	31	与六边极值比较	BES.theorem93	PaperSmall.lean	71	78	no	propext,Classical.choice,Quot.sound	一般 m 至少为 1，六边基值也在工程内证明。
+定理	9.3	31	与六边极值比较	BES.piSix	PaperSmall.lean	57	69	no	propext,Classical.choice,Quot.sound	一般 m 至少为 1，六边基值也在工程内证明。
+引理	9.4	31	轻权上界的传递	BES.pi94	PaperLower.lean	70	72	no	propext,Classical.choice,Quot.sound	一般引理保留轻权前提。实际使用的输入由第 10、11 节提供。
+引理	9.4	31	轻权上界的传递	BES.Nine.finite94	NineApps.lean	88	90	yes	propext,Classical.choice,Quot.sound	一般引理保留轻权前提。实际使用的输入由第 10、11 节提供。
+引理	9.4	31	轻权上界的传递	BES.Nine.remaining	NineBridge.lean	17	17	no	propext,Classical.choice,Quot.sound	一般引理保留轻权前提。实际使用的输入由第 10、11 节提供。
+引理	10.1	32	剩余系统的局部权重	BES.Ten.lemma101	ElevenFinal.lean	41	47	no	propext,Classical.choice,Quot.sound	采用另一套明确的费用分配，证明容量、半阶支撑与总质量。未逐对复现草稿配方。
+引理	10.1	32	剩余系统的局部权重	BES.Ten.lemma101For	ElevenFinal.lean	25	39	yes	propext,Classical.choice,Quot.sound	采用另一套明确的费用分配，证明容量、半阶支撑与总质量。未逐对复现草稿配方。
+引理	10.1	32	剩余系统的局部权重	BES.Ten.Model.total	TenMass.lean	38	45	yes	propext,Classical.choice,Quot.sound	采用另一套明确的费用分配，证明容量、半阶支撑与总质量。未逐对复现草稿配方。
+引理	11.1	36	恢复四边与六边块	BES.Ten.lemma111	ElevenFinal.lean	64	69	yes	propext,Classical.choice,Quot.sound	恢复后保留半阶支撑，指定见证之外的每对权重不超过 1/5。
+引理	11.1	36	恢复四边与六边块	BES.Ten.eqNine	ElevenFinal.lean	49	62	yes	propext,Classical.choice,Quot.sound	恢复后保留半阶支撑，指定见证之外的每对权重不超过 1/5。
+引理	11.1	36	恢复四边与六边块	BES.Nine.remaining	NineBridge.lean	17	17	no	propext,Classical.choice,Quot.sound	恢复后保留半阶支撑，指定见证之外的每对权重不超过 1/5。

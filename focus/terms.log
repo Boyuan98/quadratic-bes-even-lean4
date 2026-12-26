@@ -1,0 +1,32 @@
+Selected  e1fc31e1f7f105deaa14642b155b2165eeedf378062e7e0a33d62b0239c86704
+Original  9411a2de6535f618520a2cac43bbf21d64bcc8beb35f4bc4adfc60e33616bc03
+Selected declarations 47912
+Original declarations 49670
+Only selected 0 []
+Only original 1758 ['BES.Assembly.ExactConstruction', 'BES.Assembly.Inputs', 'BES.Assembly.Inputs.lift3', 'BES.Assembly.Inputs.lift4', 'BES.Assembly.Inputs.mk', 'BES.Assembly.Inputs.packing', 'BES.Assembly.Inputs.rec', 'BES.Assembly.Inputs.reduction']
+Changed 0 []
+Only in larger file: BES.Assembly.Inputs
+Only in larger file: BES.Assembly.conditional
+Only in larger file: BES.Tile.cert6
+Only in larger file: BES.Templates.allFacts
+Unchanged proof: BES.Growth.lemma56
+Unchanged proof: BES.Growth.lemma57
+Unchanged proof: BES.Block.lemma82
+Unchanged proof: BES.Block.shadowCount
+Unchanged proof: BES.Block.forestCount
+Unchanged proof: BES.theorem51
+Unchanged proof: BES.Six.theorem61
+Unchanged proof: BES.Six.theorem62
+Unchanged proof: BES.Eight.theorem81
+Unchanged proof: BES.Nine.theorem91
+Unchanged proof: BES.Ten.light
+Unchanged proof: BES.Revision.Sparse.gainVia83
+Unchanged proof: BES.Construct.packAll
+Unchanged proof: BES.Construct.profitable
+Unchanged proof: BES.Greedy.matching
+Unchanged proof: BES.Revision.Sampling.packing
+Unchanged proof: BES.lower11
+Unchanged proof: BES.upper11
+Unchanged proof: BES.Revision.revisedLower
+Unchanged proof: BES.Revision.revisedUpper
+UNALTERED DECLARATIONS PASS

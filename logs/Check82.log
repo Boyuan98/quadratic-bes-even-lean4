@@ -1,0 +1,8 @@
+@shadowCount : ∀ {α : Type} [inst : DecidableEq α] {G C : Fam α} {k : ℕ},
+  Adm k G → ∀ {n : ℕ}, Partition C n → C ⊆ G → #C ≤ k → #(shadow C) = 2 * #C + n
+@forestCount : ∀ {α : Type} [inst : DecidableEq α] {G C : Fam α} {k : ℕ},
+  Adm k G → ∀ {n : ℕ}, Partition C n → C ⊆ G → #C ≤ k → Finset.Nonempty C → 3 * #C + 1 ≤ #(near C) + n
+@lemma82 : ∀ {α : Type} [inst : DecidableEq α] {G C : Fam α},
+  Adm 12 G → C ⊆ G → Tight C → (#C = 4 → #(U C) ≤ 4) ∧ (#C = 6 → #(U C) ≤ 12)
+'BES.Block.lemma82' depends on axioms: [propext, Classical.choice, Quot.sound]
+'check82' depends on axioms: [propext, Classical.choice, Quot.sound]

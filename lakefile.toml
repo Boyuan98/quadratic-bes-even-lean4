@@ -1,0 +1,737 @@
+name = "bes"
+version = "0.1.0"
+defaultTargets = ["EvenBES","Lemma82","Lemma52","Chains","External","Reserve","TypeA","Statement","Seeds","Diamond","Twelve","Recurrence","Asymptotic","GlobalCount","Assembly","TypeB","ForestB","LinkCount","Joint","Layer","InitialB","StepB","Lemma56","Charge","Theorem51","Paper5","SixForest","SixTile","SixReward","SixBill","SixCharge","Theorem61","SixPack","SixBins","SixMax","SixRow","SixTable","SixArea","SixLoss","SixGain","Theorem62","SixGraph","EightA","EightAtom","EightB","EightBudget","EightFrame","EightMulti","EightRate","EightTen","EightTotal","SevenCore","SevenFive","SevenGroup","SevenPool","SevenReal","SevenScore","SevenSum","Theorem81","SevenPartition","SevenSelection","NineAccount","NineApps","NineBridge","NineChain","NineChecks","NineOverlap","NineRegion","Theorem91","NineTwelve","ElevenA","ElevenB","ElevenCharge","ElevenLong","ElevenStar","ElevenTotal","TenBank","TenBaseCost","TenBlocking","TenConflict","TenExtra","TenFree","TenFull","TenGroup","TenLock","TenMixed","TenModel","TenPath","TenReal","TenSeparate","TenShort","TenStart","TenToll","TreeBase","TreeDegree","TreeIdeal","TreeLayer","TreeLeaf","TreeLoss","TreeRec","TreeStage","TreeStop","TreeTouch","TenMass","ElevenFinal","BuildStart","BuildTight","BuildExact","Prune","PruneStep","AvoidUpper","AvoidLimit","LowerRoute","Repeat","RepeatCore","RepeatParts","RepeatTight","RepeatValid","RepeatLift","RepeatDelete","Transversals","BadRates","Coin","CoinPick","ThinCount","CoinPrices","LiftScale","Warp","Profitable","GreedyAim","GreedyBarrier","GreedyBase","GreedyBills","GreedyBoard","GreedyClean","GreedyDirty","GreedyExpand","GreedyFlow","GreedyGeometry","GreedyGuard","GreedyHit","GreedyLaw","GreedyLinkRate","GreedyLocal","GreedyMatching","GreedyOrbit","GreedyPairRate","GreedyProduct","GreedyRare","GreedyReach","GreedyRemove","GreedyRoot","GreedySlice","GreedySpill","GreedyStep","GreedyTaylor","GreedyTest","GreedyUniform","GreedyVelocity","CopyAction","CopyBase","CopyContact","CopyRegular","CopySupply","CopyUnion","PackDense","PackLift","PackAll","PackBound","PackTransfer","PackReduction","PaperCount","PaperLower","PaperMain","PaperValue","PaperSmall","SmallBase","SmallBranch","SmallClosed","SmallGap","SmallHost","SmallPoint","SmallPrice","SmallShadow","SmallShare","SmallTotal","SmallUpper","TileCert","TileData","TileLocal","TileRule","TileValid","PaperLoss","PaperPairs","PaperSeed","Counterexample","PaperRec","PaperBuild","PaperWeight","PaperIdeal","Paper","Revision","RevisionBlocks","RevisionBoundary","RevisionChain","RevisionCosts","RevisionEight","RevisionEighteen","RevisionGroups","RevisionLate","RevisionMarked","RevisionPaths","RevisionPrimary","RevisionRequest","RevisionRestore","RevisionReturn","RevisionReturnB","RevisionReturnCounts","RevisionReturnEnds","RevisionReturnI","RevisionReturnII","RevisionRoot","RevisionRules","RevisionSevenNames","RevisionSevenReal","RevisionSevenSets","RevisionSevenSum","RevisionSix","RevisionSparse","RevisionSubsums","RevisionComponents","RevisionFibres","RevisionSupport","RevisionSample","RevisionLift","TemplateAll","TemplateArithmetic","TemplateClosure","TemplateCore","TemplateDiamond","TemplateFirst","TemplateNoSix","TemplateRatios","TemplateRestore","TemplateSix","TemplateSmall","TemplateSup","TemplateUnion"]
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+[[lean_lib]]
+name = "EvenBES"
+
+[[lean_lib]]
+name = "Lemma82"
+
+[[lean_lib]]
+name = "Lemma52"
+
+[[lean_lib]]
+name = "Chains"
+
+[[lean_lib]]
+name = "External"
+
+[[lean_lib]]
+name = "Reserve"
+
+[[lean_lib]]
+name = "TypeA"
+
+[[lean_lib]]
+name = "Statement"
+
+[[lean_lib]]
+name = "Seeds"
+
+[[lean_lib]]
+name = "Diamond"
+
+[[lean_lib]]
+name = "Twelve"
+
+[[lean_lib]]
+name = "Recurrence"
+
+[[lean_lib]]
+name = "Asymptotic"
+
+[[lean_lib]]
+name = "GlobalCount"
+
+[[lean_lib]]
+name = "Assembly"
+
+[[lean_lib]]
+name = "TypeB"
+
+[[lean_lib]]
+name = "ForestB"
+
+[[lean_lib]]
+name = "LinkCount"
+
+[[lean_lib]]
+name = "Joint"
+
+[[lean_lib]]
+name = "Layer"
+
+[[lean_lib]]
+name = "InitialB"
+
+[[lean_lib]]
+name = "StepB"
+
+[[lean_lib]]
+name = "Lemma56"
+
+[[lean_lib]]
+name = "Charge"
+
+[[lean_lib]]
+name = "Theorem51"
+
+[[lean_lib]]
+name = "Paper5"
+
+[[lean_lib]]
+name = "SixForest"
+
+[[lean_lib]]
+name = "SixTile"
+
+[[lean_lib]]
+name = "SixReward"
+
+[[lean_lib]]
+name = "SixBill"
+
+[[lean_lib]]
+name = "SixCharge"
+
+[[lean_lib]]
+name = "Theorem61"
+
+[[lean_lib]]
+name = "SixPack"
+
+[[lean_lib]]
+name = "SixBins"
+
+[[lean_lib]]
+name = "SixMax"
+
+[[lean_lib]]
+name = "SixRow"
+
+[[lean_lib]]
+name = "SixTable"
+
+[[lean_lib]]
+name = "SixArea"
+
+[[lean_lib]]
+name = "SixLoss"
+
+[[lean_lib]]
+name = "SixGain"
+
+[[lean_lib]]
+name = "Theorem62"
+
+[[lean_lib]]
+name = "SixGraph"
+
+[[lean_lib]]
+name = "EightA"
+
+[[lean_lib]]
+name = "EightAtom"
+
+[[lean_lib]]
+name = "EightB"
+
+[[lean_lib]]
+name = "EightBudget"
+
+[[lean_lib]]
+name = "EightFrame"
+
+[[lean_lib]]
+name = "EightMulti"
+
+[[lean_lib]]
+name = "EightRate"
+
+[[lean_lib]]
+name = "EightTen"
+
+[[lean_lib]]
+name = "EightTotal"
+
+[[lean_lib]]
+name = "SevenCore"
+
+[[lean_lib]]
+name = "SevenFive"
+
+[[lean_lib]]
+name = "SevenGroup"
+
+[[lean_lib]]
+name = "SevenPool"
+
+[[lean_lib]]
+name = "SevenReal"
+
+[[lean_lib]]
+name = "SevenScore"
+
+[[lean_lib]]
+name = "SevenSum"
+
+[[lean_lib]]
+name = "Theorem81"
+
+[[lean_lib]]
+name = "SevenPartition"
+
+[[lean_lib]]
+name = "SevenSelection"
+
+[[lean_lib]]
+name = "NineAccount"
+
+[[lean_lib]]
+name = "NineApps"
+
+[[lean_lib]]
+name = "NineBridge"
+
+[[lean_lib]]
+name = "NineChain"
+
+[[lean_lib]]
+name = "NineChecks"
+
+[[lean_lib]]
+name = "NineOverlap"
+
+[[lean_lib]]
+name = "NineRegion"
+
+[[lean_lib]]
+name = "Theorem91"
+
+[[lean_lib]]
+name = "NineTwelve"
+
+[[lean_lib]]
+name = "ElevenA"
+
+[[lean_lib]]
+name = "ElevenB"
+
+[[lean_lib]]
+name = "ElevenCharge"
+
+[[lean_lib]]
+name = "ElevenLong"
+
+[[lean_lib]]
+name = "ElevenStar"
+
+[[lean_lib]]
+name = "ElevenTotal"
+
+[[lean_lib]]
+name = "TenBank"
+
+[[lean_lib]]
+name = "TenBaseCost"
+
+[[lean_lib]]
+name = "TenBlocking"
+
+[[lean_lib]]
+name = "TenConflict"
+
+[[lean_lib]]
+name = "TenExtra"
+
+[[lean_lib]]
+name = "TenFree"
+
+[[lean_lib]]
+name = "TenFull"
+
+[[lean_lib]]
+name = "TenGroup"
+
+[[lean_lib]]
+name = "TenLock"
+
+[[lean_lib]]
+name = "TenMixed"
+
+[[lean_lib]]
+name = "TenModel"
+
+[[lean_lib]]
+name = "TenPath"
+
+[[lean_lib]]
+name = "TenReal"
+
+[[lean_lib]]
+name = "TenSeparate"
+
+[[lean_lib]]
+name = "TenShort"
+
+[[lean_lib]]
+name = "TenStart"
+
+[[lean_lib]]
+name = "TenToll"
+
+[[lean_lib]]
+name = "TreeBase"
+
+[[lean_lib]]
+name = "TreeDegree"
+
+[[lean_lib]]
+name = "TreeIdeal"
+
+[[lean_lib]]
+name = "TreeLayer"
+
+[[lean_lib]]
+name = "TreeLeaf"
+
+[[lean_lib]]
+name = "TreeLoss"
+
+[[lean_lib]]
+name = "TreeRec"
+
+[[lean_lib]]
+name = "TreeStage"
+
+[[lean_lib]]
+name = "TreeStop"
+
+[[lean_lib]]
+name = "TreeTouch"
+
+[[lean_lib]]
+name = "TenMass"
+
+[[lean_lib]]
+name = "ElevenFinal"
+
+[[lean_lib]]
+name = "BuildStart"
+
+[[lean_lib]]
+name = "BuildTight"
+
+[[lean_lib]]
+name = "BuildExact"
+
+[[lean_lib]]
+name = "Prune"
+
+[[lean_lib]]
+name = "PruneStep"
+
+[[lean_lib]]
+name = "AvoidUpper"
+
+[[lean_lib]]
+name = "AvoidLimit"
+
+[[lean_lib]]
+name = "LowerRoute"
+
+[[lean_lib]]
+name = "Repeat"
+
+[[lean_lib]]
+name = "RepeatCore"
+
+[[lean_lib]]
+name = "RepeatParts"
+
+[[lean_lib]]
+name = "RepeatTight"
+
+[[lean_lib]]
+name = "RepeatValid"
+
+[[lean_lib]]
+name = "RepeatLift"
+
+[[lean_lib]]
+name = "RepeatDelete"
+
+[[lean_lib]]
+name = "Transversals"
+
+[[lean_lib]]
+name = "BadRates"
+
+[[lean_lib]]
+name = "Coin"
+
+[[lean_lib]]
+name = "CoinPick"
+
+[[lean_lib]]
+name = "ThinCount"
+
+[[lean_lib]]
+name = "CoinPrices"
+
+[[lean_lib]]
+name = "LiftScale"
+
+[[lean_lib]]
+name = "Warp"
+
+[[lean_lib]]
+name = "Profitable"
+
+[[lean_lib]]
+name = "GreedyAim"
+
+[[lean_lib]]
+name = "GreedyBarrier"
+
+[[lean_lib]]
+name = "GreedyBase"
+
+[[lean_lib]]
+name = "GreedyBills"
+
+[[lean_lib]]
+name = "GreedyBoard"
+
+[[lean_lib]]
+name = "GreedyClean"
+
+[[lean_lib]]
+name = "GreedyDirty"
+
+[[lean_lib]]
+name = "GreedyExpand"
+
+[[lean_lib]]
+name = "GreedyFlow"
+
+[[lean_lib]]
+name = "GreedyGeometry"
+
+[[lean_lib]]
+name = "GreedyGuard"
+
+[[lean_lib]]
+name = "GreedyHit"
+
+[[lean_lib]]
+name = "GreedyLaw"
+
+[[lean_lib]]
+name = "GreedyLinkRate"
+
+[[lean_lib]]
+name = "GreedyLocal"
+
+[[lean_lib]]
+name = "GreedyMatching"
+
+[[lean_lib]]
+name = "GreedyOrbit"
+
+[[lean_lib]]
+name = "GreedyPairRate"
+
+[[lean_lib]]
+name = "GreedyProduct"
+
+[[lean_lib]]
+name = "GreedyRare"
+
+[[lean_lib]]
+name = "GreedyReach"
+
+[[lean_lib]]
+name = "GreedyRemove"
+
+[[lean_lib]]
+name = "GreedyRoot"
+
+[[lean_lib]]
+name = "GreedySlice"
+
+[[lean_lib]]
+name = "GreedySpill"
+
+[[lean_lib]]
+name = "GreedyStep"
+
+[[lean_lib]]
+name = "GreedyTaylor"
+
+[[lean_lib]]
+name = "GreedyTest"
+
+[[lean_lib]]
+name = "GreedyUniform"
+
+[[lean_lib]]
+name = "GreedyVelocity"
+
+[[lean_lib]]
+name = "CopyAction"
+
+[[lean_lib]]
+name = "CopyBase"
+
+[[lean_lib]]
+name = "CopyContact"
+
+[[lean_lib]]
+name = "CopyRegular"
+
+[[lean_lib]]
+name = "CopySupply"
+
+[[lean_lib]]
+name = "CopyUnion"
+
+[[lean_lib]]
+name = "PackDense"
+
+[[lean_lib]]
+name = "PackLift"
+
+[[lean_lib]]
+name = "PackAll"
+
+[[lean_lib]]
+name = "PackBound"
+
+[[lean_lib]]
+name = "PackTransfer"
+
+[[lean_lib]]
+name = "PackReduction"
+
+[[lean_lib]]
+name = "PaperCount"
+
+[[lean_lib]]
+name = "PaperLower"
+
+[[lean_lib]]
+name = "PaperMain"
+
+[[lean_lib]]
+name = "PaperValue"
+
+[[lean_lib]]
+name = "PaperSmall"
+
+[[lean_lib]]
+name = "SmallBase"
+
+[[lean_lib]]
+name = "SmallBranch"
+
+[[lean_lib]]
+name = "SmallClosed"
+
+[[lean_lib]]
+name = "SmallGap"
+
+[[lean_lib]]
+name = "SmallHost"
+
+[[lean_lib]]
+name = "SmallPoint"
+
+[[lean_lib]]
+name = "SmallPrice"
+
+[[lean_lib]]
+name = "SmallShadow"
+
+[[lean_lib]]
+name = "SmallShare"
+
+[[lean_lib]]
+name = "SmallTotal"
+
+[[lean_lib]]
+name = "SmallUpper"
+
+[[lean_lib]]
+name = "TileCert"
+
+[[lean_lib]]
+name = "TileData"
+
+[[lean_lib]]
+name = "TileLocal"
+
+[[lean_lib]]
+name = "TileRule"
+
+[[lean_lib]]
+name = "TileValid"
+
+[[lean_lib]]
+name = "PaperLoss"
+
+[[lean_lib]]
+name = "PaperPairs"
+
+[[lean_lib]]
+name = "PaperSeed"
+
+[[lean_lib]]
+name = "Counterexample"
+
+[[lean_lib]]
+name = "PaperRec"
+
+[[lean_lib]]
+name = "PaperBuild"
+
+[[lean_lib]]
+name = "PaperWeight"
+
+[[lean_lib]]
+name = "PaperIdeal"
+
+[[lean_lib]]
+name = "Paper"
+
+[[lean_lib]]
+name = "Revision"
+
+[[lean_lib]]
+name = "RevisionBlocks"
+
+[[lean_lib]]
+name = "RevisionBoundary"
+
+[[lean_lib]]
+name = "RevisionChain"
+
+[[lean_lib]]
+name = "RevisionCosts"
+
+[[lean_lib]]
+name = "RevisionEight"
+
+[[lean_lib]]
+name = "RevisionEighteen"
+
+[[lean_lib]]
+name = "RevisionGroups"
+
+[[lean_lib]]
+name = "RevisionLate"
+
+[[lean_lib]]
+name = "RevisionMarked"
+
+[[lean_lib]]
+name = "RevisionPaths"
+
+[[lean_lib]]
+name = "RevisionPrimary"
+
+[[lean_lib]]
+name = "RevisionRequest"
+
+[[lean_lib]]
+name = "RevisionRestore"
+
+[[lean_lib]]
+name = "RevisionReturn"
+
+[[lean_lib]]
+name = "RevisionReturnB"
+
+[[lean_lib]]
+name = "RevisionReturnCounts"
+
+[[lean_lib]]
+name = "RevisionReturnEnds"
+
+[[lean_lib]]
+name = "RevisionReturnI"
+
+[[lean_lib]]
+name = "RevisionReturnII"
+
+[[lean_lib]]
+name = "RevisionRoot"
+
+[[lean_lib]]
+name = "RevisionRules"
+
+[[lean_lib]]
+name = "RevisionSevenNames"
+
+[[lean_lib]]
+name = "RevisionSevenReal"
+
+[[lean_lib]]
+name = "RevisionSevenSets"
+
+[[lean_lib]]
+name = "RevisionSevenSum"
+
+[[lean_lib]]
+name = "RevisionSix"
+
+[[lean_lib]]
+name = "RevisionSparse"
+
+[[lean_lib]]
+name = "RevisionSubsums"
+
+[[lean_lib]]
+name = "RevisionComponents"
+
+[[lean_lib]]
+name = "RevisionFibres"
+
+[[lean_lib]]
+name = "RevisionSupport"
+
+[[lean_lib]]
+name = "RevisionSample"
+
+[[lean_lib]]
+name = "RevisionLift"
+[[lean_lib]]
+name = "TemplateAll"
+[[lean_lib]]
+name = "TemplateArithmetic"
+[[lean_lib]]
+name = "TemplateClosure"
+[[lean_lib]]
+name = "TemplateCore"
+[[lean_lib]]
+name = "TemplateDiamond"
+[[lean_lib]]
+name = "TemplateFirst"
+[[lean_lib]]
+name = "TemplateNoSix"
+[[lean_lib]]
+name = "TemplateRatios"
+[[lean_lib]]
+name = "TemplateRestore"
+[[lean_lib]]
+name = "TemplateSix"
+[[lean_lib]]
+name = "TemplateSmall"
+[[lean_lib]]
+name = "TemplateSup"
+[[lean_lib]]
+name = "TemplateUnion"

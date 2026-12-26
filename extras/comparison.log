@@ -1,0 +1,12 @@
+Original   09c68dc2a9ca4c8c0cdd924da2351d407c857aee8d083ba5f6aa64f1373e694a
+Increment  5e683b8598dec5fdf433c2ef7001f7fc612bc79917e7fab781c7da322abf943c
+Byte-identical prefix 362870284 bytes, 49354 declarations.
+Original and incremental declaration counts 49972 50082
+Only before 1 ['_private.TileCert.0.BES.Tile.cert6._proof_1_1']
+Only after 111 outside the private helpers []
+Changed 2 ['BES.Tile.cert6', 'Independent.required']
+Independent.required: only inner forall binder name: E vs a._@._internal._hyg.0
+Domains, bodies, binder information and definition value coincide.
+Other common declarations agree up to the reported binder spelling: 49970
+Same 1723 proof root types. 1722 root proof terms also agree.
+TERM COMPARISON PASS. This comparison does not check typing.

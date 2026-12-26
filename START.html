@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Even edge counts in the quadratic Brown–Erdős–Sós problem · EvenBES</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#142f43;--ink:#1c3144;--blue:#075170;--teal:#00675e;--rule:#d2e0e7;--fog:#f4f8f9;--steel:#526b7a;--rust:#91461e;color-scheme:light}
+html{scroll-padding-top:1.1rem}
+body{margin:0;background:white;color:var(--ink);font:16px/1.85 system-ui,"Noto Sans CJK SC",sans-serif;text-autospace:normal}
+a{color:var(--teal);text-underline-offset:3px;text-decoration-thickness:.055em;overflow-wrap:anywhere}
+a:hover{color:var(--rust);text-decoration-thickness:.1em}
+a:focus-visible{outline:3px solid #e38b3a;outline-offset:2px}
+header{background:var(--navy);color:white}
+.inner,.frame{max-width:1190px;margin:auto;padding:0 40px}
+.inner{padding-top:24px;padding-bottom:24px}
+.head{display:flex;align-items:center;gap:12px;color:#c7dce7;font-size:14px}
+.head b{font-size:21px;line-height:1.4;color:#fff}
+.head span{border-left:1px solid #7292a2;padding-left:12px}
+h1{font-size:clamp(26px,3.2vw,39px);line-height:1.27;max-width:970px;letter-spacing:-.015em;margin:18px 0 20px;text-wrap:balance}
+header nav{display:flex;flex-wrap:wrap;line-height:1.55;gap:7px 25px;font-size:15px}
+header nav a{color:#b7efdf}
+header nav a:hover{color:white}
+header nav strong{font-weight:600;color:#fff}
+.frame{display:grid;grid-template-columns:233px minmax(0,1fr);gap:48px;padding-top:30px;align-items:start}
+aside{position:sticky;top:18px;max-height:calc(100vh - 32px);overflow:auto;font-size:14px;line-height:1.62;border-top:3px solid var(--teal);padding:13px 4px 16px 0}
+aside strong{font-size:13px;letter-spacing:.1em;color:var(--steel)}
+aside nav{display:grid;margin-top:7px}
+aside a{display:block;padding:7px 2px 7px 0;text-decoration:none;color:var(--blue)}
+aside a:hover{text-decoration:underline}
+aside .nested{padding:4px 0 4px 15px;font-size:13px}
+aside .source{margin-top:13px;border-top:1px solid var(--rule);font-size:13px;padding-top:12px}
+main{min-width:0}
+h2,h3{line-height:1.5;color:var(--navy);text-wrap:pretty}
+h2{font-size:22px;margin:36px 0 13px;border-top:1px solid #bdced9;padding-top:17px}
+h2:first-child{margin-top:0;padding-top:0;border:0}
+h3{font-size:18px;margin:24px 0 11px}
+h2:target,h3:target{color:var(--teal);background:#e6f3ef}
+p,ul,ol{margin:0 0 1.02em}
+li>p:last-child{margin-bottom:0}
+li+li{margin-top:8px}
+li::marker{color:var(--teal)}
+ul,ol{padding-left:1.35em}
+table{width:100%;border-collapse:collapse;margin:15px 0 22px;font-size:15px;line-height:1.65}
+th,td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+th{color:var(--navy);background:#eaf2f4;border-top:1px solid #b8cbd4}
+td:first-child{width:33%}
+tbody tr:nth-child(even){background:#f7fafb}
+colgroup{display:none}
+code,pre{font: .89em/1.6 "DejaVu Sans Mono","SFMono-Regular",Consolas,monospace}
+code{background:#eff3f7;border-radius:3px;padding:.08em .27em;overflow-wrap:anywhere;word-break:break-word}
+a code{background:#eaf6f3;color:#075951}
+pre{overflow:auto;border-radius:6px;background:var(--navy);color:#edf5ff;padding:14px 17px;line-height:1.6;margin:15px 0 22px}
+pre code{padding:0;background:transparent;font-size:1em}
+math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math;font-size:1.09em}
+math[display=block]{margin:auto;min-width:max-content}
+.eq{display:block;max-width:100%;overflow-x:auto;padding:.5em .2em;line-height:1.35;color:var(--navy);scrollbar-width:thin}
+.eqi{display:inline-block;vertical-align:middle;overflow-x:auto;max-width:100%;line-height:1.6;scrollbar-width:thin}
+.eqi math{padding-block:2px}
+footer{margin:36px 0 32px;padding-top:18px;font-size:14px;display:flex;gap:12px 24px;flex-wrap:wrap;border-top:1px solid #bacdd7}
+@media(max-width:920px){
+  .inner,.frame{padding-left:23px;padding-right:23px}.frame{display:block;padding-top:20px}aside{position:static;max-height:none;border-top:0;border-bottom:1px solid var(--rule);margin-bottom:22px;padding-top:0}
+  aside nav{display:flex;flex-wrap:wrap;gap:7px 21px}aside nav a{padding:0}aside .source{border:0;padding:0;margin:7px 0 0}aside .nested{display:none}
+}
+@media(max-width:560px){
+ .inner,.frame{padding-left:17px;padding-right:17px}.inner{padding-block:17px}.head b{font-size:19px}header nav{gap:7px 18px;font-size:14px}h2{font-size:20px}h1{font-size:26px;margin-block:14px}
+ aside nav{display:grid;gap:6px;font-size:14px}.frame{padding-top:15px}
+ table,tbody,tr,td,td:first-child{display:block;width:100%}thead{display:none}td{padding:4px 10px 10px;border:0}
+ td:first-child{font-weight:600;color:var(--blue);border-top:1px solid var(--rule);padding:10px 10px 1px}tr:last-child{border-bottom:1px solid var(--rule)}
+ table:has(th:nth-child(3)){display:table;table-layout:fixed;font-size:14px}
+ table:has(th:nth-child(3)) thead{display:table-header-group}
+ table:has(th:nth-child(3)) tbody{display:table-row-group}
+ table:has(th:nth-child(3)) tr{display:table-row}
+ table:has(th:nth-child(3)) th,table:has(th:nth-child(3)) td{width:31%;display:table-cell;padding:7px 5px;border-bottom:1px solid var(--rule)}
+ table:has(th:nth-child(3)) td:first-child,table:has(th:nth-child(3)) th:first-child{width:38%}
+}
+@media print{
+ header{color:var(--ink);background:white}.head,.frame aside,header nav,footer{display:none}.frame{display:block}
+ .inner,.frame{padding:0}body{font-size:10.5pt}h2,h3{break-after:avoid}h1{font-size:19pt}
+ tr,pre,.eq{break-inside:avoid}.eq,.eqi{overflow:visible}pre{white-space:pre-wrap}
+}
+</style></head><body>
+<header id="top"><div class="inner">
+<div class="head"><b>EvenBES</b><span>完整证明与修订稿</span></div><h1>Even edge counts in the quadratic Brown–Erdős–Sós problem</h1><nav aria-label="导航"><strong>阅读首页</strong><a href="EvenBES-Revised.pdf">英文主稿</a><a href="EvenBES-Revision-Notes-zh.pdf">中文说明</a><a href="EvenBES-Templates.pdf">补篇</a><a href="replies.html">十一项答复</a><a href="claims.html">定理对照</a><a href="counts.html">计数演示</a><a href="Weights.zh.html">权重导读</a><a href="SmallCases.html">小参数</a><a href="Matching.zh.html">打包导读</a><a href="logs/index.html">Lean 声明</a></nav>
+</div></header>
+<div class="frame"><aside><strong>本页目录</strong><nav><a href="#part-1">修订稿与复核入口</a><a href="#part-2">如何理解证明对照</a><a href="#part-3">逐个处理请求是否改变结果</a><a href="#part-4">为什么打包时还要排除冲突</a><a href="#part-5">标记法还可以算哪些量</a><a href="#part-6">旧稿的九项证明义务</a><a href="#part-7">怎样读公理表</a><a href="#part-8">只检查主定理和推论</a><a href="#part-9">小参数计算为何保留两个版本</a><a href="#part-10">编译论文与复算数字</a><a href="#part-11">两个压缩包</a><a href="#part-12">Lean 4 工程</a><a class="nested" href="#part-13">建议先读哪些声明</a><a class="nested" href="#part-14">复验结论</a><a class="nested" href="#part-15">源码重建时的脚本版本</a><a class="nested" href="#part-16">推荐先离线重放</a><a class="nested" href="#part-17">从新目录重建两次并比较</a><a class="nested" href="#part-18">补充复核与错误样本</a><a class="nested" href="#part-19">从原始证明对象中取出定理 1.1 和推论 1.2</a><a class="nested" href="#part-20">六边模板的分步证明</a><a class="nested" href="#part-21">逐层处理和引理 8.2 的额外检查</a><a class="nested" href="#part-22">同一证书为何报出几个数</a><a class="nested" href="#part-23">从证书追踪引用</a><a class="nested" href="#part-24">信任边界与改稿</a></nav><a class="source" href="README.md">Markdown 源文件</a></aside>
+<main><h2 id="part-1">修订稿与复核入口</h2>
+<p>解压后用浏览器打开 <code>START.html</code>，可以离线阅读。导读使用浏览器原生 MathML 排版。网页已经生成，只有从 Markdown 重新生成导读时才需安装 Pandoc 3 并运行 <code>python3 reading.py</code>。</p>
+<p>建议先读 <a href="EvenBES-Revised.pdf">英文主稿</a> 和 <a href="EvenBES-Revision-Notes-zh.pdf">中文修订说明</a>。后者第 5、6 页按两页备忘录的顺序答复十一项意见。第 8 页说明 Lean 验证范围。第 9 页介绍 <a href="EvenBES-Templates.pdf">独立补篇</a>。正文与补篇分别成文，可分开使用。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>文件</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="EvenBES-Revised.tex">英文主稿源文件</a></td>
+<td>独立编译。文献在文件末尾，无需外部图片或 BibTeX</td>
+</tr>
+<tr class="even">
+<td><a href="EvenBES-Templates.tex">补篇源文件</a></td>
+<td>所有整数 k ≥ 2 的有限系统取等条件、计数和严格差距</td>
+</tr>
+<tr class="odd">
+<td><a href="SmallCases.html">四边与六边的两个构造</a></td>
+<td>同一个删除步骤证明可容许性。英文短证直接数出 18 与 165，附 Lean 对照</td>
+</tr>
+<tr class="even">
+<td><a href="EvenBES-Revision-Notes-zh.tex">说明源文件</a></td>
+<td>中文 XeLaTeX 版本</td>
+</tr>
+<tr class="odd">
+<td><a href="claims.html">论文与证明对照</a></td>
+<td>离线查阅 30 个正文结果和 4 个补篇结果，支持按节、关键词和证明路线筛选</td>
+</tr>
+<tr class="even">
+<td><a href="replies.html">十一项意见定位</a></td>
+<td>按备忘录顺序跳转到对应的英文段落和证明项，另附 <a href="replies.tsv">数据</a> 与 <a href="logs/lines.log">SyncTeX 核对记录</a></td>
+</tr>
+<tr class="odd">
+<td><a href="counts.html">第 4 节的两条递推</a></td>
+<td>改变层数和标记数，看标记、删除、反演如何给出同一行。另有<a href="counts.html#invert">固定理想的推广</a>和英文短证</td>
+</tr>
+<tr class="even">
+<td><a href="Weights.zh.html">第 7、8、10、11 节的对应关系</a></td>
+<td>逐层选取、相容模型、点对权重和根边扣重，含 72 个主工程声明链接，另附逐层计算的验证</td>
+</tr>
+<tr class="odd">
+<td><a href="extras/index.html">36 项补充核查</a></td>
+<td>引理 8.2 的两个取等例，第 10 节任意同层枚举的双向对应，以及逐次计费得到的极限</td>
+</tr>
+<tr class="even">
+<td><a href="claims.tsv">原始对照表</a></td>
+<td>245 处对照、234 个不同 Lean 定理。含原稿与修订稿页码</td>
+</tr>
+<tr class="odd">
+<td><a href="logs/index.html">Lean 声明索引</a></td>
+<td>从实际类型切换到源码，查看公理、调用者和证明路径</td>
+</tr>
+<tr class="even">
+<td><a href="logs/proof.svg">原证明图</a> · <a href="logs/alternative.svg">修订证明图</a> · <a href="logs/templates.svg">补篇图</a></td>
+<td>选取关键节点。单击节点可查看声明。图上的连线可压缩多步依赖</td>
+</tr>
+<tr class="odd">
+<td><a href="logs/display/all-types.log">全部实际类型和公理</a> · <a href="logs/independent/check.log">独立题面检查</a></td>
+<td>不依赖网页功能的纯文本记录</td>
+</tr>
+<tr class="even">
+<td><a href="logs/display/closure.tsv">公理差异表</a> · <a href="logs/trace.log">直接追踪证书</a></td>
+<td>分别保留 Lean 的原始结果与沿引用继续追踪的结果</td>
+</tr>
+<tr class="odd">
+<td><a href="logs/checkers.log">原始计算</a> · <a href="logs/increment6-checkers.log">分步计算</a> · <a href="logs/increment6-comparison.log">导出比较</a></td>
+<td>原扩展证书由五个程序通过。将小参数计算拆开后，六个程序全部通过</td>
+</tr>
+</tbody>
+</table>
+<p>解压后保持相对路径，直接用浏览器打开上述网页即可，无需服务器。支持 JavaScript 的浏览器可检索。在禁用脚本的环境中可用表格和纯文本。PDF 链接中的页码由浏览器的 PDF 阅读器处理。</p>
+<h2 id="part-2">如何理解证明对照</h2>
+<ul>
+<li>原主定理 <code>BES.theorem11Standalone</code> 给出以二维递推定义的极限。修订证明 <code>BES.Revision.alternateStandalone</code> 用标记极大元的双射和无除法递推。二者的实际类型都展开了极值条件和极限值，不含项目常量。</li>
+<li>正文仍给出二维递推。新旧递推的一致性在独立题面 <code>Independent.revisedVerified</code> 中再检查一次。补篇的主结论见 <code>BES.Templates.allFacts</code> 和 <code>Independent.templatesVerified</code>，不参与原证明或修订主证明。</li>
+<li>原、新指实际出现在对应主定理的依赖闭包中。某项能单独证明，不等于主证明用了它。补篇过滤项单独按补篇根声明判断。详见 <a href="logs/main.tsv">原闭包</a>、<a href="logs/alternative.tsv">新闭包</a>、<a href="logs/templates.tsv">补篇闭包</a>。<a href="logs/references.tsv">逐项直接依赖</a> 还含编译器生成的中间声明。</li>
+<li>对照表的文字说明指出等价改写、加强版、分步实现或不同路线。编号与 Lean 声明并非一一对应。第 2 节的文献引用经纸面核对，Lean 另证用到的特例。历史陈述、文献优先权和自然语言表述与数学对象的对应关系另作纸面核对。</li>
+<li>有限模板取等指边数除以两倍的被见证点对数恰等于极限。它与某个有限阶的原极值问题是否精确取等是两个问题。补篇不主张首创性。</li>
+<li>原 TeX 的作者栏为空，修订稿照留。主稿仍标明 AI 参与及原通信的范围。编辑署名时可直接填写 <code>\author{...}</code>，无需改标题命令。页码和对照表针对随附定稿。</li>
+</ul>
+<h2 id="part-3">逐个处理请求是否改变结果</h2>
+<p>第 10 节允许同层任意次序，主工程用有限集合计数。<a href="Weights.zh.html#part-7">额外验证</a>给出真正逐项赋值的列表递推。先定根的像和各处两点的配对规则。用不同枚举得到的<a href="extras/index.html#BES.Order10.compareRuns">逐层记录</a>相同，反过来<a href="extras/index.html#BES.Order10.realizeModel">任何相容模型</a>都可这样实现。额外跨份点对采用同一个选择函数。计入这项后，<a href="extras/index.html#BES.Order10.paidEq">逐点费用</a>也相同。</p>
+<p><a href="extras/index.html#BES.Order10.sequentialLimit">逐层处理的极限定理</a>适用于 12m 且 m ≥ 2。这正是使用第 10、11 节的范围。上界重新经过实际扫描的记录和块恢复。下界沿用修订证明。包含这批结果的两种导出各有 1,723 个根定理，前 1,687 项的证书字节保持不动。参见<a href="extras/types.log">类型与公理</a>、<a href="extras/paths.log">依赖路径</a>及<a href="extras/checks.log">原六边证明</a>和<a href="extras/checks6.log">分步证明</a>的检查记录。</p>
+<h2 id="part-4">为什么打包时还要排除冲突</h2>
+<p>当 k = 8 时，取七点上的五条边 abc、bxy、cxy、auv、xuv。任意两边至少用四点。前三边恰用五点。其他三边若只取了最后两边中的一条，就在至少四个旧点上增加 u、v。若两条都取，则在 a、x、u、v 上至少再增加两点。每个点至少出现两次，故任意四边都用七点。可见这个系统可容许。</p>
+<p>点对 bu 没有至多四边的紧见证。它不在影子中，覆盖 b 和 u 的两边至多交一点，唯一的紧三边集不含 u，四边集都不紧。另取一份相同系统，只把它的 a、b 分别与原来的 b、u 重合。两份仅有 bu 这个共同点对，所以两份的保留点对集不交。不过，第一份全部五边和第二份前三边恰用 7 + 5 − 2 = 10 个点，构成禁形。</p>
+<p><a href="logs/index.html#BES.Obstruction.naiveFails">Obstruction.naiveFails</a> 核查了这两份系统与八条边。第 2 节的引文给出排除冲突所需的结论。工程中的 <a href="logs/index.html#BES.Revision.Sampling.packing">Sampling.packing</a> 另行证明此情形，其中的<a href="logs/index.html#BES.Greedy.matching">匹配定理</a>控制跨份冲突。</p>
+<h2 id="part-5">标记法还可以算哪些量</h2>
+<p>正文只列出总数和首列的简式。固定初始理想后，仍可标记它外面的极大元。二项反演给出任意一列，第 0 列给出总数递推。于是只要两个初始理想大小相同，指定扩张大小和初始理想外极大元数后，扩张数仍相同。原二维递推在给后代数作逐步估计时更直接，因而没有在英文正文中另加这段推导。</p>
+<p>见<a href="counts.html#invert">可交互的算例及推导</a>、<a href="independent/Inversion.lean">十条引理和定理</a>、<a href="logs/independent/inversion.log">实际类型及公理</a>。这十条结论随扩展证书检查，均不作为两条主证明、英文补篇或三项独立题面的前提。计算从空理想出发时用一次空集，即大小 0 时总数为 1。原数组 F 的第 0 行按题面约定为零，二者只在正的理想大小处作比较。</p>
+<h2 id="part-6">旧稿的九项证明义务</h2>
+<p><a href="logs/index.html#BES.Assembly.conditional">Assembly.conditional</a> 是原工程保留的组装定理。早期的九项条件中，前五项已经在组装时有直接证明，后四项是 <a href="logs/index.html#BES.Assembly.Inputs">Assembly.Inputs</a> 的字段。点开表中的声明可核对范围。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>原证明义务</th>
+<th>已证明的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="logs/index.html#BES.Assembly.universal">Assembly.universal</a></td>
+<td>偶数 k ≥ 8 的一般点对上界，额外保留见证长度大于 2 的点对项。</td>
+</tr>
+<tr class="even">
+<td><a href="logs/index.html#BES.Assembly.six">Assembly.six</a></td>
+<td>k ≥ 12 且 6 整除 k 时，边数的 11 倍至多为全部点对数的 4 倍。</td>
+</tr>
+<tr class="odd">
+<td><a href="logs/index.html#BES.Assembly.twelve">Assembly.twelve</a></td>
+<td>k = 12 时，边数的 92 倍至多为全部点对数的 31 倍。</td>
+</tr>
+<tr class="even">
+<td><a href="logs/index.html#BES.Assembly.construction">Assembly.construction</a></td>
+<td>k ≥ 24 且 12 整除 k 时，给出一个有 2D + 1 条边的系统，以及一个包含所有半长见证点对的 6D + 2 元点对集。</td>
+</tr>
+<tr class="odd">
+<td><a href="logs/index.html#BES.Assembly.residual">Assembly.residual</a></td>
+<td>同一范围的有限上界。此接口使用见证长度至多 k 的点对，不能把这一行直接当作半长支撑的结论。</td>
+</tr>
+<tr class="even">
+<td><a href="logs/index.html#BES.Construct.reduction">Construct.reduction</a></td>
+<td>原极值密度收敛到可容许系统密度的上极限。</td>
+</tr>
+<tr class="odd">
+<td><a href="logs/index.html#BES.Construct.packing">Construct.packing</a></td>
+<td>任意非空可容许系统的打包比值不超过这个上极限。</td>
+</tr>
+<tr class="even">
+<td><a href="logs/index.html#BES.Construct.lemma32">Construct.lemma32</a> 取 d = 3</td>
+<td>处理不被 3 整除的偶数。</td>
+</tr>
+<tr class="odd">
+<td><a href="logs/index.html#BES.Construct.lemma32">Construct.lemma32</a> 取 d = 4</td>
+<td>处理模 12 余 6 的情形。</td>
+</tr>
+</tbody>
+</table>
+<p><a href="logs/index.html#BES.Construct.mainInputs">Construct.mainInputs</a> 给出后四项，<a href="logs/index.html#BES.Construct.throughAssembly">Construct.throughAssembly</a> 据此证明原接口的主定理。直接路线中，<a href="logs/index.html#BES.Construct.profitable">Construct.profitable</a> 给出删去坏族之前的有限抽样，<a href="logs/index.html#BES.Construct.packAll">Construct.packAll</a> 给出对所有充分大阶数的下界，<a href="logs/index.html#BES.Construct.direct">Construct.direct</a> 完成合并。可分别查阅 <a href="logs/index.html#BES.theorem11Standalone">原证明的独立陈述</a> 与 <a href="logs/index.html#BES.Revision.alternateStandalone">修订证明的独立陈述</a>。</p>
+<h2 id="part-7">怎样读公理表</h2>
+<p>导入模块后，Lean 4.36.0 会读取缓存的公理表。对 6,663 个项目声明的 39,456 条直接引用反复传递这些公理，直至结果不再改变。这样有 11 个声明增加了三种标准公理中的一项或数项，涉及三个归纳类型、四个构造子和四个自动生成项。1,674 个手写定理或引理的清单全部不变。点开 <a href="logs/index.html#BES.Assembly.Inputs">Inputs</a> 可以并排查看两种输出。</p>
+<p><a href="logs/diagnostic.log">最小例子</a> 只导入 Lean 的 Init。同一构造子在定义文件里列出 Classical.choice，导入后打印为空。归纳类型引用构造子，构造子的类型又引用归纳类型。这种环使得一次遍历记录的中间值可能小于反复传递所得的集合。这里报告语法上的依赖，不推断哪条公理在逻辑上不可删去。沿证书中的证明项重算，5,962 个项目声明及其 36,245 条直接项目引用逐一吻合。公理差异表中的 11 个差异项有 10 个进入导出，余下的 <code>BES.Six.OK.congr_simp</code> 未被导出根使用。两个主定理、补篇总定理及三个独立题面的结论在导出文件中都只追踪到 propext、Classical.choice 和 Quot.sound。未对英文语句作机器语义判定。</p>
+<h2 id="part-8">只检查主定理和推论</h2>
+<p>另从基本证书中取出<a href="focus/theorems.txt">九个结论</a>。它们是定理 1.1 的两条证明、推论 1.2 的五个断言及两行算例。按类型和证明项追溯到 47,111 个声明，包含库。再保留完整的归纳类型声明组和所需依赖，得到 <a href="focus/names.tsv">47,912 个声明</a>。原证书的两条上界、两条下界和无冲突匹配定理都在其中。没有取用 <code>Tile.cert6</code>、它的私有证明或补篇的总定理。<a href="focus/terms.log">逐项对照</a>还确认，旧版的条件组装定理和假设结构都没有进入这九项的证明。</p>
+<p><a href="focus/selection.log">选取记录</a>与<a href="focus/checks.log">六个程序的重放记录</a>分别列出依赖和检查结果。九个结论的类型与证明项直接沿用原字节。两条主证明均未替换任何步骤。这项复核只涉及上述九项及所需声明。六边小参数计算的检查结果另列在下节。</p>
+<h2 id="part-9">小参数计算为何保留两个版本</h2>
+<p>把 61 条边组成的构造记成一张表，依次添入 30 个菱形。旧工程在 <a href="logs/index.html#BES.Tile.cert6">Tile.cert6</a> 中一次核查整张表。Lean 内核和另外四个程序都接受含这个证明的原始扩展证书。第六个程序 <code>con-ron</code> 在资源不足时被终止，未对这份证书作出判定。两条主证明都没有用到这个六边问题的特例。</p>
+<p>另一份证明每加一个菱形只数首次出现的点对。它用同一列顶点、同一检查条件，给出同一个定理。<a href="SmallCases.html">英文短证</a>解释为何先加六次 7，再加二十四次 5。<a href="logs/increment6-checkers.log">分步版证书</a>通过上述六个程序。两个版本都检查 1,687 个根定理，类型逐个一致，换了证明项的只有六边模板的 <code>BES.Tile.cert6</code>。另有一个定义的绑定变量显示名不同，详见<a href="logs/increment6-comparison.log">结构对照</a>。完整包保留两个版本的可运行复验。</p>
+<h2 id="part-10">编译论文与复算数字</h2>
+<p>可在装有 Python 3.11、Bash 和常用 TeX Live 宏包的系统中执行下列命令。脚本在本目录的 <code>build/</code> 中写入新文件。</p>
+<pre class="bash"><code>sha256sum --quiet -c SHA256SUMS
+bash build.sh
+# 如还需编译中文说明
+bash build.sh --notes</code></pre>
+<p>英文稿和补篇使用 pdfLaTeX。中文说明使用 XeLaTeX、Noto Serif CJK SC、Noto Sans CJK SC、DejaVu Sans 与 DejaVu Sans Mono。三个文件均可单独编译。脚本编译三遍，比较后两遍的交叉引用文件，检查末次日志。直接编译单个英文源文件只需 pdfLaTeX。</p>
+<p><a href="check_counts.py">数值复算</a> 只用 Python 标准库。它直接生成前五层理想，用两套递推计算到第 60 层，另核对初始大小和列号均在 0 到当前行号之间的全部 77,531 个反演值，还检查有限算术与边界。这些有限测试不能代替一般证明。<a href="manuscript.py">目录检查</a> 对照贴合本版的结果清单、文献、交叉引用、声明类型及闭包，按定稿运行。修改正文后如只需排版，可单独运行 TeX。</p>
+<p>如另装 PyMuPDF 1.26 或更新版本，在相同 TeX 环境下重编三份 PDF 后还可以比较全部文字、目标、链接、书签和每页的 144 dpi 渲染。</p>
+<pre class="bash"><code>python3 verify_pdf.py . build</code></pre>
+<p>不同字体或宏包版本可能改变分页和字形。这项精确比对用于复核原版，不能作为数学验证。<a href="logs/pdf.log">排版复查</a> 和 <a href="logs/layouts.log">同版式交叉排版</a> 另附。</p>
+<h2 id="part-11">两个压缩包</h2>
+<p>论文包包含三份 PDF、源文件、排版与复算脚本、说明与可独立阅读的证明索引。完整 Lean 包同时包含以上内容、源工程、完整证明证书、两次独立构建的日志和复验脚本。两包任选其一即可阅读。原稿和合作者的私人备忘录未另行打包。输入版本和许可说明见 <a href="THIRD_PARTY.html">材料来源</a>。</p>
+<h2 id="part-12">Lean 4 工程</h2>
+<h3 id="part-13">建议先读哪些声明</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>目标</th>
+<th>入口</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>独立数学规格</td>
+<td><a href="independent/IndependentSpec.lean">IndependentSpec.lean</a>，只导入 Mathlib</td>
+</tr>
+<tr class="even">
+<td>规格与工程之间的等价证明、三项检验</td>
+<td><a href="independent/IndependentCheck.lean">IndependentCheck.lean</a></td>
+</tr>
+<tr class="odd">
+<td>原主证明</td>
+<td><a href="Paper.lean">Paper.lean</a>，主要声明为 <code>theorem11Standalone</code>、<code>lower11</code>、<code>upper11</code></td>
+</tr>
+<tr class="even">
+<td>修订证明</td>
+<td><a href="Revision.lean">Revision.lean</a>，主要声明为 <code>alternateStandalone</code>、<code>revisedLower</code>、<code>revisedUpper</code>、<code>revisedLimit</code></td>
+</tr>
+<tr class="odd">
+<td>抽样存在性与打包</td>
+<td><a href="Profitable.lean">Profitable.lean</a>、<a href="PackAll.lean">PackAll.lean</a>、<a href="RevisionSample.lean">RevisionSample.lean</a>、<a href="RevisionLift.lean">RevisionLift.lean</a></td>
+</tr>
+<tr class="even">
+<td>匹配与冲突控制</td>
+<td><a href="Matching.zh.html">匹配证明导读</a>、<a href="GreedyMatching.lean">GreedyMatching.lean</a>、<a href="PackDense.lean">PackDense.lean</a></td>
+</tr>
+<tr class="odd">
+<td>有限系统取等与差距</td>
+<td><a href="TemplateAll.lean">TemplateAll.lean</a>，主声明为 <code>allFacts</code>，另见 <code>criterion</code>、<code>gap</code>、<code>unboundedSize</code></td>
+</tr>
+</tbody>
+</table>
+<p>独立题面在移去项目路径后单独编译。它在任意有限顶点类型上数每个至多 k+2 点子集内的三元边。证明 <code>Independent.equivalent</code> 将其与恰取 k 条互异边的条件对应。有限模板的点对数则用加上点对后仍至多共 j+2 个顶点的判据定义。独立的规格与主证明共用 Lean 和 Mathlib。</p>
+<p>原证明的 <code>BES.Construct.profitable</code> 与 <code>BES.Construct.packAll</code> 已在本工程内构造，修订路线另用 <code>BES.Revision.Sampling.profitableOutcome</code> 及 <code>BES.Revision.Sampling.packing</code>。两条主证明共享 2,966 个项目声明，涉及冲突匹配、部分构造、上界结构和极限等。另有 699 个声明只出现在原主证明的依赖中，855 个只出现在修订证明的依赖中。这两条路线有共同的数学基础。一般引理可以带条件。直接查看主定理类型和 <a href="logs/closure.tsv">闭包</a> 可核对这些条件在使用处已经解除。</p>
+<h3 id="part-14">复验结论</h3>
+<ul>
+<li>Lean 4.36.0，工具链和 Git 提交分别固定在 <a href="lean-toolchain">lean-toolchain</a> 与 <a href="lake-manifest.json">lake-manifest.json</a>。201 个原证明模块逐字节保留，34 个模块实现修订步骤，13 个模块用于单独补篇。总计 248 个证明模块，另有测试、独立规格和反演证明文件。</li>
+<li>项目中手写具名声明 2322 个，其中定理和引理 1674 个。带编译生成项共 6663 个项目声明。导出以全部手写定理和引理为根，扩展导出加三项独立题面结论及另证的十条反演相关引理和定理，共 1687 个根。未检出 <code>sorry</code>、<code>admit</code>、自定义公理或 <code>native_decide</code>。核验允许的三项标准公理仅有 <code>propext</code>、<code>Classical.choice</code>、<code>Quot.sound</code>。</li>
+<li><a href="logs/generated-duplicates.tsv">重复名称</a> 记录 5 个由不同模块各自生成的等式或化简用定理，按常量名只计一次。<a href="logs/declarations.tsv">总表</a> 中唯一标为 <code>codegen_unsafe</code> 的是构造子编号的编译器辅助定义 <code>BES.Greedy.Tag.ctorIdx._impl</code>。未发现项目定义或证明引用它，导出检查也排除了不安全定义。</li>
+<li>原主证明闭包为 3665 项、163 个项目模块，修订主证明为 3821 项、184 个模块。两条主声明的类型中的项目常量数均为零。补篇声明的闭包为 4540 项、207 个模块。<a href="logs/summary.json">统计</a> 针对本项目，导出统计还包括用到的库依赖。</li>
+<li><a href="logs/export.json">基本导出</a> SHA-256 为 <code>9411a2de6535f618520a2cac43bbf21d64bcc8beb35f4bc4adfc60e33616bc03</code>。把 <a href="certificate/proof.jsonl">基本证书</a> 与 <a href="certificate/independent.append.jsonl">独立题面及反演增量</a> 顺序拼接，所得 <a href="logs/independent/export.json">扩展导出</a> 的 SHA-256 为 <code>ebacce73d02ab7a00e07752d2d22f8412dfd82ad133b18eb831a1719465ee9dd</code>。</li>
+<li><a href="logs/verify-lake.log">官方缓存构建</a> 与 <a href="logs/verify-source.log">依赖源码构建</a> 的基本导出、扩展导出、实际类型、公理表、依赖闭包等 21 项逐字节相同，详见 <a href="logs/comparison.log">比较日志</a>。另查 <a href="logs/kernel-fresh.log">全导入内核重放</a>、<a href="logs/replay.log">基本重放</a> 及 <a href="logs/display/review.log">各声明实际类型检查</a>。</li>
+<li>两项重建均只使用本工程提供的 Lean 源码和锁定的工具链及外部依赖。物理机器相同，输出目录、项目缓存和 Mathlib 缓存相互独立。源码方式从锁定的 Git 依赖开始，本地重新编译所用依赖模块，仍使用官方 Lean 二进制发行版。可在 <a href="logs/source/source.log">源码重建过程</a> 中核查起始状态和模块数。</li>
+</ul>
+<h3 id="part-15">源码重建时的脚本版本</h3>
+<p>一次<a href="diagnostic/source-wrapper-first.log">较早的重建</a>中，编译及独立题面检查均已通过，<a href="diagnostic/compare-first.log">另行比对</a>也得到一致的 21 项输出。但在命令运行期间更新了外层脚本。命令打印通过标记后，Bash 又报告语法错误并以 2 退出。该次运行不计为成功重建。</p>
+<p>随后<a href="logs/freeze.log">固定了 299 个输入文件</a>，其中包括脚本、原始模块、改写与补篇模块、独立规格、预期类型和两段证书。在另一个空目录从依赖源码重新构建，检查整个入口命令的退出码和运行前后的文件指纹。上文的<a href="logs/verify-source.log">正式源码日志</a>对应这次重建。可在解压目录运行 <code>sha256sum --quiet -c logs/frozen-input.sha256</code>，核查包内的 299 份文件和本次输入完全一致。</p>
+<h3 id="part-16">推荐先离线重放</h3>
+<p>本说明使用 Bash、Python 3.11 或更新版本、GNU coreutils，默认工作目录为解压的 <code>EvenBES/</code>。需预装含 <code>leanchecker</code>、<code>leanexport</code> 的官方 Lean 4.36.0 并使其位于 PATH。使用 elan 时应先装好对应工具链。无需下载 Mathlib 即可离线复验证书。</p>
+<pre class="bash"><code>bash recheck.sh offline</code></pre>
+<p>脚本先核验基线及 SHA-256 清单，再检查两个导出的根、版本和公理，最后把扩展导出交给空环境中的 <code>leanchecker --from-export</code>。本地若有 Rust 检查器 <code>nanoda_bin</code> 会自动再查一遍。复现附带的双重检查可安装 Nanoda 0.4.17，执行</p>
+<pre class="bash"><code>BES_REQUIRE_NANODA=1 bash recheck.sh offline</code></pre>
+<p>此模式验证证书。若要验证源码确实产生同一证书，需另做构建。重放文件默认写入单独临时目录，开头会输出路径。可用 <code>BES_OFFLINE_OUT</code> 指定一个可写目录。日志含上次检查环境的输出路径，无需在本机创建同名路径。</p>
+<h3 id="part-17">从新目录重建两次并比较</h3>
+<p>需要 Git 和访问固定依赖仓库的网络。缓存方式另需 Mathlib 缓存。Graphviz 的 dot 用于再生 SVG。两个目标目录均须事先不存在，磁盘应为每次构建预留数 GB。请顺序运行。初次从依赖源码构建可能耗时数小时。内存较小时建议将 <code>LEAN_NUM_THREADS</code> 调到 1 并避免并行进行两次重建。</p>
+<pre class="bash"><code>export LEAN_NUM_THREADS=2
+export BES_REQUIRE_NANODA=1
+BES_FRESH=1 bash recheck.sh cache ../EvenBES-cache
+bash recheck.sh source ../EvenBES-source
+bash recheck.sh compare ../EvenBES-cache ../EvenBES-source</code></pre>
+<p>没有 Nanoda 时可省略设置 <code>BES_REQUIRE_NANODA</code> 的一行。只有缓存模式的脚本默认调用基本证书重放。两种构建模式都会导出基本与扩展证书并与交付件逐字节比较。缓存方式启用 <code>BES_FRESH=1</code> 时还会对 <code>TemplateAll</code> 运行 <code>leanchecker -v --fresh</code>。完整输出在对应新目录的 <code>EvenBES/run/</code> 中。上述检查不会修改随附源文件和日志。</p>
+<h3 id="part-18">补充复核与错误样本</h3>
+<p>随附 <a href="kernels.py">检查程序</a> 可逐一调用 Linux 版 Lean 4.36.0 附带的六个程序。默认一次运行一个。先用独立小例子核实接口，再检查期望指纹的扩展证书。</p>
+<pre class="bash"><code>python3 kernels.py control
+python3 kernels.py check leanchecker nanoda_bin leanchecker-paranoid lean4lean con-leche
+# 也可只选几个程序
+python3 kernels.py check leanchecker-paranoid lean4lean</code></pre>
+<p>这两个命令在临时目录操作。六个程序对应 <code>leanchecker</code>、<code>nanoda_bin</code>、<code>leanchecker-paranoid</code>、<code>lean4lean</code>、<code>con-leche</code>、<code>con-ron</code>。调用方式按 Lean 4.36.0 中 <a href="https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/lean/lake/Lake/CLI/Check.lean#L570-L580">Lake 的检查器列表</a> 设置，直接读取导出数据。未运行整套 Lake 沙箱命令。不同程序会对构造子和辅助声明采用不同的计数口径。程序数量也不能当作独立证明的数量。</p>
+<p><a href="diagnostic/Tiny.lean">小例子</a> 是由反身性给出的等式 <code>4 + 5 + 5 + 5 + 5 = 24</code>。控制实验复制这个例子的导出，仅将结论中的 24 改为 19，检查证明项不含被改的字面量。脚本要求正确文件被接受，同时错误副本必须报告指定的类型错误或定义相等性检查失败。六个程序均通过该测试。详见 <a href="diagnostic/control.log">控制实验原始输出</a>。其中 Nanoda 在故意构造的错误副本上报告断言失败，lean4lean 输出类型错误时还报告环境扩展错误，改用原始表达式打印。两者最终都拒绝该副本。此例与上述公理表示例均不被正式证明导入。正式证书未作任何变更。</p>
+<h3 id="part-19">从原始证明对象中取出定理 1.1 和推论 1.2</h3>
+<p>完整包中的 <a href="focus.py">focus.py</a> 直接读取 <a href="certificate/proof.jsonl">基本证书</a>。它检查原文件的 SHA-256，用 <a href="trace.py">trace.py</a> 从九个结论追溯引用，按整组保留归纳类型，检查引用全部闭合及公理清单。程序保留所有名称、宇宙层级和表达式记录，删除与目标无关的声明记录。这样既不改动编号，也不重写留下的任何一行。未使用的表达式仍可能带有已删声明的名称。判断是否用到一个引理，应看声明和引用关系。</p>
+<p>以下两条命令任选一条。前者用 Lean，后者运行全部六个检查器。需有一个尚不存在的输出目录，预留约 400 MB。</p>
+<pre class="bash"><code>python3 focus.py ../article-only --check
+python3 focus.py ../article-six --suite</code></pre>
+<p>省略选项时只选取文件并与<a href="focus/export.json">所附导出清单</a>及声明名表逐字节比较。实际类型检查由重放程序完成。对 <code>../article-only/main.jsonl</code> 可另用 <code>leanchecker --from-export</code>。三个标准公理原样保留。</p>
+<p>可选的<a href="focus/check_terms.py">证明项对照程序</a>按名称、宇宙层级和表达式逐个比较全部声明，保留绑定变量的名称。它在内存中同时保存两份表达式图，需要几 GB 可用内存。先选取文件，再运行</p>
+<pre class="bash"><code>python3 focus/check_terms.py ../article-only/main.jsonl certificate/proof.jsonl</code></pre>
+<p><a href="focus/terms.log">对照结果</a>表明，保留的 47,912 项在基本证书中逐项相同。基本证书还含有 1,758 项，其中包括旧的条件组装定理 <code>BES.Assembly.conditional</code> 和假设结构 <code>BES.Assembly.Inputs</code>。所选九个结论都不用这两项。第 10、11 节在此直接用 <code>BES.Ten.light</code> 等结论。引理 5.2 的一般关联图表述和 <code>BES.Nine.remaining</code> 等另外封装的定理可在完整证书中复查。</p>
+<p>完成缓存重建后，也可以让 Lean 自带的 <code>leanexport</code> 从模块直接导出同一组九项。下面的命令从完整包根目录执行。使用一个新的输出文件，以免覆盖之前的结果。</p>
+<pre class="bash"><code>(
+  set -euC
+  mapfile -t roots &lt; focus/theorems.txt
+  cd ../EvenBES-cache/EvenBES
+  unset LEAN_PATH LEAN_SRC_PATH
+  lake --no-cache env leanexport TemplateAll -- &quot;${roots[@]}&quot; &gt; paper-nine.jsonl
+  leanchecker --from-export paper-nine.jsonl
+)</code></pre>
+<p>直接导出会重新编号并省去未使用的表达式。此文件不应与从原始证书逐行选出的文件按字节比较。</p>
+<h3 id="part-20">六边模板的分步证明</h3>
+<p><a href="logs/checkers.log">原扩展证书</a>的五个程序均通过。另用第六个程序 <code>con-ron</code> 时，<a href="diagnostic/parallel-attempt.log">首次检查</a>、<a href="diagnostic/serial-attempt.log">单线程复跑</a>及<a href="diagnostic/allocator-attempt.log">单独为该进程换用系统内存分配器的试跑</a>都被信号 9 终止。每次系统的内存不足终止计数均增加。逐项记录最后止于 <code>BES.Tile.steps6</code>，下一项要核查原证明的一次大计算。另见<a href="diagnostic/original-limited.log">单独导出原六边证明的限额试验</a>。这些中断都没有给出数学判定。不要将原扩展证书计为六个程序全部通过。</p>
+<p><a href="increment6/TileCert.lean">另一种证明</a>只改动六边计算。英文短证见<a href="SmallCases.html">两个小构造</a>。形式证明中，给定旧表和一枚新菱形，先检查这一步的合法性。旧表各集合避开两个新点。新集合提供的点对中，不含新点的每一对可在某个旧集合中找到。其余点对一定没有出现过，故可以用不交并的基数公式计算。六次加 7 和二十四次加 5，加上初始的 3 得到 165。原有的四边计算、六边模板的 30 个步骤、递归检查函数及定理类型均保留。</p>
+<p><a href="increment6/export.json">新导出</a>由 Lean 重新编译所有受影响的 38 个工程模块及四个独立文件后导出。与原扩展证书共享开头 362,870,284 个字节。<a href="increment6/prefix.json">拼接说明</a>记录共享长度，包中另存 <a href="certificate/increment6.tail.jsonl">7,309,888 个字节的后段</a>。该分段只节省空间。复原后逐字节核对导出指纹，检查器读取完整文件。</p>
+<p><a href="increment6/compare.py">比较程序</a>先逐字节比对共同部分。对其余记录，按名字、宇宙层级及表达式组成归并编号，保留隐式参数标志、构造子、消去子、归约提示和证明体。<a href="increment6/comparison.log">结果</a>显示，旧的一个私有辅助证明由 111 个私有声明代替，未新增公理。所有 1,687 个根定理类型相同，1,686 个根证明体相同。不同的根证明是 <code>BES.Tile.cert6</code>。在定义 <code>Independent.required</code> 的类型中，第二个量词的变量从 <code>E</code> 显示成了自动生成的名字。两个量词的域、绑定方式、所指变量、量词体和定义体均相同。比较程序对这处差别单独断言。用到的规格源文件完全相同。</p>
+<p>以下命令从包内数据复原两份文件并比较。请准备约 800 MB 空闲空间，输出目录须位于解压目录之外且事先不存在。最后一行顺序调用六个程序。两种带 <code>--verified</code> 选项的程序始终使用该模式。详见<a href="increment6/checkers.log">完整记录</a>。</p>
+<pre class="bash"><code>python3 increment6/restore.py ../six-streams
+python3 ../six-streams/kernels.py check --existing ../six-streams/full.jsonl</code></pre>
+<p>也可以从上文的缓存重建或源码重建目录重新编译这个分步证明。脚本先核对 248 个输入模块，保留不受影响的已编译模块，另外编译所有直接或间接导入旧六边证明的模块。随后重新导出，比较指纹和全部根定理。脚本只在新目录写入构建结果。见 <a href="increment6/build.py">编译脚本</a> 和 <a href="increment6/build.log">构建记录</a>。</p>
+<pre class="bash"><code>python3 increment6/build.py ../EvenBES-cache/EvenBES ../six-build
+python3 increment6/compare.py ../EvenBES-cache/EvenBES/run/independent/full.jsonl ../six-build/full.jsonl
+python3 ../six-build/kernels.py check --existing ../six-build/full.jsonl</code></pre>
+<h3 id="part-21">逐层处理和引理 8.2 的额外检查</h3>
+<p>前述 1,687 个根定理的导出完整保留。在原六边证明和分步证明各自的导出后，分别追加 1,763,450 字节。两个后段的引用编号不同，必须配合各自的前段使用。程序校验整份导出的字节数与 SHA-256 后才检查证明。新增的三个源文件导入主工程。原主证明、修订主证明及补篇的证明都没有反向依赖。另用 <a href="extras/ReviewChecks.lean">ReviewChecks.lean</a> 列出全部 36 个公开结果的类型与公理。</p>
+<p>前四条命令在空环境重放 1,723 个根定理，无需 Mathlib。前两条默认使用 Lean 内核，装有 Nanoda 时再查一次。第三、四条启用 Linux 发行版附带的多程序检查。末行从导出重算依赖。</p>
+<pre class="bash"><code>python3 extras/replay.py
+python3 extras/replay.py --increment
+python3 extras/replay.py --suite
+python3 extras/replay.py --increment --suite
+python3 extras/paths.py</code></pre>
+<p><a href="extras/export.json">原证明扩充版</a>用五个程序，<a href="extras/increment.json">分步证明扩充版</a>用六个。由于原 1,687 项的六边计算曾在 con-ron 上耗尽内存，没有在 1,723 项原证明版上重试该程序。<a href="extras/comparison.log">比较结果</a>逐项检查 1,723 个根定理的类型，其中 1,722 项证明体也一致。检查器个数指程序，不代表独立的数学证明数。</p>
+<p>完成缓存或源码构建后，可从源码重新导出。第二行另需先用上节的 increment6/build.py 生成分步证明和相应的模块。每个输出目录须事先不存在。这里假设该步目录名为 ../six-build，使用其他目录名时相应改动。</p>
+<pre class="bash"><code>python3 extras/build.py ../EvenBES-cache/EvenBES ../scan-original
+python3 extras/build.py ../EvenBES-cache/EvenBES ../scan-step --increment ../six-build
+python3 increment6/compare.py ../scan-original/full.jsonl ../scan-step/full.jsonl</code></pre>
+<p>两个构建均核查源文件、实际公理、后段字节和整份导出指纹。详见<a href="extras/build.log">原证明版</a>和<a href="extras/build6.log">分步证明版</a>。另在<a href="extras/source.log">从依赖源码重建的工程</a>中重新编译了这 36 项，使用原六边证明。两次的类型与公理记录、定理名表、后段、完整证书和导出清单<a href="extras/source-comparison.log">逐字节相同</a>。重放时也可以在相应命令末尾加 <code>--existing ../scan-original/full.jsonl</code> 或 <code>--existing ../scan-step/full.jsonl</code>。</p>
+<h3 id="part-22">同一证书为何报出几个数</h3>
+<p>Lean 默认内核及其 paranoid 版直接报告是否接受。其余程序还给出计数。可以结合 <a href="logs/trace.log">逐条统计</a> 和 <a href="logs/records.log">小例子</a> 阅读。</p>
+<table>
+<thead>
+<tr class="header">
+<th>导出</th>
+<th style="text-align: right;">顶层声明记录</th>
+<th style="text-align: right;">Nanoda</th>
+<th style="text-align: right;">lean4lean</th>
+<th style="text-align: right;">con-leche</th>
+<th style="text-align: right;">con-ron</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>定理 1.1 与推论等 9 项</td>
+<td style="text-align: right;">45,848</td>
+<td style="text-align: right;">47,912</td>
+<td style="text-align: right;">45,845</td>
+<td style="text-align: right;">45,844</td>
+<td style="text-align: right;">45,844</td>
+</tr>
+<tr class="even">
+<td>原扩展证书 1,687 项</td>
+<td style="text-align: right;">47,692</td>
+<td style="text-align: right;">49,805</td>
+<td style="text-align: right;">47,689</td>
+<td style="text-align: right;">47,688</td>
+<td style="text-align: right;">未完成</td>
+</tr>
+<tr class="odd">
+<td>分步版 1,687 项</td>
+<td style="text-align: right;">47,802</td>
+<td style="text-align: right;">49,915</td>
+<td style="text-align: right;">47,799</td>
+<td style="text-align: right;">47,798</td>
+<td style="text-align: right;">47,798</td>
+</tr>
+<tr class="even">
+<td>原证明扩充版 1,723 项</td>
+<td style="text-align: right;">47,847</td>
+<td style="text-align: right;">49,972</td>
+<td style="text-align: right;">47,844</td>
+<td style="text-align: right;">47,843</td>
+<td style="text-align: right;">未运行</td>
+</tr>
+<tr class="odd">
+<td>分步证明扩充版 1,723 项</td>
+<td style="text-align: right;">47,957</td>
+<td style="text-align: right;">50,082</td>
+<td style="text-align: right;">47,954</td>
+<td style="text-align: right;">47,953</td>
+<td style="text-align: right;">47,953</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>原扩展证书的 1,687 项对应的导出含 37,154 条定理、9,523 条定义、1,006 组归纳声明、2 条不透明声明、3 条公理和 4 条商类型记录。分步版多 74 条定理和 36 条定义。</li>
+<li>两份 1,687 项的证书中，1,006 组归纳声明内各有 1,006 个类型、1,105 个构造子和 1,008 个递归消去子。将组替换为各个声明，正好多出 2,113 个，与 Nanoda 的计数一致。</li>
+<li>九项结果的证书多出 1,079 个构造子和 985 个递归消去子。1,723 项的两份证书各多出 1,111 个构造子和 1,014 个递归消去子。见<a href="focus/names.tsv">所选声明</a>和<a href="extras/paths.log">新增部分的依赖追踪</a>。</li>
+<li>四条商类型记录合计为一个时恰减三，与 lean4lean 一致。再合并计算 <code>Quot.sound</code> 时恰再减一，与后两个程序的已完成结果一致。</li>
+<li>运行 <code>python3 diagnostic/records.py</code> 可从 Init 导出五组小例子。单独取 <code>Quot.lift</code> 时有五条顶层记录，后三个程序均报二。改为 <code>Quot.sound</code> 时多一条公理，三个程序依次报三、二、二。加入 <code>propext</code> 和 <code>Classical.choice</code> 后，十条记录依次报七、六、六。这是实测的数值对应关系，不能据此推断某个检查器漏检或删去了一条公理。</li>
+<li><code>con-leche</code> 和 <code>con-ron</code> 还说明如何处理 <code>Lean.Syntax</code>。两者在进程内为这一归纳声明组生成三十条记录，作为声明检查，计数时不把它们加入文件的记录数。</li>
+</ul>
+<h3 id="part-23">从证书追踪引用</h3>
+<pre class="bash"><code>python3 trace.py
+bash diagnostic/run.sh</code></pre>
+<p><a href="trace.py">trace.py</a> 直接读两段证书中的表达式、构造子和投影，重新计算引用关系。它检查各项目声明的直接引用，比较三条证明的完整项目依赖集合，分别从题面与证明追踪依赖，并检查全部导出根。对归纳类型取构造子，对递归消去子按 Lean 的 <code>getUsedConstantsAsSet</code> 取归纳类型名。该脚本只核对依赖，不作类型检查。核对结果见 <a href="logs/trace.log">日志</a>。</p>
+<p><a href="diagnostic/run.sh">示例脚本</a> 分别运行 <a href="diagnostic/Toy.lean">定义文件</a> 和 <a href="diagnostic/After.lean">导入文件</a>，演示上述差异。可查 Lean 4.36.0 的 <a href="https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Lean/Util/CollectAxioms.lean">CollectAxioms.lean</a>。导出时同一模块内的声明共用一次缓存，正在遍历的节点暂记为空。正式复核仍以全量导出和内核检查为准。该示例同正式工程互不导入。</p>
+<h3 id="part-24">信任边界与改稿</h3>
+<p>离线重放检验证明项，重建增加源码到导出的对应检查。各程序共享导出数据，部分程序还共用算法或实现。标准公理、检查器实现、规格是否表达预期问题和论文是否准确转述，仍须由读者分别判断。文中的外部文献未作为未证明公理注入系统。<a href="logs/mapping-original.tsv">原稿映射</a> 仅供定位收到的旧稿，<a href="claims.tsv">新版映射</a> 以本版页码为准。</p>
+<p>如果准备继续修改证明，请另做工作副本，从普通 <code>lake build</code> 开始。完整一致性检查包含交付版本指纹、预期计数和指定的证明依赖，修改源码后不再是同一基线。阅读和重放已交付版本时无需改动任何检查。</p>
+<footer><strong>阅读首页</strong><a href="THIRD_PARTY.html">材料与许可</a><a href="README.md">Markdown 源文件</a><a href="#top">返回页首</a></footer></main></div></body></html>

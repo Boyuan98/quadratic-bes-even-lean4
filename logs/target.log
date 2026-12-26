@@ -1,0 +1,2589 @@
+theorem rawCheck : ∀ (k : ℕ),
+  8 ≤ k →
+    Even k →
+      Tendsto
+        (fun (n : ℕ) =>
+          ↑({G ∈ univ.powerset.powerset | (∀ e ∈ G, #e = 3) ∧ ∀ S ⊆ G, #S = k → k + 3 ≤ #(S.biUnion id)}.sup card) /
+            ↑n ^ 2)
+        atTop
+        (𝓝
+          (if ¬3 ∣ k then 3 / 16
+          else
+            if k % 12 = 6 then 2 / 11
+            else
+              have z := ∑ j ∈ range (k / 4), Rec.f (j + 1) 1;
+              (2 * ↑z + 1) / (12 * ↑z + 4))) :=
+fun (k : ℕ) (hk : 8 ≤ k) (e : Even k) => theorem11Raw k hk e
+'rawCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'originalTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def BES.Fam : Type → Type :=
+fun (α : Type) => Finset (Finset α)
+def BES.V : {α : Type} → [DecidableEq α] → Fam α → Finset α :=
+fun {α : Type} [DecidableEq α] (S : Fam α) => Finset.biUnion S id
+def BES.Triple : {α : Type} → Fam α → Prop :=
+fun {α : Type} (H : Fam α) => ∀ e ∈ H, #e = 3
+def BES.Tight : {α : Type} → [DecidableEq α] → Fam α → Prop :=
+fun {α : Type} [DecidableEq α] (S : Fam α) => Finset.Nonempty S ∧ #(V S) = #S + 2
+def BES.Adm : {α : Type} → [DecidableEq α] → ℕ → Fam α → Prop :=
+fun {α : Type} [DecidableEq α] (k : ℕ) (H : Fam α) =>
+  Triple H ∧ ∀ S ⊆ H, Finset.Nonempty S → #S ≤ k → #S + 2 ≤ #(V S) ∧ (#S = k → #S + 3 ≤ #(V S))
+def BES.Avoid : {α : Type} → [DecidableEq α] → ℕ → Fam α → Prop :=
+fun {α : Type} [DecidableEq α] (k : ℕ) (G : Fam α) => Triple G ∧ ∀ S ⊆ G, #S = k → #S + 3 ≤ #(V S)
+def BES.Witness : {α : Type} → [DecidableEq α] → Fam α → Finset α → ℕ → Prop :=
+fun {α : Type} [DecidableEq α] (H : Fam α) (p : Finset α) (j : ℕ) => #p = 2 ∧ ∃ S ⊆ H, Tight S ∧ #S = j ∧ p ⊆ V S
+def BES.pairs : {α : Type} → [DecidableEq α] → Fam α → ℕ → Finset (Finset α) :=
+fun {α : Type} [DecidableEq α] (G : Fam α) (r : ℕ) => {p ∈ powersetCard 2 (V G) | ∃ j ≤ r, Witness G p j}
+def BES.systems : (n : ℕ) → (Fam (Fin n) → Prop) → Finset (Fam (Fin n)) :=
+fun (n : ℕ) (P : Fam (Fin n) → Prop) => filter P univ.powerset.powerset
+def BES.extremum : (n : ℕ) → (Fam (Fin n) → Prop) → ℕ :=
+fun (n : ℕ) (P : Fam (Fin n) → Prop) => (systems n P).sup card
+def BES.density : ℕ → ℕ → ℝ :=
+fun (k n : ℕ) => ↑(extremum n (Avoid k)) / ↑n ^ 2
+def BES.admDensity : ℕ → ℕ → ℝ :=
+fun (k n : ℕ) => ↑(extremum n (Adm k)) / ↑n ^ 2
+def BES.piBES : ℕ → ℝ :=
+fun (k : ℕ) => Construct.limitValue k
+def BES.paperMax : ℕ → ℕ → ℕ :=
+fun (n k : ℕ) =>
+  {G ∈ univ.powerset.powerset |
+        (∀ e ∈ G, #e = 3) ∧ ∀ S ⊆ G, #S = k → k + 3 ≤ #(S.biUnion fun (e : Finset (Fin n)) => e)}.sup
+    card
+def BES.Theorem11 : Prop :=
+∀ (k : ℕ), 8 ≤ k → Even k → Tendsto (density k) atTop (𝓝 (answer k))
+def BES.answer : ℕ → ℝ :=
+fun (k : ℕ) => if ¬3 ∣ k then 3 / 16 else if k % 12 = 6 then 2 / 11 else (2 * ↑(D k) + 1) / (12 * ↑(D k) + 4)
+structure BES.Rec.Recurrence41 (F : ℕ → ℕ → ℕ) : Prop
+number of parameters: 1
+fields:
+  BES.Rec.Recurrence41.empty : ∀ (l : ℕ), F 0 l = 0
+  BES.Rec.Recurrence41.sentinel : ∀ (j : ℕ), F j 0 = 0
+  BES.Rec.Recurrence41.first : ∀ (l : ℕ), F 1 l = if l = 1 then 1 else 0
+  BES.Rec.Recurrence41.step : ∀ (j : ℕ), 1 ≤ j → ∀ (m : ℕ), 1 ≤ m → ↑m * ↑(F (j + 1) m) = Rec.weighted F j m
+constructor:
+  BES.Rec.Recurrence41.mk {F : ℕ → ℕ → ℕ} (empty : ∀ (l : ℕ), F 0 l = 0) (sentinel : ∀ (j : ℕ), F j 0 = 0)
+    (first : ∀ (l : ℕ), F 1 l = if l = 1 then 1 else 0)
+    (step : ∀ (j : ℕ), 1 ≤ j → ∀ (m : ℕ), 1 ≤ m → ↑m * ↑(F (j + 1) m) = Rec.weighted F j m) : Rec.Recurrence41 F
+def BES.Rec.weighted : (ℕ → ℕ → ℕ) → ℕ → ℕ → ℤ :=
+fun (F : ℕ → ℕ → ℕ) (j m : ℕ) => ∑ l ∈ Icc 1 j, ∑ i ∈ range 3, if m + i = l + 1 then Rec.coeffZ j l i * ↑(F j l) else 0
+def BES.Rec.coeffZ : ℕ → ℕ → ℕ → ℤ :=
+fun (j l i : ℕ) => if i = 0 then Rec.zeroZ j l else if i = 1 then Rec.oneZ j l else Rec.twoZ l
+def BES.Rec.zeroZ : ℕ → ℕ → ℤ :=
+fun (j l : ℕ) => 2 * ↑j * ↑j - ↑j + 1 - Rec.oneZ j l - Rec.twoZ l
+def BES.Rec.oneZ : ℕ → ℕ → ℤ :=
+fun (j l : ℕ) => 2 * ↑l * (2 * ↑j + 1 - 2 * ↑l)
+def BES.Rec.twoZ : ℕ → ℤ :=
+fun (l : ℕ) => 4 * ↑(l.choose 2)
+def BES.Rec.f : ℕ → ℕ → ℕ :=
+fun (j m : ℕ) => (rows j)[m]?.getD 0
+def BES.incoming : ℕ → List ℕ → ℕ → ℕ :=
+fun (j : ℕ) (row : List ℕ) (m : ℕ) =>
+  n0 j (m - 1) * row[m - 1]?.getD 0 + n1 j m * row[m]?.getD 0 + n2 (m + 1) * row[m + 1]?.getD 0
+def BES.rows : ℕ → List ℕ :=
+fun (x : ℕ) => Nat.brecOn x rows._f
+def BES.column : ℕ → List ℕ :=
+fun (r : ℕ) => List.map (fun (i : ℕ) => (rows (i + 1))[1]?.getD 0) (List.range r)
+def BES.D : ℕ → ℕ :=
+fun (k : ℕ) => (column (k / 4)).sum
+def BES.Construct.PackAll : ℕ → Prop :=
+fun (k : ℕ) =>
+  ∀ (G : Seeds.System), Adm k G → Finset.Nonempty G → Construct.Lower k (↑(#G) / (2 * ↑(#(pairs G (k / 2)))))
+def BES.Construct.Lower : ℕ → ℝ → Prop :=
+fun (k : ℕ) (c : ℝ) => ∀ b < c, ∀ᶠ (n : ℕ) in atTop, b < density k n
+def BES.Construct.Profitable : ℕ → ℕ → Prop :=
+fun (k d : ℕ) =>
+  ∀ (β : ℕ),
+    2 ≤ β →
+      ∀ (F P : Seeds.System),
+        Seeds.Valid k d β F P →
+          ∀ (δ : ℝ),
+            0 < δ →
+              ∃ (I : Finset ℕ) (E : ℕ → Seeds.System) (L : ℕ → Seeds.System),
+                (∀ i ∈ I, Seeds.Valid k d β (E i) (L i)) ∧
+                  (∀ i ∈ I, #(E i) = #F) ∧
+                    (∀ i ∈ I, #(L i) = #P) ∧
+                      ↑(#(I.biUnion (Construct.unpaid E L))) + δ * ↑(#(Construct.failures k E L I)) < δ * ↑(#I)
+structure BES.Seeds.Valid (k d β : ℕ) (E J : Seeds.System) : Prop
+number of parameters: 5
+fields:
+  BES.Seeds.Valid.triple : Triple E
+  BES.Seeds.Valid.ne : Finset.Nonempty E
+  BES.Seeds.Valid.pair : ∀ p ∈ J, #p = 2 ∧ p ⊆ V E
+  BES.Seeds.Valid.sparse : ∀ S ⊆ E, Finset.Nonempty S → #S ≤ k → #S + 2 ≤ #(V S)
+  BES.Seeds.Valid.divides : ∀ S ⊆ E, Tight S → #S ≤ k → 3 ≤ #S → d ∣ #S
+  BES.Seeds.Valid.paid : ∀ S ⊆ E, Tight S → #S ≤ k → #S ≤ β → powersetCard 2 (V S) ⊆ J
+constructor:
+  BES.Seeds.Valid.mk {k d β : ℕ} {E J : Seeds.System} (triple : Triple E) (ne : Finset.Nonempty E)
+    (pair : ∀ p ∈ J, #p = 2 ∧ p ⊆ V E) (sparse : ∀ S ⊆ E, Finset.Nonempty S → #S ≤ k → #S + 2 ≤ #(V S))
+    (divides : ∀ S ⊆ E, Tight S → #S ≤ k → 3 ≤ #S → d ∣ #S)
+    (paid : ∀ S ⊆ E, Tight S → #S ≤ k → #S ≤ β → powersetCard 2 (V S) ⊆ J) : Seeds.Valid k d β E J
+def BES.Seeds.Lift : ℕ → ℕ → Prop :=
+fun (k d : ℕ) =>
+  ∀ (β : ℕ),
+    2 ≤ β →
+      ∀ (E J : Seeds.System),
+        Seeds.Valid k d β E J →
+          ∀ (ε : ℝ),
+            0 < ε →
+              ∃ (F : Seeds.System) (L : Seeds.System),
+                Seeds.Valid k d (2 * β + 1) F L ∧ Seeds.ratio E J - ε ≤ Seeds.ratio F L
+structure BES.PaperSeed {α : Type} [DecidableEq α] (k d β : ℕ) (X : Finset α) (E J : Fam α) : Prop
+number of parameters: 8
+fields:
+  BES.PaperSeed.edges : E ⊆ powersetCard 3 X
+  BES.PaperSeed.ne : Finset.Nonempty E
+  BES.PaperSeed.shadow : Block.shadow E ⊆ J
+  BES.PaperSeed.graph : J ⊆ powersetCard 2 X
+  BES.PaperSeed.sparse : ∀ S ⊆ E, Finset.Nonempty S → #S ≤ k → #S + 2 ≤ #(V S)
+  BES.PaperSeed.divides : ∀ S ⊆ E, Tight S → #S ≤ k → 3 ≤ #S → d ∣ #S
+  BES.PaperSeed.paid : ∀ S ⊆ E, Tight S → #S ≤ k → #S ≤ β → powersetCard 2 (V S) ⊆ J
+constructor:
+  BES.PaperSeed.mk {α : Type} [DecidableEq α] {k d β : ℕ} {X : Finset α} {E J : Fam α} (edges : E ⊆ powersetCard 3 X)
+    (ne : Finset.Nonempty E) (shadow : Block.shadow E ⊆ J) (graph : J ⊆ powersetCard 2 X)
+    (sparse : ∀ S ⊆ E, Finset.Nonempty S → #S ≤ k → #S + 2 ≤ #(V S))
+    (divides : ∀ S ⊆ E, Tight S → #S ≤ k → 3 ≤ #S → d ∣ #S)
+    (paid : ∀ S ⊆ E, Tight S → #S ≤ k → #S ≤ β → powersetCard 2 (V S) ⊆ J) : PaperSeed k d β X E J
+def BES.Construct.Dense : ℕ → ℝ → Prop :=
+fun (k : ℕ) (t : ℝ) => ∀ b < t, ∀ᶠ (n : ℕ) in atTop, b < admDensity k n
+structure BES.Greedy.Board (ι : Type) (r k j : ℕ) : Type
+number of parameters: 4
+fields:
+  BES.Greedy.Board.pt : ι → Finset ℕ
+  BES.Greedy.Board.pay : ι → Seeds.System
+  BES.Greedy.Board.ar : ∀ (i : ι), #(self.pt i) = r + 2
+  BES.Greedy.Board.charge : ∀ (i : ι), #(self.pay i) = j
+  BES.Greedy.Board.inside : ∀ (i : ι), self.pay i ⊆ powersetCard 2 (self.pt i)
+  BES.Greedy.Board.jp : 1 ≤ j
+  BES.Greedy.Board.rp : 1 ≤ r
+constructor:
+  BES.Greedy.Board.mk {ι : Type} {r k j : ℕ} (pt : ι → Finset ℕ) (pay : ι → Seeds.System)
+    (ar : ∀ (i : ι), #(pt i) = r + 2) (charge : ∀ (i : ι), #(pay i) = j)
+    (inside : ∀ (i : ι), pay i ⊆ powersetCard 2 (pt i)) (jp : 1 ≤ j) (rp : 1 ≤ r) : Greedy.Board ι r k j
+structure BES.Greedy.Board.Regular {ι : Type} [DecidableEq ι] {r k j : ℕ} [Fintype ι] (H : Greedy.Board ι r k j)
+  (n g : ℕ) (h : ℕ → ℕ) : Prop
+number of parameters: 10
+fields:
+  BES.Greedy.Board.Regular.large : r * k + 2 ≤ n
+  BES.Greedy.Board.Regular.kk : 2 ≤ k
+  BES.Greedy.Board.Regular.loc : ∀ (i : ι), H.pt i ⊆ range n
+  BES.Greedy.Board.Regular.under : ∀ (U : Finset ℕ), #(Construct.choices univ H.pt U) ≤ #U ^ (r + 2)
+  BES.Greedy.Board.Regular.degree : ∀ p ∈ powersetCard 2 (range n), #(H.atPair p) = g
+  BES.Greedy.Board.Regular.degLim : g ≤ 2 * j * n ^ r
+  BES.Greedy.Board.Regular.links : ∀ (x : ι) (q : ℕ), #(H.atCrit x q) = h q
+  BES.Greedy.Board.Regular.some : Nonempty ι
+constructor:
+  BES.Greedy.Board.Regular.mk {ι : Type} [DecidableEq ι] {r k j : ℕ} [Fintype ι] {H : Greedy.Board ι r k j} {n g : ℕ}
+    {h : ℕ → ℕ} (large : r * k + 2 ≤ n) (kk : 2 ≤ k) (loc : ∀ (i : ι), H.pt i ⊆ range n)
+    (under : ∀ (U : Finset ℕ), #(Construct.choices univ H.pt U) ≤ #U ^ (r + 2))
+    (degree : ∀ p ∈ powersetCard 2 (range n), #(H.atPair p) = g) (degLim : g ≤ 2 * j * n ^ r)
+    (links : ∀ (x : ι) (q : ℕ), #(H.atCrit x q) = h q) (some : Nonempty ι) : H.Regular n g h
+def BES.Greedy.Board.Indep : {ι : Type} → [DecidableEq ι] → {r k j : ℕ} → Greedy.Board ι r k j → Finset ι → Prop :=
+fun {ι : Type} [DecidableEq ι] {r k j : ℕ} (H : Greedy.Board ι r k j) (M : Finset ι) => ∀ x ∈ M, H.Free (M.erase x) x
+def BES.Greedy.Board.Wide : {ι : Type} → {r k j : ℕ} → Greedy.Board ι r k j → Finset ι → Prop :=
+fun {ι : Type} {r k j : ℕ} (H : Greedy.Board ι r k j) (M : Finset ι) => ∀ C ⊆ M, 2 ≤ #C → #C ≤ k → r * #C + 2 ≤ #(H.v C)
+structure BES.Assembly.Inputs : Prop
+number of parameters: 0
+fields:
+  BES.Assembly.Inputs.reduction : ∀ (k : ℕ), 8 ≤ k → Even k → Reduction k
+  BES.Assembly.Inputs.packing : ∀ (k : ℕ), 8 ≤ k → Even k → Packing k
+  BES.Assembly.Inputs.lift3 : ∀ (k : ℕ), 8 ≤ k → Even k → ¬3 ∣ k → Seeds.Lift k 3
+  BES.Assembly.Inputs.lift4 : ∀ (k : ℕ), 8 ≤ k → Even k → k % 12 = 6 → Seeds.Lift k 4
+constructor:
+  BES.Assembly.Inputs.mk (reduction : ∀ (k : ℕ), 8 ≤ k → Even k → Reduction k)
+    (packing : ∀ (k : ℕ), 8 ≤ k → Even k → Packing k) (lift3 : ∀ (k : ℕ), 8 ≤ k → Even k → ¬3 ∣ k → Seeds.Lift k 3)
+    (lift4 : ∀ (k : ℕ), 8 ≤ k → Even k → k % 12 = 6 → Seeds.Lift k 4) : Assembly.Inputs
+theorem11Standalone : ∃! F : ℕ → ℕ → ℕ,
+  (∀ (l : ℕ), F 0 l = 0) ∧
+    (∀ (j : ℕ), F j 0 = 0) ∧
+      (∀ (l : ℕ), F 1 l = if l = 1 then 1 else 0) ∧
+        (∀ (j : ℕ),
+            1 ≤ j →
+              ∀ (m : ℕ),
+                1 ≤ m →
+                  ↑m * ↑(F (j + 1) m) =
+                    ∑ l ∈ Icc 1 j,
+                      ∑ i ∈ range 3,
+                        have n₂ := 4 * ↑(l.choose 2);
+                        have n₁ := 2 * ↑l * (2 * ↑j + 1 - 2 * ↑l);
+                        have n₀ := 2 * ↑j * ↑j - ↑j + 1 - n₁ - n₂;
+                        if m + i = l + 1 then (if i = 0 then n₀ else if i = 1 then n₁ else n₂) * ↑(F j l) else 0) ∧
+          ∀ (k : ℕ),
+            8 ≤ k →
+              Even k →
+                ∃ (f : ℕ → ℕ),
+                  (∀ (n : ℕ),
+                      IsGreatest
+                        {m : ℕ |
+                          ∃ (E : Finset (Finset (Fin n))),
+                            (∀ e ∈ E, #e = 3) ∧ (∀ S ⊆ E, #S = k → k + 3 ≤ #(S.biUnion id)) ∧ #E = m}
+                        (f n)) ∧
+                    have D := ∑ j ∈ Icc 1 (k / 4), F j 1;
+                    have L := if ¬3 ∣ k then 3 / 16 else if k % 12 = 6 then 2 / 11 else (2 * ↑D + 1) / (12 * ↑D + 4);
+                    Tendsto (fun (n : ℕ) => ↑(f n) / ↑n ^ 2) atTop (𝓝 L) ∧
+                      ∀ (ε : ℝ), 0 < ε → ∃ (N : ℕ), 1 ≤ N ∧ ∀ n ≥ N, |↑(f n) / ↑n ^ 2 - L| < ε
+'BES.theorem11Standalone' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem11Paper : ∃! F : ℕ → ℕ → ℕ,
+  Rec.Recurrence41 F ∧
+    ∀ (k : ℕ),
+      8 ≤ k →
+        Even k →
+          ∃ (f : ℕ → ℕ),
+            (∀ (n : ℕ),
+                IsGreatest
+                  {m : ℕ |
+                    ∃ (E : Finset (Finset (Fin n))),
+                      (∀ e ∈ E, #e = 3) ∧ (∀ S ⊆ E, #S = k → k + 3 ≤ #(S.biUnion id)) ∧ #E = m}
+                  (f n)) ∧
+              Tendsto (fun (n : ℕ) => ↑(f n) / ↑n ^ 2) atTop
+                (𝓝
+                  (if ¬3 ∣ k then 3 / 16
+                  else
+                    if k % 12 = 6 then 2 / 11
+                    else
+                      have z := ∑ j ∈ range (k / 4), F (j + 1) 1;
+                      (2 * ↑z + 1) / (12 * ↑z + 4)))
+'BES.theorem11Paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem11Raw : ∀ (k : ℕ),
+  8 ≤ k →
+    Even k →
+      Tendsto (fun (n : ℕ) => ↑(paperMax n k) / ↑n ^ 2) atTop
+        (𝓝
+          (if ¬3 ∣ k then 3 / 16
+          else
+            if k % 12 = 6 then 2 / 11
+            else
+              have z := ∑ j ∈ range (k / 4), Rec.f (j + 1) 1;
+              (2 * ↑z + 1) / (12 * ↑z + 4)))
+'BES.theorem11Raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem11Explicit : ∀ (k : ℕ),
+  8 ≤ k →
+    Even k →
+      Tendsto (fun (n : ℕ) => ↑(extremum n (Avoid k)) / ↑n ^ 2) atTop
+        (𝓝 (if ¬3 ∣ k then 3 / 16 else if k % 12 = 6 then 2 / 11 else (2 * ↑(D k) + 1) / (12 * ↑(D k) + 4)))
+'BES.theorem11Explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem11 : ∀ (k : ℕ), 8 ≤ k → Even k → Tendsto (density k) atTop (𝓝 (answer k))
+'BES.theorem11' depends on axioms: [propext, Classical.choice, Quot.sound]
+statementVerified : Theorem11
+'BES.statementVerified' depends on axioms: [propext, Classical.choice, Quot.sound]
+lower11 : ∀ (k : ℕ), 8 ≤ k → Even k → ∀ b < answer k, ∀ᶠ (n : ℕ) in atTop, b < density k n
+'BES.lower11' depends on axioms: [propext, Classical.choice, Quot.sound]
+upper11 : ∀ (k : ℕ), 8 ≤ k → Even k → ∀ b > answer k, ∀ᶠ (n : ℕ) in atTop, density k n < b
+'BES.upper11' depends on axioms: [propext, Classical.choice, Quot.sound]
+squeeze11 : ∀ (k : ℕ), 8 ≤ k → Even k → Tendsto (density k) atTop (𝓝 (answer k))
+'BES.squeeze11' depends on axioms: [propext, Classical.choice, Quot.sound]
+both11 : ∀ (k : ℕ),
+  8 ≤ k → Even k → Tendsto (density k) atTop (𝓝 (answer k)) ∧ Tendsto (admDensity k) atTop (𝓝 (answer k))
+'BES.both11' depends on axioms: [propext, Classical.choice, Quot.sound]
+value11 : ∀ (k : ℕ), 8 ≤ k → Even k → piBES k = answer k
+'BES.value11' depends on axioms: [propext, Classical.choice, Quot.sound]
+branches11 : ∀ (k : ℕ),
+  8 ≤ k →
+    Even k →
+      (¬3 ∣ k ∨ k % 12 = 6 ∨ 12 ∣ k) ∧
+        (¬3 ∣ k → piBES k = 3 / 16) ∧
+          (k % 12 = 6 → piBES k = 2 / 11) ∧ (12 ∣ k → piBES k = (2 * ↑(D k) + 1) / (12 * ↑(D k) + 4))
+'BES.branches11' depends on axioms: [propext, Classical.choice, Quot.sound]
+greatest : ∀ (n k : ℕ),
+  1 ≤ k →
+    IsGreatest
+      {m : ℕ |
+        ∃ (E : Finset (Finset (Fin n))), (∀ e ∈ E, #e = 3) ∧ (∀ S ⊆ E, #S = k → k + 3 ≤ #(S.biUnion id)) ∧ #E = m}
+      (paperMax n k)
+'BES.greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+paperMax_eq : ∀ (n k : ℕ), paperMax n k = extremum n (Avoid k)
+'BES.paperMax_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@atTwelve : ∀ {m : ℕ}, 1 ≤ m → piBES (12 * m) = (2 * ↑(D (12 * m)) + 1) / (12 * ↑(D (12 * m)) + 4)
+'BES.atTwelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+sumD : ∀ (k : ℕ), D k = ∑ j ∈ range (k / 4), Rec.f (j + 1) 1
+'BES.sumD' depends on axioms: [propext, Classical.choice, Quot.sound]
+tableD : D 12 = 15 ∧ D 24 = 41715 ∧ D 36 = 1378151859 ∧ D 48 = 186535104413523
+'BES.tableD' depends on axioms: [propext]
+tablePi : piBES 12 = 31 / 184 ∧
+  piBES 24 = 83431 / 500584 ∧ piBES 36 = 2756303719 / 16537822312 ∧ piBES 48 = 373070208827047 / 2238421252962280
+'BES.tablePi' depends on axioms: [propext, Classical.choice, Quot.sound]
+@strictTwelve : ∀ {a b : ℕ}, 1 ≤ a → a < b → piBES (12 * b) < piBES (12 * a)
+'BES.strictTwelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+@error12 : ∀ {m : ℕ}, 1 ≤ m → piBES (12 * m) - 1 / 6 = 1 / (36 * ↑(D (12 * m)) + 12)
+'BES.error12' depends on axioms: [propext, Classical.choice, Quot.sound]
+@corollary12Rate : ∀ {m : ℕ},
+  1 ≤ m →
+    ∃ (R : ℝ), |R| ≤ 15 * ↑(12 * m) ∧ piBES (12 * m) - 1 / 6 = Real.exp (-(↑(12 * m) / 4 * Real.log ↑(12 * m)) + R)
+'BES.corollary12Rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+multiplesLimit : Tendsto (fun (m : ℕ) => piBES (12 * m)) atTop (𝓝 (1 / 6))
+'BES.multiplesLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+corollary12 : ∀ (x : ℝ),
+  (∃ (f : ℕ → ℕ), StrictMono f ∧ (∀ (i : ℕ), Even (f i)) ∧ Tendsto (fun (i : ℕ) => piBES (f i)) atTop (𝓝 x)) ↔
+    x = 1 / 6 ∨ x = 2 / 11 ∨ x = 3 / 16
+'BES.corollary12' depends on axioms: [propext, Classical.choice, Quot.sound]
+piTwo : piBES 2 = 1 / 6
+'BES.piTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+piFour : piBES 4 = 7 / 36
+'BES.piFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+piSix : piBES 6 = 61 / 330
+'BES.piSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+allEven : ∀ (k : ℕ),
+  2 ≤ k →
+    Even k →
+      Tendsto (density k) atTop
+        (𝓝 (if k = 2 then 1 / 6 else if k = 4 then 7 / 36 else if k = 6 then 61 / 330 else answer k))
+'BES.allEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+@theorem21 : ∀ {k : ℕ},
+  2 ≤ k →
+    Tendsto (density k) atTop (𝓝 (piBES k)) ∧
+      piBES k = limsup (admDensity k) atTop ∧ Tendsto (admDensity k) atTop (𝓝 (piBES k))
+'BES.theorem21' depends on axioms: [propext, Classical.choice, Quot.sound]
+@theorem22 : ∀ {k : ℕ},
+  2 ≤ k → ∀ {F : Seeds.System}, Adm k F → Finset.Nonempty F → ↑(#F) / (2 * ↑(#(pairs F (k / 2)))) ≤ piBES k
+'BES.theorem22' depends on axioms: [propext, Classical.choice, Quot.sound]
+@theorem22Any : ∀ {k : ℕ} {α : Type} [inst : DecidableEq α] {F : Fam α},
+  2 ≤ k → Adm k F → Finset.Nonempty F → ↑(#F) / (2 * ↑(#(pairs F (k / 2)))) ≤ piBES k
+'BES.theorem22Any' depends on axioms: [propext, Classical.choice, Quot.sound]
+@packAdmissibleAny : ∀ {k : ℕ} {α : Type} [inst : DecidableEq α] {F : Fam α},
+  2 ≤ k → Adm k F → Finset.Nonempty F → Construct.Dense k (↑(#F) / (2 * ↑(#(pairs F (k / 2)))))
+'BES.packAdmissibleAny' depends on axioms: [propext, Classical.choice, Quot.sound]
+@pairsIffConfig : ∀ {k m : ℕ} {α : Type} [inst : DecidableEq α] {F : Fam α} {p : Finset α},
+  Adm k F → m ≤ k → (p ∈ pairs F m ↔ #p = 2 ∧ ∃ S ⊆ F, Finset.Nonempty S ∧ #S ≤ m ∧ #(V S ∪ p) ≤ #S + 2)
+'BES.pairsIffConfig' depends on axioms: [propext, Classical.choice, Quot.sound]
+@girthIff : ∀ {k : ℕ} {α : Type} [inst : DecidableEq α] {F J : Fam α},
+  Adm k F → (pairs F (k / 2) ⊆ J ↔ ∀ S ⊆ F, Finset.Nonempty S → #S ≤ k / 2 → #(V S) ≤ #S + 2 → powersetCard 2 (V S) ⊆ J)
+'BES.girthIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@supportHalf : ∀ {k : ℕ} {α : Type} [inst : DecidableEq α] {F : Fam α},
+  2 ≤ k → Adm k F → Block.shadow F ⊆ pairs F (k / 2)
+'BES.supportHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+@supportingPack : ∀ {k : ℕ} {α : Type} [inst : DecidableEq α] {F J : Fam α},
+  2 ≤ k →
+    Adm k F →
+      Finset.Nonempty F →
+        (∀ S ⊆ F, Finset.Nonempty S → #S ≤ k / 2 → #(V S) ≤ #S + 2 → powersetCard 2 (V S) ⊆ J) →
+          ↑(#F) / (2 * ↑(#J)) ≤ liminf (density k) atTop
+'BES.supportingPack' depends on axioms: [propext, Classical.choice, Quot.sound]
+@theorem31 : ∀ {k : ℕ}, 4 ≤ k → (¬3 ∣ k → 3 / 16 ≤ piBES k) ∧ (¬4 ∣ k → 2 / 11 ≤ piBES k)
+'BES.theorem31' depends on axioms: [propext, Classical.choice, Quot.sound]
+@lemma32Any : ∀ {k d β : ℕ} {α : Type} [inst : DecidableEq α] {X : Finset α} {E J : Fam α},
+  2 ≤ k →
+    2 ≤ β →
+      PaperSeed k d β X E J →
+        ∀ {ε : ℝ},
+          0 < ε →
+            ∃ (Y : Finset ℕ) (F : Seeds.System) (P : Seeds.System),
+              PaperSeed k d (2 * β + 1) Y F P ∧ ↑(#E) / ↑(#J) - ε ≤ ↑(#F) / ↑(#P)
+'BES.lemma32Any' depends on axioms: [propext, Classical.choice, Quot.sound]
+@theorem41 : ∀ {k : ℕ}, 4 ≤ k → Even k → 1 / 6 + 1 / (36 * ↑(Rec.Nr (depth k)) + 12) ≤ piBES k
+'BES.theorem41' depends on axioms: [propext, Classical.choice, Quot.sound]
+@exact41 : ∀ {k : ℕ}, 4 ≤ k → Even k → 1 / 6 + 1 / (36 * ↑(Rec.cumulative (depth k)) + 12) ≤ piBES k
+'BES.exact41' depends on axioms: [propext, Classical.choice, Quot.sound]
+@pi51 : ∀ {k : ℕ}, 8 ≤ k → Even k → piBES k ≤ 3 / 16
+'BES.pi51' depends on axioms: [propext, Classical.choice, Quot.sound]
+@theorem62 : ∀ {m : ℕ}, 2 ≤ m → piBES (6 * m) ≤ 2 / 11
+'BES.theorem62' depends on axioms: [propext, Classical.choice, Quot.sound]
+@pi91 : ∀ {m d : ℕ} {c r l : ℝ}, Nine.Params d m c r l → Nine.Input ℕ d m c r l → piBES (d * m) ≤ 1 / (2 * c)
+'BES.pi91' depends on axioms: [propext, Classical.choice, Quot.sound]
+@theorem93 : ∀ {m : ℕ}, 1 ≤ m → piBES (6 * m) ≤ piBES 6 ∧ piBES 6 = 61 / 330 ∧ 61 / 330 < 3 / 16
+'BES.theorem93' depends on axioms: [propext, Classical.choice, Quot.sound]
+@pi94 : ∀ {m : ℕ} {c : ℝ}, 2 ≤ m → 0 < c → c ≤ 3 → Nine.LightInput ℕ m c → piBES (12 * m) ≤ 1 / (2 * c)
+'BES.pi94' depends on axioms: [propext, Classical.choice, Quot.sound]
+Construct.profitable : ∀ (k d : ℕ), Construct.Profitable k d
+'BES.Construct.profitable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Construct.profitableCopies : ∀ {k d β : ℕ} {F P : Seeds.System} {δ : ℝ},
+  Seeds.Valid k d β F P →
+    0 < δ →
+      ∃ (I : Finset ℕ) (E : ℕ → Seeds.System) (L : ℕ → Seeds.System),
+        (∀ i ∈ I, Seeds.Valid k d β (E i) (L i)) ∧
+          (∀ i ∈ I, #(E i) = #F) ∧
+            (∀ i ∈ I, #(L i) = #P) ∧
+              ↑(#(I.biUnion (Construct.unpaid E L))) + δ * ↑(#(Construct.failures k E L I)) < δ * ↑(#I) ∧
+                (Adm k F → ∀ i ∈ I, Adm k (E i))
+'BES.Construct.profitableCopies' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Construct.lemma32 : ∀ {k : ℕ}, 2 ≤ k → ∀ (d : ℕ), Seeds.Lift k d
+'BES.Construct.lemma32' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Construct.liftHalf : ∀ {k : ℕ} {F P : Seeds.System},
+  2 ≤ k →
+    Adm k F →
+      Seeds.Valid k 1 (k / 2) F P →
+        ∀ {ε : ℝ},
+          0 < ε →
+            ∃ (G : Seeds.System) (Q : Seeds.System),
+              Adm k G ∧ Seeds.Valid k 1 k G Q ∧ Seeds.ratio F P - ε ≤ Seeds.ratio G Q
+'BES.Construct.liftHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Greedy.matching : ∀ {c a₀ b₀ : ℝ} (r k j : ℕ),
+  1 ≤ j →
+    0 < c →
+      c < a₀ →
+        a₀ < b₀ →
+          b₀ < Greedy.target j →
+            ∃ (N : ℕ),
+              ∀ n ≥ N,
+                ∀ {α : Type} [inst : DecidableEq α] [inst_1 : Fintype α] {H : Greedy.Board α r k j} {g : ℕ} {h : ℕ → ℕ},
+                  H.Regular n g h →
+                    a₀ * ↑n ^ 2 * Greedy.base n r ≤ ↑(Fintype.card α) * b₀ →
+                      ∃ (S : Finset α), H.Indep S ∧ H.Wide S ∧ c * ↑n ^ 2 < ↑(#S)
+'BES.Greedy.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Construct.packCovered : ∀ {k : ℕ} {F P : Seeds.System},
+  2 ≤ k → Adm k F → Seeds.Valid k 1 k F P → Construct.Dense k (Seeds.ratio F P / 2)
+'BES.Construct.packCovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Construct.packAdmissible : ∀ {k : ℕ} {F : Seeds.System},
+  2 ≤ k → Adm k F → Finset.Nonempty F → Construct.Dense k (↑(#F) / (2 * ↑(#(pairs F (k / 2)))))
+'BES.Construct.packAdmissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Construct.packAll : ∀ {k : ℕ}, 2 ≤ k → Construct.PackAll k
+'BES.Construct.packAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Construct.packing : ∀ {k : ℕ}, 2 ≤ k → Packing k
+'BES.Construct.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Construct.reduction : ∀ {k : ℕ}, 2 ≤ k → Reduction k
+'BES.Construct.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Construct.direct : Theorem11
+'BES.Construct.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Construct.mainInputs : Assembly.Inputs
+'BES.Construct.mainInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Construct.throughAssembly : Theorem11
+'BES.Construct.throughAssembly' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Construct.finiteAvoid : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α} {k : ℕ},
+  8 ≤ k → Even k → Avoid k G → ↑(#G) ≤ answer k * ↑(#(V G)) ^ 2 + ↑k * ↑(#(V G))
+'BES.Construct.finiteAvoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Construct.envelope : ∀ {k n : ℕ}, 8 ≤ k → Even k → 1 ≤ n → density k n ≤ answer k + ↑k / ↑n
+'BES.Construct.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Construct.limitBoth : ∀ {k : ℕ},
+  2 ≤ k →
+    Tendsto (density k) atTop (𝓝 (Construct.limitValue k)) ∧ Tendsto (admDensity k) atTop (𝓝 (Construct.limitValue k))
+'BES.Construct.limitBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Construct.upper : ∀ {k : ℕ}, 8 ≤ k → Even k → limsup (density k) atTop ≤ answer k
+'BES.Construct.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Construct.greedyEnds : ∀ (k : ℕ), ∃! I : Tree.Shape, Construct.Built k I ∧ Construct.requests k I = ∅
+'BES.Construct.greedyEnds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Construct.orderIndependent : ∀ {I : Tree.Shape} {k : ℕ},
+  Construct.Built k I → Construct.requests k I = ∅ → I = Construct.full (depth k)
+'BES.Construct.orderIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Construct.algorithm41 : ∀ {k : ℕ},
+  4 ≤ k →
+    Even k →
+      have r := depth k;
+      have I := Construct.full r;
+      Construct.Built k I ∧
+        Construct.requests k I = ∅ ∧
+          Adm k (Construct.sys I) ∧
+            #I = Rec.cumulative r ∧
+              #I ≤ Rec.Nr r ∧
+                #(Construct.sys I) = 2 * #I + 1 ∧
+                  #(V (Construct.sys I)) = 2 * #I + 3 ∧
+                    #(Tree.taken I) = 6 * #I + 2 ∧ pairs (Construct.sys I) (k / 2) = Tree.taken I
+'BES.Construct.algorithm41' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Construct.countIdeals : ∀ {j n : ℕ}, 1 ≤ j → j ≤ n → ∀ (l : ℕ), #(Construct.ideals n j l) = Rec.f j l
+'BES.Construct.countIdeals' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Construct.lemma42Nodes : ∀ {p : Tree.Node} {n : ℕ},
+  p ∈ Construct.full n →
+    3 ≤ #(Construct.ancestors (Construct.full n) p) →
+      have j := #(Construct.ancestors (Construct.full n) p);
+      ↑(#(Construct.below (Construct.full n) p)) / ↑(#(Construct.full n)) ≤
+          max (1 / ↑(Rec.f j 1)) (↑(M j) / ↑(Rec.f (j + 1) 1)) ∧
+        max (1 / ↑(Rec.f j 1)) (↑(M j) / ↑(Rec.f (j + 1) 1)) ≤ if j = 3 then 4 / 31 else 29 / 1904
+'BES.Construct.lemma42Nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree.exactRec : ∀ (B : Tree.Shape) (j l : ℕ),
+  (l + 1) * Tree.N B (j + 1) (l + 1) =
+    n0 j l * Tree.N B j l + n1 j (l + 1) * Tree.N B j (l + 1) + n2 (l + 2) * Tree.N B j (l + 2)
+'BES.Tree.exactRec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Tree.countF : ∀ {j : ℕ}, 1 ≤ j → ∀ (l : ℕ), Tree.N ∅ j l = Rec.f j l
+'BES.Tree.countF' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Tree.lemma42 : ∀ {B : Tree.Shape} {n : ℕ},
+  B ∈ Tree.forest n →
+    3 ≤ #B →
+      ↑(#(Tree.descendants B n)) / ↑(Rec.cumulative n) ≤ max (1 / ↑(Rec.f (#B) 1)) (↑(M #B) / ↑(Rec.f (#B + 1) 1)) ∧
+        max (1 / ↑(Rec.f (#B) 1)) (↑(M #B) / ↑(Rec.f (#B + 1) 1)) ≤ if #B = 3 then 4 / 31 else 29 / 1904
+'BES.Tree.lemma42' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Rec.exactIncoming : ∀ {m j : ℕ}, 1 ≤ j → 1 ≤ m → m * Rec.f (j + 1) m = incoming j (rows j) m
+'BES.Rec.exactIncoming' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Rec.divisible : ∀ {m j : ℕ}, 1 ≤ j → 1 ≤ m → m ∣ incoming j (rows j) m
+'BES.Rec.divisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Rec.allSteps : ∀ {j : ℕ}, 1 ≤ j → checkStep j = true
+'BES.Rec.allSteps' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rec.existsUnique : ∃! F : ℕ → ℕ → ℕ, Rec.Recurrence41 F
+'BES.Rec.existsUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Rec.Wstep : ∀ {j : ℕ}, 1 ≤ j → Rec.W (j + 1) ≤ 8 * ↑j * Rec.W j
+'BES.Rec.Wstep' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Rec.Wbounds : ∀ {j : ℕ}, 1 ≤ j → ↑(Rec.f j 1) ≤ ↑j * Rec.W j ∧ ↑j * Rec.W j ≤ 8 ^ (j - 1) * ↑j.factorial
+'BES.Rec.Wbounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+firstNine : column 9 = [1, 2, 12, 124, 1904, 39672, 1056688, 34522640, 1342530816]
+'BES.firstNine' depends on axioms: [propext]
+@Growth.paper51 : ∀ {α : Type} [inst : DecidableEq α] {k : ℕ} {G : Fam α},
+  Adm k G → 8 ≤ k → Even k → 3 * #(pairs G (k / 2)) ≥ 8 * #G + #(pairs G (k / 2) \ pairs G 2)
+'BES.Growth.paper51' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Incidence.lemma52_paper : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α} {k : ℕ},
+  Adm k G →
+    2 ≤ k →
+      ∀ (choose : Fam α → Finset α → Finset α → Prop),
+        (SimpleGraph.induce (Incidence.vertices G) (Incidence.selectedGraph G choose)).IsAcyclic
+'BES.Incidence.lemma52_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Reserve.lemma53 : ∀ {α : Type} [inst : DecidableEq α] {G B D E F X Y : Fam α} {p : Finset α} {k : ℕ},
+  Adm k G →
+    8 ≤ k →
+      Reserve.Link G B D X Y p →
+        (Incidence.allPairs G).Reachable (Sum.inl B) (Sum.inl E) →
+          E ≠ B →
+            E ≠ D →
+              Reserve.Initial G (X ∪ Y) F →
+                ∃ (W : Fam α) (q : Finset α),
+                  Reserve.Attached G (X ∪ Y) F W q ∧ (q ∈ Block.shadow (X ∪ Y) ∨ q = p ∧ #X = 2 ∧ p ∉ Block.shadow G)
+'BES.Reserve.lemma53' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chains.lemma54 : ∀ {α : Type} [inst : DecidableEq α] {G S : Fam α} {k : ℕ} {p : Finset α} {xs : Chains.History α}
+  {x : Finset α} {J : Fam α}, Adm k G → Chains.Trail G xs S x p J → Chains.total xs ≤ k → Chains.Result k G xs S x p J
+'BES.Chains.lemma54' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TypeA.paper55 : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α} {k : ℕ},
+  Adm k G →
+    8 ≤ k →
+      ∀ (I : Finset (Fam α)),
+        (∀ F ∈ I, TypeA.Qualifies G F) → TypeA.Forest I TypeA.gaps ∧ #I + #(Block.shadow G) ≤ (#(V G)).choose 2
+'BES.TypeA.paper55' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Growth.paper56 : ∀ {α : Type} [inst : DecidableEq α] {k : ℕ} {G B D X Y : Fam α} {p : Finset α},
+  Adm k G →
+    8 ≤ k →
+      Even k →
+        ∀ {E : Fam α},
+          Reserve.Link G B D X Y p →
+            (Incidence.allPairs G).Reachable (Sum.inl B) (Sum.inl E) →
+              E ≠ B →
+                E ≠ D →
+                  (#X = 2 ∨ ∃ q ∈ TypeA.gaps (X ∪ Y), q ∈ Block.shadow G) →
+                    ∃ (F : Fam α) (M : Fam α) (R : Finset (Fam α)), Growth.Ready G (X ∪ Y) F M R k
+'BES.Growth.paper56' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Growth.paper57 : ∀ {α : Type} [inst : DecidableEq α] {k : ℕ} {G : Fam α},
+  Adm k G →
+    Even k →
+      ∀ (I : Finset (Fam α)) (F M : Fam α → Fam α) (W : Fam α → Finset (Fam α)),
+        (∀ K ∈ I, Growth.Kernel G K) →
+          (∀ K ∈ I, Growth.Ready G K (F K) (M K) (W K) k) → TypeA.Forest I M ∧ #I + #(Block.near G) ≤ (#(V G)).choose 2
+'BES.Growth.paper57' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Six.theorem61 : ∀ {α : Type} [inst : DecidableEq α] {k : ℕ} {G : Fam α},
+  Adm k G →
+    12 ≤ k → 6 ∣ k → Six.NoSix G → 11 * #G ≤ 4 * #(pairs G 2) + #(pairs G 3 \ pairs G 2) + #(pairs G 4 \ pairs G 2)
+'BES.Six.theorem61' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Six.precise61 : ∀ {α : Type} [inst : DecidableEq α] {k : ℕ} {G : Fam α},
+  Adm k G →
+    12 ≤ k →
+      6 ∣ k → Six.NoSix G → ∃ (M : Fam α), (∀ p ∈ M, Six.Nested G p) ∧ 11 * #G ≤ 3 * #(Block.near G) + #(pairs G 3) + #M
+'BES.Six.precise61' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Six.theorem62 : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {m : ℕ},
+  Adm (6 * m) H → 2 ≤ m → 11 * #H ≤ 4 * (#(V H)).choose 2
+'BES.Six.theorem62' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Seven.real71 : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α},
+  Seven.Clean G →
+    ∀ {w : Fam α → Finset α → ℝ},
+      Seven.FairReal G w →
+        (∀ (p : Finset α), 0 ≤ Seven.realScore G w p ∧ Seven.realScore G w p ≤ 31) ∧
+          (∀ (p : Finset α),
+              Seven.realScore G w p ≠ 0 → Witness G p 1 ∨ Witness G p 2 ∨ Witness G p 3 ∨ Witness G p 5) ∧
+            92 * ↑(#G) ≤ ∑ p ∈ Six.allP G, Seven.realScore G w p
+'BES.Seven.real71' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Eight.theorem81 : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α}, Adm 12 G → 92 * #G ≤ 31 * (#(V G)).choose 2
+'BES.Eight.theorem81' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Eight.precise81 : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α},
+  Adm 12 G →
+    ∃ (w : Finset α → ℝ),
+      (∀ (p : Finset α), 0 ≤ w p ∧ w p ≤ 1) ∧
+        (∀ (p : Finset α), w p ≠ 0 → p ∈ pairs G 6) ∧
+          (∀ (p : Finset α),
+              ¬Witness G p 1 → ¬Witness G p 2 → ¬Witness G p 3 → ¬Witness G p 4 → ¬Witness G p 6 → w p ≤ 2 / 31) ∧
+            92 * ↑(#G) / 31 ≤ ∑ p ∈ powersetCard 2 (V G), w p
+'BES.Eight.precise81' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Block.lemma82 : ∀ {α : Type} [inst : DecidableEq α] {G C : Fam α},
+  Adm 12 G → C ⊆ G → Tight C → (#C = 4 → #(Block.U C) ≤ 4) ∧ (#C = 6 → #(Block.U C) ≤ 12)
+'BES.Block.lemma82' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.theorem91 : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {c r l : ℝ},
+  Nine.Params d m c r l → Nine.Input α d m c r l → Adm (d * m) H → c * ↑(#H) ≤ ↑(#(pairs H (d * m)))
+'BES.Nine.theorem91' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.claim92 : ∀ {α : Type} [inst : DecidableEq α] {B H R : Fam α} {d k : ℕ},
+  External.Outside k d H B R →
+    ∀ (P : Fam α) (W : Finset α → Fam α),
+      (∀ p ∈ P, External.OnPair B R p (W p)) →
+        (∀ p ∈ P, #(W p) < d) →
+          (∀ p ∈ P, V (W p) ∩ V B = p ∧ #(V (W p) \ V B) = #(W p)) ∧
+            (∀ p ∈ P, ∀ q ∈ P, p ≠ q → #(W p) + #(W q) ≤ d → Disjoint (W p) (W q)) ∧ ∀ Q ⊆ P, ∑ p ∈ Q, #(W p) ≠ d
+'BES.Nine.claim92' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.finite94 : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {m : ℕ} {c : ℝ},
+  2 ≤ m → 0 < c → c ≤ 3 → Nine.LightInput α m c → Adm (12 * m) H → c * ↑(#H) ≤ ↑(#(pairs H (12 * m)))
+'BES.Nine.finite94' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.remaining : ∀ {m : ℕ}, 2 ≤ m → Nine.Remaining m
+'BES.Nine.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ten.lemma101 : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {m : ℕ},
+  2 ≤ m →
+    Ten.Ordinary m L →
+      (∀ S ⊆ L, Tight S → #S ≠ 4 ∧ #S ≠ 6) → ∃ (w : Finset α → ℝ), Nine.Weights (6 * m) L (Ten.Model.coeff m) w
+'BES.Ten.lemma101' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ten.lemma111 : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α} {m : ℕ},
+  2 ≤ m →
+    Nine.Residual 12 m G →
+      ∃ (w : Finset α → ℝ),
+        Nine.Weights (12 * m) G (Ten.Model.coeff m) w ∧ Nine.Thin G w ∧ ∀ (p : Finset α), w p ≠ 0 → p ∈ pairs G (6 * m)
+'BES.Ten.lemma111' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Ten.eqNine : ∀ {α : Type} [inst : DecidableEq α] {G M L : Fam α} {m : ℕ} {C E : Finset (Fam α)},
+  2 ≤ m →
+    Nine.Residual 12 m G →
+      Eight.Frame G M L C E →
+        Nine.Weights (6 * m) L (Ten.Model.coeff m) (Ten.localWeight m L C E) ∧
+          ∃ (w : Finset α → ℝ),
+            Nine.Weights (12 * m) G (Ten.Model.coeff m) w ∧
+              Nine.Thin G w ∧
+                (∀ (p : Finset α), w p ≠ 0 → p ∈ pairs G (6 * m)) ∧
+                  ∀ (p : Finset α), w p = if Eight.inside C p ∨ Eight.inside E p then 1 else Ten.localWeight m L C E p
+'BES.Ten.eqNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.naiveFails : Adm 8 Obstruction.left ∧
+  Adm 8 Obstruction.right ∧
+    #Obstruction.left = 5 ∧
+      #Obstruction.right = 5 ∧
+        Disjoint Obstruction.left Obstruction.right ∧
+          #(V Obstruction.left ∩ V Obstruction.right) = 2 ∧
+            Disjoint (pairs Obstruction.left 4) (pairs Obstruction.right 4) ∧
+              Obstruction.common ∈ pairs Obstruction.left 5 ∧
+                Obstruction.common ∈ pairs Obstruction.right 1 ∧
+                  Obstruction.eight ⊆ Obstruction.left ∪ Obstruction.right ∧
+                    #Obstruction.eight = 8 ∧
+                      #(V Obstruction.eight) = 10 ∧ ¬Avoid 8 (Obstruction.left ∪ Obstruction.right)
+'BES.Obstruction.naiveFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.admBound : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α} {k : ℕ},
+  8 ≤ k → Even k → Adm k G → ↑(#G) ≤ answer k * ↑(#(V G)) ^ 2
+'BES.Revision.admBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Revision.revisedUpper : ∀ (k : ℕ), 8 ≤ k → Even k → ∀ b > answer k, ∀ᶠ (n : ℕ) in atTop, density k n < b
+'BES.Revision.revisedUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Revision.revisedLimit : ∀ (k : ℕ), 8 ≤ k → Even k → Tendsto (density k) atTop (𝓝 (answer k))
+'BES.Revision.revisedLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Revision.alternateStandalone : ∃! v : ℕ → ℤ × ℤ,
+  (v 0 = (1, 0) ∧
+      ∀ (j : ℕ),
+        1 ≤ j →
+          have a := fun (t : ℕ) =>
+            have i := j - (t + 1);
+            (-1) ^ t * (v i).1 * ↑((2 * i * i + 1 - i).choose (t + 1));
+          v j = (∑ t ∈ range j, a t, ∑ t ∈ range j, (↑t + 1) * a t)) ∧
+    ∀ (k : ℕ),
+      8 ≤ k →
+        Even k →
+          ∃ (f : ℕ → ℕ),
+            (∀ (n : ℕ),
+                IsGreatest
+                  {m : ℕ |
+                    ∃ (E : Finset (Finset (Fin n))),
+                      (∀ e ∈ E, #e = 3) ∧ (∀ S ⊆ E, #S = k → k + 3 ≤ #(S.biUnion id)) ∧ #E = m}
+                  (f n)) ∧
+              have z := ∑ j ∈ range (k / 4), (v (j + 1)).2;
+              have L := if ¬3 ∣ k then 3 / 16 else if k % 12 = 6 then 2 / 11 else (2 * ↑z + 1) / (12 * ↑z + 4);
+              Tendsto (fun (n : ℕ) => ↑(f n) / ↑n ^ 2) atTop (𝓝 L) ∧
+                ∀ (ε : ℝ), 0 < ε → ∃ (N : ℕ), 1 ≤ N ∧ ∀ n ≥ N, |↑(f n) / ↑n ^ 2 - L| < ε
+'BES.Revision.alternateStandalone' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Blocks.conditionOfOrdinary : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α} {m : ℕ},
+  Ten.Ordinary m G → 2 ≤ m → Revision.Blocks.Condition m G
+'BES.Revision.Blocks.conditionOfOrdinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Blocks.exclude : ∀ {α : Type} [inst : DecidableEq α] {G X Y : Fam α} {m : ℕ},
+  Revision.Blocks.Condition m G → 2 ≤ m → Ten.Span G X 24 → Ten.Span G Y 36 → X ⊆ Y → False
+'BES.Revision.Blocks.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Blocks.fiveAtEach : ∀ {α : Type} [inst : DecidableEq α] {G A L : Fam α} {i m b : ℕ},
+  Adm (12 * m) G →
+    2 ≤ m →
+      Seven.Box G A b →
+        b ≤ 6 →
+          L ⊆ G →
+            Disjoint A L →
+              ∀ (P : Fam α),
+                (∀ p ∈ P, p ∈ Six.allP A ∧ Revision.Blocks.both L p) →
+                  ∀ (S : Fam α),
+                    Ten.Span G S i →
+                      A ⊆ S →
+                        (∀ p ∈ P, ∀ (T : Fam α) (j : ℕ), Seven.Box L T j → j ≤ 7 → p ∈ Six.allP T → Disjoint S T) →
+                          ∃ (X : Fam α),
+                            S ⊆ X ∧
+                              Ten.Span G X (i + 5 * #P) ∧
+                                ∀ q ∈ Six.allP A,
+                                  q ∉ P →
+                                    ∀ (T : Fam α) (j : ℕ),
+                                      Seven.Box L T j → j ≤ 7 → q ∈ Six.allP T → Disjoint S T → Disjoint X T
+'BES.Revision.Blocks.fiveAtEach' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Blocks.limit57 : ∀ {α : Type} [inst : DecidableEq α] {G S A L : Fam α} {i n m b : ℕ},
+  Revision.Blocks.Condition m G →
+    2 ≤ m →
+      Seven.Box G A b →
+        b ≤ 6 →
+          L ⊆ G →
+            Ten.Span G S i →
+              A ⊆ S → Disjoint S L → i + 5 * n = 24 → Eight.cnt (Six.allP A) (Revision.Blocks.both L) ≤ n + 1
+'BES.Revision.Blocks.limit57' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Blocks.fourBlock : ∀ {α : Type} [inst : DecidableEq α] {G A M L : Fam α} {m : ℕ} {C E : Finset (Fam α)},
+  Revision.Blocks.Condition m G →
+    2 ≤ m → Eight.Frame G M L C E → A ∈ C → Eight.cnt (Six.allP A) (Revision.Blocks.both L) ≤ 5
+'BES.Revision.Blocks.fourBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Blocks.sixBlock : ∀ {α : Type} [inst : DecidableEq α] {G B M L : Fam α} {m : ℕ} {C E : Finset (Fam α)},
+  Revision.Blocks.Condition m G →
+    2 ≤ m → Eight.Frame G M L C E → B ∈ E → 2 ≤ #(Eight.meet B C) → Eight.cnt (Six.allP B) (Revision.Blocks.both L) ≤ 3
+'BES.Revision.Blocks.sixBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Blocks.threeContacts : ∀ {α : Type} [inst : DecidableEq α] {G A M L : Fam α} {p q r : Finset α} {m : ℕ}
+  {C E : Finset (Fam α)},
+  Revision.Blocks.Condition m G →
+    2 ≤ m →
+      Eight.Frame G M L C E →
+        A ∈ C →
+          3 ≤ Eight.cnt (Six.allP A) (Eight.inside E) →
+            p ∈ Six.allP A →
+              Ten.rich C E p → q ∈ Six.allP A → Witness L q 5 → r ∈ Six.allP A → Witness L r 1 → q ≠ r → False
+'BES.Revision.Blocks.threeContacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Revision.Boundary.singleContact : 2 * (28 + max 31 (4 * 10)) + 31 ≤ 2 * 97 ∧
+  150 + max 150 (4 * 50) + 75 ≤ 450 ∧ 1 + max 1 (4 / 3) ≤ 5 / 2
+'BES.Revision.Boundary.singleContact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Revision.Boundary.firstRows : 26 + 31 + 4 * 10 = 97 ∧ 15 + 13 * 4 + 30 = 97
+'BES.Revision.Boundary.firstRows' does not depend on any axioms
+Revision.Boundary.halfAndMargins : 3 / 2 = (2 + 1) / 2 ∧
+  4 / 5 * (14 * 13 / 2 - 22) - 1 - 36 = 91 / 5 ∧
+    4 / 5 * (14 * 13 / 2 + 24 - 22) - 1 - 2 * 36 = 7 / 5 ∧ 4 / 5 * (26 * 25 / 2 - 22) - 1 - 4 * 36 = 487 / 5
+'BES.Revision.Boundary.halfAndMargins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Revision.Boundary.lastRows : ∀ (ε : ℝ),
+  0 ≤ ε →
+    have ρ := (1 - 3 * ε) / 2;
+    15 * ε + 4 * (ρ - ε) + 1 - ε = 3 + 4 * ε ∧ 4 * 75 + 150 = 450 ∧ 450 ≤ 150 * (3 + 4 * ε)
+'BES.Revision.Boundary.lastRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Boundary.threshold : ∀ {q f g : ℕ},
+  9 ≤ q → 31 ≤ f → 2 * (q - 2) * f ≤ g + 49 → f + 4 ≤ g ∧ (2 * q + 12 ≤ f → 2 * (q + 2) + 12 ≤ g)
+'BES.Revision.Boundary.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Boundary.thresholdStart : ∀ {f g : ℕ},
+  12 ≤ f + 4 → 10 * f ≤ g + 49 → 8 ≤ f ∧ 23 ≤ 1 + 2 * (1 + 2 + f) ∧ 31 ≤ g ∧ 2 * 9 + 12 ≤ g
+'BES.Revision.Boundary.thresholdStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Revision.Boundary.missing : ∀ (D n x y : ℝ),
+  0 < D →
+    0 ≤ x →
+      0 ≤ y →
+        D - n ≤ 4 / 31 * D * x + 29 / 1904 * D * y →
+          have ε := 1 / (2 * D + 1);
+          300 * ε * (4 / 31) * D < 30 ∧
+            300 * ε * (29 / 1904) * D < 3 ∧
+              150 * (1 - ε * (1 + 2 * n)) = 300 * ε * (D - n) ∧ 300 * ε * (D - n) ≤ 30 * x + 3 * y
+'BES.Revision.Boundary.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Revision.Boundary.sharedRoot : ∀ (D t : ℝ),
+  41715 ≤ D →
+    2 ≤ t →
+      t ≤ 3 →
+        have ε := 1 / (2 * D + 1);
+        0 ≤ 150 * (t - 1) * ε ∧ 150 * (t - 1) * ε ≤ 300 * ε ∧ 300 * ε < 30
+'BES.Revision.Boundary.sharedRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Chain.keeps : ∀ {α : Type} [inst : DecidableEq α] {G A W K₀ : Fam α} {p : Finset α} {k : ℕ},
+  Adm k G →
+    A ⊆ G → Tight A → W ⊆ G → #(A ∪ W) ≤ k → p ⊆ V A → ¬p ⊆ V W → Chains.Forces A p K₀ → Chains.Forces (A ∪ W) p K₀
+'BES.Revision.Chain.keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Chain.enlarge : ∀ {α : Type} [inst : DecidableEq α] {G A W K₀ : Fam α} {p q : Finset α} {k : ℕ},
+  Adm k G → Chains.Piece G A K₀ p q → Revision.Chain.Attachment G A W p q → #(A ∪ W) ≤ k → Chains.Piece G (A ∪ W) K₀ p q
+'BES.Revision.Chain.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Chain.histMem : ∀ {α : Type} {F K : ℕ → Fam α} {n : ℕ} {z : Fam α × Fam α},
+  z ∈ Revision.Chain.hist F K n ↔ ∃ i < n, z = (F i, K i)
+'BES.Revision.Chain.histMem' depends on axioms: [propext, Quot.sound]
+@Revision.Chain.histSum : ∀ {α : Type} {F K : ℕ → Fam α} {n : ℕ},
+  Chains.total (Revision.Chain.hist F K n) = ∑ i ∈ range n, #(F i)
+'BES.Revision.Chain.histSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Chain.asTrail : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α} {F K : ℕ → Fam α} {P : ℕ → Finset α} {n : ℕ},
+  0 < n →
+    (∀ i < n, Chains.Piece G (F i) (K i) (P i) (P (i + 1))) →
+      Revision.Chain.Separate F K n →
+        Chains.Trail G (Revision.Chain.hist F K n) (Revision.Chain.edges F n) (P 0) (P n) (K (n - 1))
+'BES.Revision.Chain.asTrail' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Chain.splitRows : ∀ {α : Type} [DecidableEq α] {F K : ℕ → Fam α} {n i j : ℕ},
+  List.Pairwise (fun (x y : Fam α × Fam α) => Disjoint x.1 y.1) (Revision.Chain.hist F K n) →
+    i < n → j < n → i ≠ j → Disjoint (F i) (F j)
+'BES.Revision.Chain.splitRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Chain.nextStage : ∀ {α : Type} [inst : DecidableEq α] (F : ℕ → Fam α) (R : ℕ → ℕ → Fam α) (t i : ℕ),
+  Revision.Chain.stage F R (t + 1) i = Revision.Chain.stage F R t i ∪ R i t
+'BES.Revision.Chain.nextStage' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Chain.Plan.next : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α} {F K : ℕ → Fam α} {P : ℕ → Finset α}
+  {n t i : ℕ} {R : ℕ → ℕ → Fam α} {T : ℕ},
+  Revision.Chain.Plan G F K P R n T →
+    i < n → t < T → R i t = ∅ ∨ Revision.Chain.Attachment G (Revision.Chain.stage F R t i) (R i t) (P i) (P (i + 1))
+'BES.Revision.Chain.Plan.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Chain.Plan.exact : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α} {F K : ℕ → Fam α} {P : ℕ → Finset α}
+  {n t : ℕ} {R : ℕ → ℕ → Fam α} {T : ℕ},
+  Revision.Chain.Plan G F K P R n T →
+    t ≤ T → Chains.total (Revision.Chain.hist (Revision.Chain.stage F R t) K n) = Revision.Chain.budget F R n t
+'BES.Revision.Chain.Plan.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Chain.totalCell : ∀ {α : Type} {n i : ℕ} (F K : ℕ → Fam α),
+  i < n → #(F i) ≤ Chains.total (Revision.Chain.hist F K n)
+'BES.Revision.Chain.totalCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Chain.totalStep : ∀ {α : Type} [inst : DecidableEq α] (F K : ℕ → Fam α) (R : ℕ → ℕ → Fam α) (n t : ℕ),
+  Chains.total (Revision.Chain.hist (Revision.Chain.stage F R t) K n) ≤
+    Chains.total (Revision.Chain.hist (Revision.Chain.stage F R (t + 1)) K n)
+'BES.Revision.Chain.totalStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Chain.staged : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α} {k : ℕ} {F K : ℕ → Fam α} {P : ℕ → Finset α}
+  {n t : ℕ} {R : ℕ → ℕ → Fam α} {T : ℕ},
+  Adm k G →
+    Revision.Chain.Plan G F K P R n T →
+      t ≤ T →
+        Chains.total (Revision.Chain.hist (Revision.Chain.stage F R t) K n) ≤ k →
+          (∀ i < n, Chains.Piece G (Revision.Chain.stage F R t i) (K i) (P i) (P (i + 1))) ∧
+            Revision.Chain.Separate (Revision.Chain.stage F R t) K n
+'BES.Revision.Chain.staged' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Chain.withReserves : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α} {k : ℕ} {F K : ℕ → Fam α}
+  {P : ℕ → Finset α} {n : ℕ} {R : ℕ → ℕ → Fam α} {T : ℕ},
+  Adm k G →
+    Revision.Chain.Plan G F K P R n T →
+      Revision.Chain.budget F R n T ≤ k →
+        Chains.Result k G (Revision.Chain.hist (Revision.Chain.stage F R T) K n)
+            (Revision.Chain.edges (Revision.Chain.stage F R T) n) (P 0) (P n) (K (n - 1)) ∧
+          #(Revision.Chain.edges (Revision.Chain.stage F R T) n) = Revision.Chain.budget F R n T ∧
+            Revision.Chain.budget F R n T < k
+'BES.Revision.Chain.withReserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Revision.Cost.seven : ∀ (d h : ℕ),
+  d ≤ 3 →
+    h ≤ 2 * d →
+      d ≠ 1 ∨ h ≠ 0 →
+        92 * (1 + 2 * d + 2 * h) ≤
+          31 * (3 + 5 * d + 6 * h) + 26 * (2 * d - h) + if 3 ≤ d + h then 2 * (6 * h + 4 * d.choose 2) else 0
+'BES.Revision.Cost.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Revision.Cost.near : ∀ (j a z : ℕ),
+  2 * j + a ≤ z → 3 * j + 1 ≤ a + z → 5 * j + 1 ≤ 2 * z ∧ (j = 4 → 11 ≤ z) ∧ (j = 6 → 16 ≤ z)
+'BES.Revision.Cost.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Cost.fourI : ∀ {u s x y z t r m e l : ℕ},
+  Revision.Cost.Four u s x y z t r m e l 0 →
+    l ≤ 15 → 2 * (31 * (s + y) + (if l = 0 then 10 else 12) * x + 14 * (z + t) + m + 26 * e + 2 * l) + 31 * u ≤ 194
+'BES.Revision.Cost.fourI' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Cost.fourII : ∀ {u s x y z t r e l v : ℕ},
+  Revision.Cost.Four u s x y z t r 0 e l v →
+    l ≤ 5 →
+      v ≤ 15 →
+        (1 ≤ v → l = 0) →
+          (x = 4 → s = 1 → e = 0) → 150 * (s + y) + 50 * x + 75 * (z + t) + 150 * e + 30 * l + 3 * v + 75 * u ≤ 450
+'BES.Revision.Cost.fourII' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Cost.sixI : ∀ {b x y r s d c l : ℕ},
+  Revision.Cost.Six b x y r s d c l 0 → 31 * (s + d + y) + 28 * c + 19 * r + 21 * (x - r) + 2 * l ≤ 316
+'BES.Revision.Cost.sixI' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Cost.sixII : ∀ {b x y r s d c l v : ℕ},
+  Revision.Cost.Six b x y r s d c l v →
+    v ≤ 28 → l ≤ 28 → (3 ≤ b → l ≤ 3) → 150 * (s + d + y) + 150 * c + 100 * x + 30 * l + 3 * v ≤ 1500
+'BES.Revision.Cost.sixII' depends on axioms: [propext, Classical.choice, Quot.sound]
+Revision.Cost.gains : 15 * 31 = 4 * 92 + 97 ∧
+  28 * 31 = 6 * 92 + 316 ∧ 15 * 150 = 4 * 450 + 450 ∧ 28 * 150 = 6 * 450 + 1500
+'BES.Revision.Cost.gains' does not depend on any axioms
+@Revision.RowOne.gainOf : ∀ {α : Type} [inst : DecidableEq α] {G M L : Fam α} {C E : Finset (Fam α)},
+  Eight.Frame G M L C E →
+    ∀ {w : Finset α → ℕ},
+      (∀ (p : Finset α), w p ≤ Seven.score L (Eight.splitPay C E) p) →
+        ∑ p ∈ Six.allP L, w p + 92 * (4 * #C + 6 * #E) + 4 * #E ≤ ∑ p ∈ Six.allP G, Revision.RowOne.addBack C E w p
+'BES.Revision.RowOne.gainOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.restoredMass : ∀ {α : Type} [inst : DecidableEq α] {G M L : Fam α} {C E : Finset (Fam α)},
+  Eight.Frame G M L C E → 92 * #G ≤ ∑ p ∈ Six.allP G, Revision.RowOne.afterBlocks L C E p
+'BES.Revision.RowOne.restoredMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.supportedAbove : ∀ {α : Type} [inst : DecidableEq α] {G M L : Fam α} {C E : Finset (Fam α)},
+  Eight.Frame G M L C E →
+    ∀ (p : Finset α),
+      Revision.RowOne.afterBlocks L C E p ≤ 31 ∧
+        (Revision.RowOne.afterBlocks L C E p ≠ 0 → p ∈ pairs G 6) ∧
+          (¬Witness G p 1 →
+            ¬Witness G p 2 → ¬Witness G p 3 → ¬Witness G p 4 → ¬Witness G p 6 → Revision.RowOne.afterBlocks L C E p ≤ 2)
+'BES.Revision.RowOne.supportedAbove' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.precise81 : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α},
+  Adm 12 G →
+    ∃ (w : Finset α → ℝ),
+      (∀ (p : Finset α), 0 ≤ w p ∧ w p ≤ 1) ∧
+        (∀ (p : Finset α), w p ≠ 0 → p ∈ pairs G 6) ∧
+          (∀ (p : Finset α),
+              ¬Witness G p 1 → ¬Witness G p 2 → ¬Witness G p 3 → ¬Witness G p 4 → ¬Witness G p 6 → w p ≤ 2 / 31) ∧
+            92 * ↑(#G) / 31 ≤ ∑ p ∈ powersetCard 2 (V G), w p
+'BES.Revision.RowOne.precise81' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.theorem81 : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α},
+  Adm 12 G → 92 * #G ≤ 31 * (#(V G)).choose 2
+'BES.Revision.RowOne.theorem81' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Eighteen.outside : ∀ {α : Type} [inst : DecidableEq α] {H G B : Fam α} {C : Finset (Fam α)},
+  Adm 18 H → Eight.Strip H G C 6 → B ∈ C → External.Outside 18 12 H B G
+'BES.Revision.Eighteen.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Eighteen.countInter : ∀ {α : Type} [inst : DecidableEq α] (I J : Fam α),
+  (Eight.cnt I fun (x : Finset α) => x ∈ J) = #(I ∩ J)
+'BES.Revision.Eighteen.countInter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Eighteen.elevenHits : ∀ {α : Type} [inst : DecidableEq α] {H G B : Fam α} {C : Finset (Fam α)},
+  Adm 18 H → Eight.Strip H G C 6 → B ∈ C → (Eight.cnt (Six.allP B) fun (x : Finset α) => x ∈ pairs G 4) ≤ 11
+'BES.Revision.Eighteen.elevenHits' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Eighteen.matching : ∀ {α : Type} [inst : DecidableEq α] {H G B D Y : Fam α} {p q : Finset α}
+  {C : Finset (Fam α)},
+  Adm 18 H →
+    Eight.Strip H G C 6 →
+      B ∈ C →
+        D ∈ C →
+          Y ∈ C → B ≠ D → B ≠ Y → p ∈ Six.allP B → p ∈ Six.allP D → q ∈ Six.allP B → q ∈ Six.allP Y → D = Y ∧ p = q
+'BES.Revision.Eighteen.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Eighteen.budget : ∀ {α : Type} [inst : DecidableEq α] {H G B : Fam α} {C : Finset (Fam α)},
+  Adm 18 H → Eight.Strip H G C 6 → B ∈ C → ∑ p ∈ Six.allP B, Revision.Eighteen.deduction G C B p ≤ 23
+'BES.Revision.Eighteen.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Eighteen.pointwise : ∀ {α : Type} [inst : DecidableEq α] {H G : Fam α} {C : Finset (Fam α)},
+  Adm 18 H →
+    Eight.Strip H G C 6 →
+      ∀ (p : Finset α),
+        Eight.fee (p ∈ pairs G 4) 2 + 2 * #(Eight.owners C p) ≤
+          Eight.fee (p ∈ pairs H 6) 2 + ∑ B ∈ Eight.owners C p, Revision.Eighteen.deduction G C B p
+'BES.Revision.Eighteen.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Eighteen.sumPairs : ∀ {α : Type} [inst : DecidableEq α] {H G : Fam α},
+  G ⊆ H → ∀ (n : ℕ), ∑ p ∈ Six.allP H, Eight.fee (p ∈ pairs G n) 2 = 2 * #(pairs G n)
+'BES.Revision.Eighteen.sumPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Eighteen.restore18 : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α}, Adm 18 H → 11 * #H ≤ 4 * #(pairs H 6)
+'BES.Revision.Eighteen.restore18' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.atMostOne : ∀ {α : Type} [inst : DecidableEq α] {S L : Fam α} {p : Finset α} {i : ℕ},
+  Seven.Clean L → Seven.Box L S i → i = 3 ∨ i = 5 → p ∈ L → p ∉ S → #(p ∩ V S) < 2
+'BES.Revision.Sparse.atMostOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.describeTwo : ∀ {α : Type} [inst : DecidableEq α] {S T L : Fam α},
+  Seven.Clean L →
+    Seven.Box L S 3 →
+      Seven.Box L T 5 →
+        S ⊆ T → ∃ (B : Fam α), T = S ∪ B ∧ Seven.Dia L B ∧ Disjoint S B ∧ ∃ p ∈ TypeA.gaps B, p ∈ Six.allP S
+'BES.Revision.Sparse.describeTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.extensionDiamond : ∀ {α : Type} [inst : DecidableEq α] {S L : Fam α},
+  Seven.Clean L →
+    Seven.Box L S 3 → Seven.Ext L S 5 → ∃ (B : Fam α), Seven.Dia L B ∧ Disjoint S B ∧ ∃ p ∈ TypeA.gaps B, p ∈ Six.allP S
+'BES.Revision.Sparse.extensionDiamond' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.lockOrRoot : ∀ {α : Type} [inst : DecidableEq α] {D R L : Fam α} {p : Finset α},
+  Seven.Clean L →
+    Seven.First L R D → p ∈ Six.allP (R ∪ D) → p ∉ Six.allP D → p ∈ Block.shadow R ∨ p ∈ Seven.locks (R ∪ D)
+'BES.Revision.Sparse.lockOrRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.extensionIff : ∀ {α : Type} [inst : DecidableEq α] {D R L : Fam α},
+  Seven.Clean L →
+    Seven.First L R D →
+      (Seven.Ext L (R ∪ D) 5 ↔
+        (∃ (B : Fam α), Seven.First L R B ∧ B ≠ D) ∨
+          ∃ (B : Fam α), Seven.Dia L B ∧ ∃ p ∈ TypeA.gaps B, p ∈ Seven.locks (R ∪ D))
+'BES.Revision.Sparse.extensionIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.completePrimaries : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {m : ℕ}
+  {Ξ : Finset (Ten.Model m L)},
+  Ten.Model.coherent Ξ → #Ξ = #(Ten.Model.prim L) → image (fun (t : Ten.Model m L) => t.D) Ξ = Ten.Model.prim L
+'BES.Revision.Sparse.completePrimaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.whenExtra : ∀ {α : Type} [inst : DecidableEq α] {R L : Fam α} {m : ℕ} {Ξ : Finset (Ten.Model m L)},
+  Seven.Clean L →
+    (#(Revision.Sparse.extra Ξ R) = 1 ↔ ∃ t ∈ Ξ, t.R = R ∧ t.Big ∧ ∃ (B : Fam α), Seven.First L R B ∧ B ≠ t.D)
+'BES.Revision.Sparse.whenExtra' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.offProper : ∀ {α : Type} [inst : DecidableEq α] {S F L : Fam α} {p : Finset α} {i j : ℕ},
+  Seven.Box L F i → Seven.Box L S j → S ⊆ F → j < i → p ∈ Seven.locks F → p ∉ Six.allP S
+'BES.Revision.Sparse.offProper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.twoGaps : ∀ {α : Type} [inst : DecidableEq α] {D R L : Fam α},
+  Seven.Clean L →
+    Seven.First L R D → Seven.locks (R ∪ D) = Six.allP (R ∪ D) \ (Six.allP R ∪ Six.allP D) ∧ #(Seven.locks (R ∪ D)) = 2
+'BES.Revision.Sparse.twoGaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.betweenSize : ∀ {α : Type} [inst : DecidableEq α] {S B L : Fam α} {i j k : ℕ},
+  Seven.Box L S i →
+    Seven.Box L B j →
+      Seven.Box L (S ∪ B) k →
+        #(Six.allP (S ∪ B) \ (Six.allP S ∪ Six.allP B)) + (i + 2).choose 2 + (j + 2).choose 2 =
+          (k + 2).choose 2 + (i + j + 2 - k).choose 2
+'BES.Revision.Sparse.betweenSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.sixFromSecondary : ∀ {α : Type} [inst : DecidableEq α] {S B L : Fam α} {p : Finset α},
+  Seven.Clean L →
+    Seven.Box L S 3 →
+      Seven.Dia L B →
+        Disjoint S B →
+          p ∈ Seven.locks S →
+            p ∈ TypeA.gaps B →
+              Seven.locks (S ∪ B) = Six.allP (S ∪ B) \ (Six.allP S ∪ Six.allP B) ∧ #(Seven.locks (S ∪ B)) = 6
+'BES.Revision.Sparse.sixFromSecondary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.fourBetween : ∀ {α : Type} [inst : DecidableEq α] {S B L : Fam α},
+  Seven.Clean L →
+    Seven.Box L S 3 →
+      Seven.Box L B 3 →
+        Seven.Box L (S ∪ B) 5 →
+          Seven.locks (S ∪ B) = Six.allP (S ∪ B) \ (Six.allP S ∪ Six.allP B) ∧ #(Seven.locks (S ∪ B)) = 4
+'BES.Revision.Sparse.fourBetween' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.extraGeometry : ∀ {α : Type} [inst : DecidableEq α] {R L : Fam α} {p : Finset α} {m : ℕ}
+  {Ξ : Finset (Ten.Model m L)},
+  Seven.Clean L →
+    p ∈ Revision.Sparse.extra Ξ R →
+      ∃ (D : Fam α) (B : Fam α),
+        Seven.First L R D ∧ Seven.First L R B ∧ B ≠ D ∧ p ∈ Six.allP (R ∪ D ∪ B) \ (Six.allP (R ∪ D) ∪ Six.allP (R ∪ B))
+'BES.Revision.Sparse.extraGeometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.ruleBoth : ∀ {α : Type} [inst : DecidableEq α] {S : Fam α} {p q : Finset α} (C E : Finset (Fam α)),
+  Seven.locks S = {p, q} →
+    p ≠ q →
+      Eight.splitPay C E S p = Revision.Sparse.linkPart C E p q 14 ∧
+        Ten.Model.split75 C E S p = Revision.Sparse.linkPart C E p q 75
+'BES.Revision.Sparse.ruleBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.gapRequests : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {p : Finset α} {m : ℕ}
+  {Ξ : Finset (Ten.Model m L)},
+  Seven.Clean L →
+    Ten.Ordinary m L →
+      2 ≤ m → Ten.Model.coherent Ξ → #Ξ = #(Ten.Model.prim L) → (Revision.Return.Gap L p ↔ Ten.Model.early Ξ p)
+'BES.Revision.Sparse.gapRequests' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.fiveIsLong : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {p : Finset α} {m : ℕ}
+  {Ξ : Finset (Ten.Model m L)}, Seven.Clean L → Ten.Ordinary m L → 2 ≤ m → Revision.Sparse.paidFive Ξ p → Seven.Long L p
+'BES.Revision.Sparse.fiveIsLong' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.lateNotFive : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {p : Finset α} {m : ℕ}
+  {Ξ : Finset (Ten.Model m L)},
+  Seven.Clean L →
+    Ten.Ordinary m L → 2 ≤ m → Ten.Model.coherent Ξ → Revision.Sparse.additional Ξ p → ¬Revision.Sparse.paidFive Ξ p
+'BES.Revision.Sparse.lateNotFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.lateNotGap : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {p : Finset α} {m : ℕ}
+  {Ξ : Finset (Ten.Model m L)},
+  Seven.Clean L →
+    Ten.Ordinary m L →
+      2 ≤ m →
+        Ten.Model.coherent Ξ → #Ξ = #(Ten.Model.prim L) → Revision.Sparse.additional Ξ p → ¬Revision.Return.Gap L p
+'BES.Revision.Sparse.lateNotGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.latePath : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {p : Finset α} {m : ℕ}
+  {Ξ : Finset (Ten.Model m L)},
+  Seven.Clean L → Ten.Ordinary m L → 2 ≤ m → Revision.Sparse.additional Ξ p → ∃ (i : ℕ), 7 ≤ i ∧ Ten.Tall m L p i
+'BES.Revision.Sparse.latePath' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.fixedOffset : ∀ {α : Type} [inst : DecidableEq α] {G A L : Fam α} {p : Finset α} {i j m : ℕ},
+  Nine.Residual 12 m G →
+    2 ≤ m →
+      Ten.Tall m L p i →
+        7 ≤ i →
+          L ⊆ G →
+            Ten.Span G A j →
+              p ∈ Six.allP A →
+                j % 2 = 1 →
+                  j ≤ 11 →
+                    (∀ (T : Fam α) (n : ℕ), Seven.Box L T n → p ∈ Six.allP T → n + j ≤ 12 * m → Disjoint A T) → False
+'BES.Revision.Sparse.fixedOffset' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.atBlock : ∀ {α : Type} [inst : DecidableEq α] {G T A L : Fam α} {p q : Finset α} {i j m b : ℕ},
+  Nine.Residual 12 m G →
+    2 ≤ m →
+      Ten.Tall m L p i →
+        7 ≤ i →
+          L ⊆ G →
+            Seven.Box G A b →
+              Disjoint A L →
+                p ∈ Six.allP A →
+                  b = 4 ∨ b = 6 →
+                    Seven.Box G T j →
+                      Disjoint A T → j % 2 = 1 → j ≤ 5 → q ∈ Six.allP A → q ∈ Six.allP T → p ≠ q ∨ Disjoint T L → False
+'BES.Revision.Sparse.atBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.removeMarked : ∀ {I T : Tree.Shape},
+  Tree.Good I → T ⊆ Tree.leaves I → Tree.Good (I \ T) ∧ T ⊆ Tree.legal (I \ T)
+'BES.Revision.removeMarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.addGood : ∀ {I T : Tree.Shape}, Tree.Good I → T ⊆ Tree.legal I → Tree.Good (I ∪ T)
+'BES.Revision.addGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.addMarked : ∀ {I T : Tree.Shape}, Tree.Good I → T ⊆ Tree.legal I → Tree.Good (I ∪ T) ∧ T ⊆ Tree.leaves (I ∪ T)
+'BES.Revision.addMarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.legalDisjoint : ∀ {I T : Tree.Shape}, T ⊆ Tree.legal I → Disjoint I T
+'BES.Revision.legalDisjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.markedBijection : ∀ {j h : ℕ}, h ≤ j → #(Revision.marked j h) = #(Revision.choices (j - h) h)
+'BES.Revision.markedBijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Revision.byLeaves : ∀ (j : ℕ),
+  1 ≤ j → ∀ (f : ℕ → ℕ), ∑ J ∈ Tree.level j, f #(Tree.leaves J) = ∑ l ∈ range (j + 1), Rec.f j l * f l
+'BES.Revision.byLeaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Revision.totalIdeals : ∀ (j : ℕ), #(Tree.level j) = Revision.A j
+'BES.Revision.totalIdeals' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.markedMaxima : ∀ {j h : ℕ},
+  1 ≤ j → h ≤ j → ∑ l ∈ range (j + 1), Rec.f j l * l.choose h = Revision.A (j - h) * (M (j - h)).choose h
+'BES.Revision.markedMaxima' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.interchange : ∀ {j : ℕ},
+  1 ≤ j →
+    ∀ (v : ℕ → ℤ),
+      ∑ t ∈ range j, v t * Revision.term j t =
+        ∑ l ∈ range (j + 1), ↑(Rec.f j l) * ∑ t ∈ range j, v t * ↑(l.choose (t + 1))
+'BES.Revision.interchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.altFirst : ∀ {j : ℕ} (n : ℕ), n + 1 ≤ j → ∑ t ∈ range j, (-1) ^ t * ↑((n + 1).choose (t + 1)) = 1
+'BES.Revision.altFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.altSecond : ∀ {j : ℕ} (n : ℕ),
+  n + 1 ≤ j → ∑ t ∈ range j, (-1) ^ t * (↑t + 1) * ↑((n + 1).choose (t + 1)) = if n = 0 then 1 else 0
+'BES.Revision.altSecond' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.divisionFreeA : ∀ {j : ℕ}, 1 ≤ j → ↑(Revision.A j) = ∑ t ∈ range j, (-1) ^ t * Revision.term j t
+'BES.Revision.divisionFreeA' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.divisionFreeF : ∀ {j : ℕ}, 1 ≤ j → ↑(Rec.f j 1) = ∑ t ∈ range j, (-1) ^ t * (↑t + 1) * Revision.term j t
+'BES.Revision.divisionFreeF' depends on axioms: [propext, Classical.choice, Quot.sound]
+Revision.actualCounts : Revision.counts Revision.columns
+'BES.Revision.actualCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.countsUnique : ∀ {v : ℕ → ℤ × ℤ}, Revision.counts v → v = Revision.columns
+'BES.Revision.countsUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Paths.endpoints : ∀ {m q r : ℕ},
+  2 ≤ m →
+    9 ≤ q →
+      q ≤ 6 * m - 1 →
+        q % 2 = 1 →
+          r % 2 = 1 →
+            r ≤ q ∨ r ≤ 11 →
+              have s := q + r;
+              have T := min (12 * m) (2 * s + 8);
+              s ≤ 12 * m - 2 ∧
+                s ≤ T ∧
+                  T % 2 = 0 ∧
+                    ∀ (n : ℕ),
+                      s ≤ n →
+                        n ≤ T →
+                          n % 2 = 0 →
+                            q ≤ n - r ∧
+                              n - r ≤ 12 * m - 1 ∧ n - r ≤ 4 * q + 25 ∧ (n - r) % 2 = 1 ∧ ∃ (z : ℕ), n = r + q + 2 * z
+'BES.Revision.Paths.endpoints' depends on axioms: [propext, Quot.sound]
+Revision.Paths.capNeeded : 23 ≤ 48 / 2 - 1 ∧ 48 - 1 < 2 * 23 + 23 + 8 ∧ min 48 (2 * (23 + 23) + 8) - 23 = 25
+'BES.Revision.Paths.capNeeded' does not depend on any axioms
+@Revision.Paths.twoIdeals : ∀ {m q : ℕ},
+  2 ≤ m → q ≤ 6 * m - 1 → q + (q + 2) - 1 ≤ 12 * m - 1 ∧ (q + (q + 2) - 1 = 12 * m - 1 ↔ q = 6 * m - 1)
+'BES.Revision.Paths.twoIdeals' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Paths.sevenLengths : ∀ {r : ℕ},
+  r % 2 = 1 →
+    r ≤ 11 →
+      (r ≤ 5 → 7 ≤ 12 - r ∧ (12 - r) % 2 = 1 ∧ 12 - r ≤ 23) ∧
+        7 ≤ 18 - r ∧ (18 - r) % 2 = 1 ∧ 18 - r ≤ 24 - r ∧ (24 - r) % 2 = 1 ∧ 24 - r ≤ 23
+'BES.Revision.Paths.sevenLengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Paths.noOverlap : ∀ {α : Type} [inst : DecidableEq α] {G A : Fam α} {p : Finset α} {m q r : ℕ},
+  Ten.Ordinary m G →
+    2 ≤ m →
+      9 ≤ q →
+        q ≤ 6 * m - 1 →
+          q % 2 = 1 →
+            r % 2 = 1 →
+              r ≤ q ∨ r ≤ 11 →
+                Ten.Span G A r →
+                  p ∈ Six.allP A →
+                    ∀ (f : ℕ → Fam α),
+                      Monotone f →
+                        (∀ (i : ℕ),
+                            q ≤ i →
+                              i ≤ Ten.reach m q →
+                                i % 2 = 1 →
+                                  i + r ≤ 12 * m → Ten.Span G (f i) i ∧ p ∈ Six.allP (f i) ∧ Disjoint A (f i)) →
+                          False
+'BES.Revision.Paths.noOverlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Paths.twoSevens : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α} {p : Finset α} {m : ℕ} {X Y U V : Fam α},
+  Ten.Ordinary m G →
+    2 ≤ m →
+      Ten.Span G X 11 →
+        Ten.Span G Y 13 →
+          Ten.Span G U 17 → Ten.Span G V 19 → p ∈ Six.allP X → p ∈ Six.allP Y → X ⊆ U → Y ⊆ V → Disjoint U V → False
+'BES.Revision.Paths.twoSevens' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Paths.simpleFive : ∀ {α : Type} [inst : DecidableEq α] {G A R W : Fam α} {p p' : Finset α},
+  Adm 12 G →
+    Seven.Box G A 4 →
+      Seven.Box G R 3 →
+        Seven.Box G W 5 →
+          p ∈ Six.allP A →
+            p ∈ Six.allP R → p' ∈ Six.allP R → p' ∈ Six.allP W → Disjoint A R → Disjoint A W → Disjoint R W → False
+'BES.Revision.Paths.simpleFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Paths.sharedContact : ∀ {α : Type} [inst : DecidableEq α] {G L A B C : Fam α} {p p' : Finset α} {m : ℕ},
+  Nine.Residual 12 m G →
+    2 ≤ m →
+      Seven.Box G B 6 →
+        Seven.Box G A 4 →
+          Seven.Box G C 4 →
+            p ∈ Six.allP B →
+              p ∈ Six.allP A →
+                p' ∈ Six.allP B →
+                  p' ∈ Six.allP C →
+                    Disjoint B A →
+                      Disjoint B C →
+                        Disjoint A C →
+                          L ⊆ G → Disjoint B L → Disjoint A L → Disjoint C L → Eight.cnt (Six.allP B) (Seven.Long L) ≤ 3
+'BES.Revision.Paths.sharedContact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.atGaps : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {m : ℕ} {C E : Finset (Fam α)}
+  {t : Ten.Model m L} {Ξ : Finset (Ten.Model m L)},
+  Seven.Clean L →
+    Ten.Ordinary m L → 2 ≤ m → t ∈ Ξ → Tree.stop t.ok 2 → 150 * Ten.Model.factor m ≤ Revision.Sparse.proceeds Ξ C E t
+'BES.Revision.Sparse.atGaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.atStop : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {j m : ℕ} {C E : Finset (Fam α)}
+  {t : Ten.Model m L} {Ξ : Finset (Ten.Model m L)},
+  Seven.Clean L →
+    Ten.Ordinary m L →
+      2 ≤ m →
+        Ten.Model.coherent Ξ →
+          t ∈ Ξ →
+            3 ≤ j →
+              j ≤ 3 * m →
+                Tree.runs t.ok j → Tree.stop t.ok j → 150 * Ten.Model.factor m ≤ Revision.Sparse.proceeds Ξ C E t
+'BES.Revision.Sparse.atStop' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.atEnd : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {m : ℕ} {C E : Finset (Fam α)}
+  {t : Ten.Model m L} {Ξ : Finset (Ten.Model m L)},
+  Seven.Clean L →
+    Ten.Ordinary m L →
+      2 ≤ m →
+        Ten.Model.coherent Ξ →
+          t ∈ Ξ → Tree.runs t.ok (3 * m + 1) → 150 * Ten.Model.factor m ≤ Revision.Sparse.proceeds Ξ C E t + 450
+'BES.Revision.Sparse.atEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.perPrimary : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {m : ℕ} {C E : Finset (Fam α)}
+  {t : Ten.Model m L} {Ξ : Finset (Ten.Model m L)},
+  Seven.Clean L →
+    Ten.Ordinary m L →
+      2 ≤ m →
+        Ten.Model.coherent Ξ →
+          t ∈ Ξ → 150 * Ten.Model.factor m ≤ Revision.Sparse.proceeds Ξ C E t + 300 + if t.Big then 150 else 0
+'BES.Revision.Sparse.perPrimary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.extraSub : ∀ {α : Type} [inst : DecidableEq α] {R L : Fam α} {m : ℕ} {Ξ : Finset (Ten.Model m L)},
+  Revision.Sparse.extra Ξ R ⊆ Ten.Model.extraPairs Ξ R
+'BES.Revision.Sparse.extraSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.extraCount : ∀ {α : Type} [inst : DecidableEq α] {R L : Fam α} {m : ℕ} {Ξ : Finset (Ten.Model m L)},
+  #(Revision.Sparse.extra Ξ R) = if (Ten.Model.extraPairs Ξ R).Nonempty then 1 else 0
+'BES.Revision.Sparse.extraCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.crossInfo : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {p : Finset α} {m : ℕ}
+  {Ξ : Finset (Ten.Model m L)},
+  Revision.Sparse.crossPair Ξ p → ∃ t ∈ Ξ, ∃ (B : Fam α), t.Cross B ∧ p ∈ Seven.locks (t.mix B)
+'BES.Revision.Sparse.crossInfo' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.crossDisjoint : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {p : Finset α} {m : ℕ}
+  {Ξ : Finset (Ten.Model m L)},
+  Seven.Clean L →
+    Ten.Ordinary m L → 2 ≤ m → Revision.Sparse.crossPair Ξ p → ∀ {j : ℕ}, 3 ≤ j → Revision.Sparse.request Ξ p j → False
+'BES.Revision.Sparse.crossDisjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.levels : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {p : Finset α} {i j m : ℕ}
+  {Ξ : Finset (Ten.Model m L)},
+  Seven.Clean L →
+    Ten.Ordinary m L →
+      2 ≤ m →
+        Ten.Model.coherent Ξ → Revision.Sparse.request Ξ p i → Revision.Sparse.request Ξ p j → 3 ≤ i → 3 ≤ j → i = j
+'BES.Revision.Sparse.levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.exactFee : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {p : Finset α} {j m : ℕ}
+  {Ξ : Finset (Ten.Model m L)},
+  Seven.Clean L →
+    Ten.Ordinary m L →
+      2 ≤ m → Ten.Model.coherent Ξ → 3 ≤ j → Revision.Sparse.request Ξ p j → Revision.Sparse.units Ξ p = Tree.charge j
+'BES.Revision.Sparse.exactFee' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.amountBound : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {p : Finset α} {m : ℕ}
+  {C E : Finset (Fam α)} {Ξ : Finset (Ten.Model m L)},
+  Seven.Clean L →
+    Ten.Ordinary m L →
+      2 ≤ m →
+        Ten.Model.coherent Ξ →
+          Ten.Model.Guard L C E →
+            p ∉ Block.near L → Ten.Model.low Ξ C E p + Revision.Sparse.units Ξ p ≤ Ten.cap m L C E p
+'BES.Revision.Sparse.amountBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.dominated : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {m : ℕ} {C E : Finset (Fam α)}
+  {Ξ : Finset (Ten.Model m L)},
+  Seven.Clean L →
+    Ten.Ordinary m L →
+      2 ≤ m →
+        Ten.Model.coherent Ξ →
+          Ten.Model.Guard L C E → ∀ (p : Finset α), Revision.Sparse.weight Ξ C E p ≤ Ten.cap m L C E p
+'BES.Revision.Sparse.dominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.splitWeight : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {m : ℕ} {C E : Finset (Fam α)}
+  {Ξ : Finset (Ten.Model m L)},
+  Seven.Clean L →
+    Ten.Ordinary m L →
+      2 ≤ m →
+        ∀ (p : Finset α),
+          Ten.Model.fixed Ξ C E p + Ten.Model.low Ξ C E p * Ten.Model.factor m + Revision.Sparse.credit Ξ C E p =
+            Revision.Sparse.weight Ξ C E p * Ten.Model.factor m
+'BES.Revision.Sparse.splitWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.filled : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {j m : ℕ} {C E : Finset (Fam α)}
+  {U : Tree.Shape} {t : Ten.Model m L} {Ξ : Finset (Ten.Model m L)},
+  t.Req U j →
+    Seven.Clean L →
+      Ten.Ordinary m L → 2 ≤ m → 2 ≤ j → t.ok (Tree.key U) → Revision.Sparse.credit Ξ C E (t.point U) = 300
+'BES.Revision.Sparse.filled' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.laterCredit : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {j m : ℕ} {C E : Finset (Fam α)}
+  {U : Tree.Shape} {t : Ten.Model m L} {Ξ : Finset (Ten.Model m L)},
+  t.Req U j →
+    Seven.Clean L →
+      Ten.Ordinary m L →
+        2 ≤ m →
+          Ten.Model.coherent Ξ →
+            t ∈ Ξ →
+              3 ≤ j →
+                t.point U ∉ Block.near L → Tree.charge j * Ten.Model.factor m ≤ Revision.Sparse.credit Ξ C E (t.point U)
+'BES.Revision.Sparse.laterCredit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.sumPoints : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {m : ℕ} {C E : Finset (Fam α)}
+  {Ξ : Finset (Ten.Model m L)},
+  Seven.Clean L →
+    Ten.Ordinary m L →
+      ∀ (t : Ten.Model m L) (s : Finset Tree.Shape),
+        (∀ I ∈ s, t.Billable I) → ∑ I ∈ s, Revision.Sparse.credit Ξ C E (t.point I) ≤ Revision.Sparse.fund Ξ C E t
+'BES.Revision.Sparse.sumPoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.Fork.info : ∀ {α : Type} [inst : DecidableEq α] {B X : Fam α} {n : ℕ},
+  Revision.Restore.Fork n B X →
+    Tight B ∧ #B = 6 * n ∧ Tight X ∧ X ⊆ B ∧ ∀ (i : ℕ), Nine.half n ≤ i → i ≤ n → ∃ Y ⊆ B, Tight Y ∧ #Y = 6 * i ∧ X ⊆ Y
+'BES.Revision.Restore.Fork.info' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.Fork.append : ∀ {α : Type} [inst : DecidableEq α] {B X T : Fam α} {n : ℕ},
+  Revision.Restore.Fork n B X → B ⊆ T → Tight T → #T = 6 * (n + 1) → ∃ (Y : Fam α), Revision.Restore.Fork (n + 1) T Y
+'BES.Revision.Restore.Fork.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.advance : ∀ {α : Type} [inst : DecidableEq α] {B X T : Fam α} {d n : ℕ} {allowSix : Bool},
+  Revision.Restore.allowed allowSix d n B X →
+    B ⊆ T → Tight T → #T = d * (n + 1) → ∃ (Y : Fam α), Revision.Restore.allowed allowSix d (n + 1) T Y
+'BES.Revision.Restore.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.Available.pos : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {b : Six.Pack α}
+  {allowSix : Bool}, Revision.Restore.Available allowSix d m H b → 1 ≤ b.a
+'BES.Revision.Restore.Available.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.Available.top : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {b : Six.Pack α}
+  {allowSix : Bool}, Revision.Restore.Available allowSix d m H b → Tight b.B
+'BES.Revision.Restore.Available.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.Available.card : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {b : Six.Pack α}
+  {allowSix : Bool}, Revision.Restore.Available allowSix d m H b → #b.B = d * b.a
+'BES.Revision.Restore.Available.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.Available.small : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {b : Six.Pack α}
+  {allowSix : Bool}, Revision.Restore.Available allowSix d m H b → b.X ⊆ b.B
+'BES.Revision.Restore.Available.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.Available.tight : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {b : Six.Pack α}
+  {allowSix : Bool}, Revision.Restore.Available allowSix d m H b → Tight b.X
+'BES.Revision.Restore.Available.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.Available.tiny : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {b : Six.Pack α}
+  {allowSix : Bool}, Revision.Restore.Available allowSix d m H b → b.a ≤ 2 → ¬Nine.Special d b.a b.B b.X → #b.X = d
+'BES.Revision.Restore.Available.tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.Available.range : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {b : Six.Pack α}
+  {allowSix : Bool}, Revision.Restore.Available allowSix d m H b → Nine.floor2 d b ≤ b.a + 1 ∧ Nine.floor2 d b ≤ 2 * b.a
+'BES.Revision.Restore.Available.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.Available.choices : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m j : ℕ} {b : Six.Pack α}
+  {allowSix : Bool},
+  Revision.Restore.Available allowSix d m H b →
+    Nine.avail (Nine.floor2 d b) b.a j → ∃ T ⊆ b.B, Tight T ∧ 2 * #T = d * j ∧ b.area ⊆ Six.allP T
+'BES.Revision.Restore.Available.choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.choose : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {allowSix : Bool},
+  (∃ (u : Six.Pack α), Revision.Restore.Available allowSix d m H u) →
+    ∃ (b : Six.Pack α), Revision.Restore.Choice allowSix d m H b
+'BES.Revision.Restore.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.terminates : ∀ {α : Type} [inst : DecidableEq α] (allowSix : Bool) (d m : ℕ) (H : Fam α),
+  ∃ (l : List (Six.Pack α)), Revision.Restore.Procedure allowSix d m H l
+'BES.Revision.Restore.terminates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.outside : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {b : Six.Pack α}
+  {allowSix : Bool},
+  Adm (d * m) H → Revision.Restore.Choice allowSix d m H b → External.Outside (d * m) d H b.B (H \ b.B)
+'BES.Revision.Restore.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.extendBundle : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {b : Six.Pack α}
+  {I E : Finset (Six.Pack α)} {allowSix : Bool},
+  Adm (d * m) H →
+    (∀ z ∈ I, Revision.Restore.Available allowSix d m H z) →
+      (↑I).PairwiseDisjoint Six.Pack.B →
+        E ⊆ I →
+          Nine.Bundle d m E →
+            b ∈ I →
+              b ∉ E →
+                (b.area ∩ Six.base E).Nonempty → Nine.floor2 d b + Nine.low2 d E ≤ 2 * m → Nine.Bundle d m (insert b E)
+'BES.Revision.Restore.extendBundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.overlap63 : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {I : Finset (Six.Pack α)}
+  {allowSix : Bool},
+  Adm (d * m) H →
+    (∀ z ∈ I, Revision.Restore.Available allowSix d m H z) →
+      (↑I).PairwiseDisjoint Six.Pack.B → Six.volume I ≤ #(Six.base I) + #I
+'BES.Revision.Restore.overlap63' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.manySpare : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {b : Six.Pack α}
+  {allowSix : Bool},
+  Adm (d * m) H →
+    Revision.Restore.Available allowSix d m H b → b.a = 2 → ¬Nine.Special d b.a b.B b.X → 2 * d ≤ #(Nine.spare d b)
+'BES.Revision.Restore.manySpare' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.laterArea : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {b u : Six.Pack α}
+  {allowSix : Bool},
+  Adm (d * m) H →
+    Revision.Restore.Choice allowSix d m H b →
+      Revision.Restore.Available allowSix d m (H \ b.B) u → Disjoint (Nine.spare d b) u.area
+'BES.Revision.Restore.laterArea' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.Procedure.available : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {allowSix : Bool}
+  {l : List (Six.Pack α)},
+  Revision.Restore.Procedure allowSix d m H l → ∀ u ∈ l.toFinset, Revision.Restore.Available allowSix d m H u
+'BES.Revision.Restore.Procedure.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.Procedure.apart : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {allowSix : Bool}
+  {l : List (Six.Pack α)}, Revision.Restore.Procedure allowSix d m H l → (↑l.toFinset).PairwiseDisjoint Six.Pack.B
+'BES.Revision.Restore.Procedure.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.afterSub : ∀ {α : Type} [inst : DecidableEq α] (H : Fam α) (l : List (Six.Pack α)),
+  Revision.Restore.after H l ⊆ H
+'BES.Revision.Restore.afterSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.atStep : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {b : Six.Pack α} {allowSix : Bool},
+  Adm (d * m) H →
+    ∀ (u v : List (Six.Pack α)),
+      Revision.Restore.Procedure allowSix d m H (u ++ b :: v) →
+        Revision.Restore.Choice allowSix d m (Revision.Restore.after H u) b ∧ Adm (d * m) (Revision.Restore.after H u)
+'BES.Revision.Restore.atStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.finished : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {allowSix : Bool}
+  {l : List (Six.Pack α)},
+  Revision.Restore.Procedure allowSix d m H l →
+    ¬∃ (b : Six.Pack α), Revision.Restore.Available allowSix d m (Revision.Restore.after H l) b
+'BES.Revision.Restore.finished' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.noTightD : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {allowSix : Bool}
+  {l : List (Six.Pack α)},
+  2 ≤ m → Revision.Restore.Procedure allowSix d m H l → ∀ B ⊆ Revision.Restore.after H l, Tight B → #B ≠ d
+'BES.Revision.Restore.noTightD' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.supported : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {allowSix : Bool}
+  {l : List (Six.Pack α)},
+  Revision.Restore.Procedure allowSix d m H l →
+    Revision.Restore.restored d l ⊆ pairs H (d * m) ∧
+      Revision.Restore.restored d l ⊆ Block.shadow H ∪ Six.base l.toFinset
+'BES.Revision.Restore.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.surviving : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {b : Six.Pack α}
+  {allowSix : Bool} {l : List (Six.Pack α)},
+  Adm (d * m) H →
+    Revision.Restore.Choice allowSix d m H b →
+      Revision.Restore.Procedure allowSix d m (H \ b.B) l →
+        Nine.zone d b \ Block.shadow (H \ b.B) ∩ Revision.Restore.restored d l ⊆ b.area ∩ Six.base l.toFinset
+'BES.Revision.Restore.surviving' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.oneStep : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {b : Six.Pack α} {allowSix : Bool}
+  {l : List (Six.Pack α)},
+  Adm (d * m) H →
+    Revision.Restore.Choice allowSix d m H b →
+      Revision.Restore.Procedure allowSix d m (H \ b.B) l →
+        ∀ (w : Finset α → ℝ),
+          (∀ (p : Finset α), 0 ≤ w p ∧ w p ≤ 1) →
+            ∑ p ∈ Nine.zone d b, (1 - if p ∈ Block.shadow (H \ b.B) then 1 else w p) +
+                ∑ p ∈ Revision.Restore.restored d l, (1 - w p) ≤
+              ∑ p ∈ Revision.Restore.restored d (b :: l), (1 - w p) + ↑(#(b.area ∩ Six.base l.toFinset))
+'BES.Revision.Restore.oneStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.accounting : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {allowSix : Bool}
+  {l : List (Six.Pack α)},
+  Adm (d * m) H →
+    Revision.Restore.Procedure allowSix d m H l →
+      ∀ (w : Finset α → ℝ),
+        (∀ (p : Finset α), 0 ≤ w p ∧ w p ≤ 1) →
+          Revision.Restore.estimate d w H l + ↑l.length + ↑(#(Six.base l.toFinset)) ≤
+            ∑ p ∈ Revision.Restore.restored d l, (1 - w p) + ↑(Six.volume l.toFinset)
+'BES.Revision.Restore.accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.lemma63 : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {allowSix : Bool}
+  {l : List (Six.Pack α)},
+  2 ≤ m →
+    Adm (d * m) H →
+      Revision.Restore.Procedure allowSix d m H l →
+        (∀ B ⊆ Revision.Restore.after H l, Tight B → #B ≠ d) ∧
+          (∀ (u : List (Six.Pack α)) (b : Six.Pack α) (v : List (Six.Pack α)),
+              l = u ++ b :: v →
+                (∀ T ⊆ Revision.Restore.after H u \ b.B, #T = d → d < #(V T \ V b.B)) ∧
+                  (b.a = 2 → ¬Nine.Special d b.a b.B b.X → 2 * d ≤ #(Nine.spare d b))) ∧
+            Revision.Restore.restored d l ⊆ pairs H (d * m) ∧
+              ∀ (w : Finset α → ℝ),
+                (∀ (p : Finset α), 0 ≤ w p ∧ w p ≤ 1) →
+                  Revision.Restore.estimate d w H l ≤ ∑ p ∈ Revision.Restore.restored d l, (1 - w p)
+'BES.Revision.Restore.lemma63' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.totalGain : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {allowSix : Bool}
+  {l : List (Six.Pack α)} {w : Finset α → ℝ} {c : ℝ},
+  Adm (d * m) H →
+    Revision.Restore.Procedure allowSix d m H l →
+      (∀ J ⊆ H,
+          ∀ (b : Six.Pack α),
+            Revision.Restore.Choice allowSix d m J b →
+              Revision.Restore.after H l ⊆ J \ b.B →
+                c * ↑(#b.B) ≤ ∑ p ∈ Nine.zone d b, (1 - if p ∈ Block.shadow (J \ b.B) then 1 else w p) - 1) →
+        c * ↑(#H) ≤ c * ↑(#(Revision.Restore.after H l)) + Revision.Restore.estimate d w H l
+'BES.Revision.Restore.totalGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.massBound : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {allowSix : Bool}
+  {l : List (Six.Pack α)} {w : Finset α → ℝ} {c : ℝ},
+  Adm (d * m) H →
+    2 ≤ m →
+      Revision.Restore.Procedure allowSix d m H l →
+        Nine.Weights (d * m) (Revision.Restore.after H l) c w →
+          c * ↑(#H) ≤ c * ↑(#(Revision.Restore.after H l)) + Revision.Restore.estimate d w H l →
+            c * ↑(#H) ≤ ↑(#(pairs H (d * m)))
+'BES.Revision.Restore.massBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.residual : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {l : List (Six.Pack α)},
+  Adm (d * m) H → 2 ≤ m → Revision.Restore.Procedure false d m H l → Nine.Residual d m (Revision.Restore.after H l)
+'BES.Revision.Restore.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.asPick : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {b : Six.Pack α},
+  Revision.Restore.Choice false d m H b → Nine.Pick d m H b
+'BES.Revision.Restore.asPick' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.payment : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {b : Six.Pack α}
+  {w : Finset α → ℝ} {c r z : ℝ} {G : Fam α},
+  Adm (d * m) H →
+    Revision.Restore.Choice false d m H b →
+      Nine.Params d m c r z →
+        G ⊆ H \ b.B →
+          Nine.Weights (d * m) G c w →
+            Nine.Local d m G r z w →
+              c * ↑(#b.B) ≤ ∑ p ∈ Nine.zone d b, (1 - if p ∈ Block.shadow (H \ b.B) then 1 else w p) - 1
+'BES.Revision.Restore.payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.theorem91Via63 : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {c r z : ℝ},
+  Nine.Params d m c r z → Nine.Input α d m c r z → Adm (d * m) H → c * ↑(#H) ≤ ↑(#(pairs H (d * m)))
+'BES.Revision.Restore.theorem91Via63' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Return.gapIff : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {p : Finset α},
+  Seven.Clean L → (Revision.Return.Gap L p ↔ ∃ (R : Fam α) (D : Fam α), Seven.First L R D ∧ p ∈ Seven.locks (R ∪ D))
+'BES.Revision.Return.gapIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Return.listedLong : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {p : Finset α},
+  (∃ F ∈ Revision.RowOne.usedFive L, p ∈ Seven.locks F) → Seven.Long L p
+'BES.Revision.Return.listedLong' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Return.bothOfLong : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {p : Finset α},
+  Seven.Long L p → Revision.Blocks.both L p
+'BES.Revision.Return.bothOfLong' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Return.Rules.cover : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {C E : Finset (Fam α)}
+  {l v : Finset α → Prop} {w : Finset α → ℕ},
+  Revision.Return.Rules L C E l v w →
+    ∀ (p : Finset α),
+      w p ≤
+        Eight.fee (p ∈ Block.near L) 150 + Eight.fee (Revision.Return.Gap L p) 150 + Eight.fee (l p) 30 +
+          Eight.fee (v p) 3
+'BES.Revision.Return.Rules.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Return.countOwners : ∀ {α : Type} [inst : DecidableEq α] {G M L : Fam α} {p : Finset α} {C E : Finset (Fam α)}
+  {w : Finset α → ℕ},
+  Eight.Frame G M L C E →
+    Eight.inside C p →
+      Revision.Return.aFee C E w p + 150 * #(Eight.owners C p) ≤
+        150 + ∑ A ∈ Eight.owners C p, Revision.Return.aTotal C E w A p
+'BES.Revision.Return.countOwners' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Return.balance : ∀ {α : Type} [inst : DecidableEq α] {G M L : Fam α} {C E : Finset (Fam α)}
+  {w : Finset α → ℕ},
+  Eight.Frame G M L C E →
+    ∀ (p : Finset α),
+      w p + 150 * #(Eight.owners C p) + 150 * #(Eight.owners E p) ≤
+        Revision.Return.update C E w p + ∑ A ∈ Eight.owners C p, Revision.Return.aTotal C E w A p +
+          ∑ x ∈ Eight.owners E p, Revision.Return.bTotal C E w p
+'BES.Revision.Return.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Return.shadowNoLong : ∀ {α : Type} [inst : DecidableEq α] {G B M L : Fam α} {p q : Finset α}
+  {C E : Finset (Fam α)},
+  Eight.Frame G M L C E → B ∈ E → p ∈ Six.allP B → Witness L p 1 → q ∈ Six.allP B → Seven.Long L q → False
+'BES.Revision.Return.shadowNoLong' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Return.largeB : ∀ {α : Type} [inst : DecidableEq α] {G B M L : Fam α} {p : Finset α} {C E : Finset (Fam α)}
+  {l v : Finset α → Prop} {w : Finset α → ℕ},
+  Eight.Frame G M L C E →
+    B ∈ E →
+      Revision.Return.Rules L C E l v w →
+        3 ≤ #(Eight.meet B C) →
+          p ∈ Six.allP B →
+            Revision.Return.bTotal C E w p ≤
+              Eight.fee (p ∈ Block.near M) 150 + Eight.fee (Revision.Return.Gap L p) 150 + Eight.fee (l p) 30 +
+                  Eight.fee (v p) 3 +
+                Eight.fee (p ∉ Block.near B) 100
+'BES.Revision.Return.largeB' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Return.sixBudget : ∀ {α : Type} [inst : DecidableEq α] {G B M L : Fam α} {m : ℕ} {C E : Finset (Fam α)}
+  {l v : Finset α → Prop} {w : Finset α → ℕ},
+  Revision.Blocks.Condition m G →
+    2 ≤ m →
+      Eight.Frame G M L C E →
+        B ∈ E → Revision.Return.Rules L C E l v w → ∑ p ∈ Six.allP B, Revision.Return.bTotal C E w p ≤ 1500
+'BES.Revision.Return.sixBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Return.addKinds : ∀ {α : Type} [inst : DecidableEq α] (A L : Fam α) (E : Finset (Fam α))
+  (j₀ r₀ : Finset α → Prop),
+  Eight.cnt (Six.allP A) (Revision.Return.one L E j₀ r₀) + Eight.cnt (Six.allP A) (Revision.Return.tiny L E j₀ r₀) +
+      Eight.cnt (Six.allP A) (Revision.Return.extended L E j₀) =
+    Eight.cnt (Six.allP A) (Revision.Return.live L E j₀)
+'BES.Revision.Return.addKinds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Return.areaBound : ∀ {α : Type} [inst : DecidableEq α] {G A M L : Fam α} {C E : Finset (Fam α)},
+  Eight.Frame G M L C E →
+    A ∈ C →
+      Eight.cnt (Six.allP A) (Eight.active L E) + Eight.cnt (Six.allP A) (Eight.hitB C E) +
+          Eight.cnt (Six.allP A) (Eight.single L E) ≤
+        15
+'BES.Revision.Return.areaBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Return.allContacts : ∀ {α : Type} [inst : DecidableEq α] (A : Fam α) (C E : Finset (Fam α)),
+  Eight.cnt (Six.allP A) (Eight.part C E) + Eight.cnt (Six.allP A) (Eight.full C E) =
+    Eight.cnt (Six.allP A) (Eight.hitB C E)
+'BES.Revision.Return.allContacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Return.restrictions : ∀ {α : Type} [inst : DecidableEq α] {G A M L : Fam α} {C E : Finset (Fam α)}
+  {l v x₀ : Finset α → Prop},
+  Eight.Frame G M L C E →
+    A ∈ C →
+      ∀ (j₀ r₀ : Finset α → Prop),
+        (∀ (p : Finset α), x₀ p → Eight.part C E p) →
+          (∀ (p : Finset α), l p → Seven.Long L p) →
+            (∀ p ∈ Six.allP A, v p → Eight.Quiet A L E ∧ ∀ q ∈ Six.allP A, ¬Revision.Return.live L E j₀ q) →
+              Revision.Cost.Four (Eight.cnt (Six.allP A) (Eight.mate C A)) (Eight.cnt (Six.allP A) (Eight.single L E))
+                (Eight.cnt (Six.allP A) x₀) (Eight.cnt (Six.allP A) (Eight.full C E))
+                (Eight.cnt (Six.allP A) (Revision.Return.kept L C E j₀ r₀))
+                (Eight.cnt (Six.allP A) (Revision.Return.sent L C E j₀ r₀))
+                (Eight.cnt (Six.allP A) (Revision.Return.one L E j₀ r₀))
+                (Eight.cnt (Six.allP A) (Revision.Return.tiny L E j₀ r₀))
+                (Eight.cnt (Six.allP A) (Revision.Return.extended L E j₀)) (Eight.cnt (Six.allP A) l)
+                (Eight.cnt (Six.allP A) v)
+'BES.Revision.Return.restrictions' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Return.otherEnd : ∀ {α : Type} [inst : DecidableEq α] {G A D M L : Fam α} {p q : Finset α}
+  {C E : Finset (Fam α)},
+  Eight.Frame G M L C E →
+    A ∈ C →
+      p ∈ Six.allP A →
+        Eight.active L E p →
+          p ≠ q → q ∈ Seven.locks (Seven.mark L p) → D ∈ C → q ∈ Six.allP D → A ≠ D ∧ ∀ r ∈ Six.allP A, r ∉ Six.allP D
+'BES.Revision.Return.otherEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Return.endNotShadow : ∀ {α : Type} [inst : DecidableEq α] {G A D M L : Fam α} {p q : Finset α}
+  {C E : Finset (Fam α)},
+  Eight.Frame G M L C E →
+    A ∈ C →
+      0 < Eight.cnt (Six.allP A) (Eight.mate C A) →
+        p ∈ Six.allP A → Eight.active L E p → p ≠ q → q ∈ Seven.locks (Seven.mark L p) → D ∈ C → Witness D q 1 → False
+'BES.Revision.Return.endNotShadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Return.noPairedTransfer : ∀ {α : Type} [inst : DecidableEq α] {G A M L : Fam α} {C E : Finset (Fam α)},
+  Eight.Frame G M L C E →
+    A ∈ C →
+      0 < Eight.cnt (Six.allP A) (Eight.mate C A) →
+        2 ≤ Eight.cnt (Six.allP A) (Eight.active L E) → Eight.cnt (Six.allP A) (Eight.oddEnd L C E) = 0
+'BES.Revision.Return.noPairedTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Return.manyCount : ∀ {α : Type} [inst : DecidableEq α] {G A M L : Fam α} {C E : Finset (Fam α)},
+  Eight.Frame G M L C E →
+    A ∈ C →
+      2 ≤ Eight.cnt (Six.allP A) (Eight.active L E) →
+        Eight.cnt (Six.allP A) (Eight.full C E) + Eight.cnt (Six.allP A) (Eight.oddEnd L C E) +
+              Eight.cnt (Six.allP A) (Eight.single L E) +
+            Eight.cnt (Six.allP A) (Eight.mate C A) ≤
+          1
+'BES.Revision.Return.manyCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Return.manyContact : ∀ {α : Type} [inst : DecidableEq α] {G A M L : Fam α} {C E : Finset (Fam α)},
+  Eight.Frame G M L C E →
+    A ∈ C →
+      3 ≤ Eight.cnt (Six.allP A) (Eight.hitB C E) →
+        Eight.cnt (Six.allP A) (Eight.single L E) + Eight.cnt (Six.allP A) (Eight.full C E) ≤ 1
+'BES.Revision.Return.manyContact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Return.fromQuiet : ∀ {α : Type} [inst : DecidableEq α] {G A M L : Fam α} {C E : Finset (Fam α)},
+  Eight.Frame G M L C E →
+    A ∈ C →
+      Eight.Quiet A L E →
+        Eight.cnt (Six.allP A) (Eight.single L E) = 0 ∧
+          (2 ≤ Eight.cnt (Six.allP A) (Eight.hitB C E) → Eight.cnt (Six.allP A) (Eight.full C E) = 0)
+'BES.Revision.Return.fromQuiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Return.slotsSum : ∀ {α : Type} [inst : DecidableEq α] {G A M L : Fam α} {C E : Finset (Fam α)},
+  Eight.Frame G M L C E →
+    A ∈ C →
+      Eight.cnt (Six.allP A) (Eight.part C E) + Eight.cnt (Six.allP A) (Eight.full C E) +
+          Eight.cnt (Six.allP A) (Eight.used L C E) ≤
+        4
+'BES.Revision.Return.slotsSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Return.splitFees : ∀ {α : Type} [inst : DecidableEq α] {p : Finset α} (L : Fam α) (C E : Finset (Fam α))
+  {i : ℕ} {j₀ r₀ : Finset α → Prop},
+  Revision.Return.one L E j₀ r₀ p →
+    Eight.fee (Eight.used L C E p) i + Eight.fee (Eight.oddEnd L C E p) i =
+      Eight.fee (Revision.Return.kept L C E j₀ r₀ p) i + Eight.fee (Revision.Return.sent L C E j₀ r₀ p) i
+'BES.Revision.Return.splitFees' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Return.contactI : ∀ {α : Type} [inst : DecidableEq α] {G A M L : Fam α} {p : Finset α} {C E : Finset (Fam α)},
+  Eight.Frame G M L C E →
+    A ∈ C →
+      p ∈ Six.allP A →
+        have j₀ := fun (x : Finset α) => True;
+        have r₀ := Revision.Return.twoLocksAt L;
+        Eight.aCost L C E p ≤
+          Eight.fee (Eight.single L E p) 31 + Eight.fee (Eight.full C E p) 31 +
+                      Eight.fee (Eight.part C E p) (if Eight.cnt (Six.allP A) (Seven.Long L) = 0 then 10 else 12) +
+                    Eight.fee (Revision.Return.kept L C E j₀ r₀ p) 14 +
+                  Eight.fee (Revision.Return.sent L C E j₀ r₀ p) 14 +
+                Eight.fee (Revision.Return.tiny L E j₀ r₀ p) 1 +
+              Eight.fee (Revision.Return.extended L E j₀ p) 26 +
+            Eight.fee (Seven.Long L p) 2
+'BES.Revision.Return.contactI' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Return.fourBudgetI : ∀ {α : Type} [inst : DecidableEq α] {G A M L : Fam α} {C E : Finset (Fam α)},
+  Eight.Frame G M L C E → A ∈ C → ∑ p ∈ Six.allP A, Eight.aBill L C E A p ≤ 194
+'BES.Revision.Return.fourBudgetI' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Return.gapOfLive : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {p : Finset α} {E : Finset (Fam α)},
+  Revision.Return.live L E (Revision.Return.gapOnly L) p → Revision.Return.Gap L p
+'BES.Revision.Return.gapOfLive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Return.noTiny : ∀ {α : Type} [inst : DecidableEq α] (A L : Fam α) (E : Finset (Fam α)),
+  Eight.cnt (Six.allP A) (Revision.Return.tiny L E (Revision.Return.gapOnly L) fun (x : Finset α) => True) = 0
+'BES.Revision.Return.noTiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Return.noStarII : ∀ {α : Type} [inst : DecidableEq α] {G A M L : Fam α} {m : ℕ} {C E : Finset (Fam α)},
+  Revision.Blocks.Condition m G →
+    2 ≤ m →
+      Eight.Frame G M L C E →
+        A ∈ C →
+          Eight.cnt (Six.allP A) (Ten.partialPay C E) = 4 →
+            Eight.cnt (Six.allP A) (Eight.single L E) = 1 →
+              Eight.cnt (Six.allP A) (Revision.Return.extended L E (Revision.Return.gapOnly L)) = 0
+'BES.Revision.Return.noStarII' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Return.contactII : ∀ {α : Type} [inst : DecidableEq α] {G A M L : Fam α} {p : Finset α} {C E : Finset (Fam α)}
+  {l v : Finset α → Prop} {w : Finset α → ℕ},
+  Eight.Frame G M L C E →
+    A ∈ C →
+      Revision.Return.Rules L C E l v w →
+        p ∈ Six.allP A →
+          have j₀ := Revision.Return.gapOnly L;
+          have r₀ := fun (x : Finset α) => True;
+          Revision.Return.aFee C E w p ≤
+            Eight.fee (Eight.single L E p) 150 + Eight.fee (Eight.full C E p) 150 +
+                        Eight.fee (Ten.partialPay C E p) 50 +
+                      Eight.fee (Revision.Return.kept L C E j₀ r₀ p) 75 +
+                    Eight.fee (Revision.Return.sent L C E j₀ r₀ p) 75 +
+                  Eight.fee (Revision.Return.extended L E j₀ p) 150 +
+                Eight.fee (l p) 30 +
+              Eight.fee (v p) 3
+'BES.Revision.Return.contactII' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Return.fourBudgetII : ∀ {α : Type} [inst : DecidableEq α] {G A M L : Fam α} {m : ℕ} {C E : Finset (Fam α)}
+  {l v : Finset α → Prop} {w : Finset α → ℕ},
+  Revision.Blocks.Condition m G →
+    2 ≤ m →
+      Eight.Frame G M L C E →
+        A ∈ C → Revision.Return.Rules L C E l v w → ∑ p ∈ Six.allP A, Revision.Return.aTotal C E w A p ≤ 450
+'BES.Revision.Return.fourBudgetII' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Return.lemma83II : ∀ {α : Type} [inst : DecidableEq α] {G M L : Fam α} {m : ℕ} {C E : Finset (Fam α)}
+  {l v : Finset α → Prop} {w : Finset α → ℕ},
+  Revision.Blocks.Condition m G →
+    2 ≤ m →
+      Eight.Frame G M L C E →
+        Revision.Return.Rules L C E l v w →
+          ∑ p ∈ Six.allP L, w p + 450 * (4 * #C + 6 * #E) ≤ ∑ p ∈ Six.allP G, Revision.Return.update C E w p
+'BES.Revision.Return.lemma83II' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.chooseExtra : ∀ {α : Type} [inst : DecidableEq α] {B L : Fam α} {m : ℕ} {t : Ten.Model m L}
+  {Ξ : Finset (Ten.Model m L)}, Seven.Clean L → t ∈ Ξ → t.Cross B → Finset.Nonempty (Revision.Sparse.extra Ξ t.R)
+'BES.Revision.Sparse.chooseExtra' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.crossCredit : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {p : Finset α} {m : ℕ}
+  {C E : Finset (Fam α)} {Ξ : Finset (Ten.Model m L)},
+  Seven.Clean L → Ten.Ordinary m L → 2 ≤ m → Revision.Sparse.crossPair Ξ p → 300 ≤ Revision.Sparse.credit Ξ C E p
+'BES.Revision.Sparse.crossCredit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.extraAvailable : ∀ {α : Type} [inst : DecidableEq α] {B L : Fam α} {m : ℕ} {C E : Finset (Fam α)}
+  {t : Ten.Model m L} {Ξ : Finset (Ten.Model m L)},
+  Seven.Clean L →
+    Ten.Ordinary m L →
+      2 ≤ m → t ∈ Ξ → t.Cross B → 300 ≤ ∑ p ∈ Revision.Sparse.extra Ξ t.R, Revision.Sparse.credit Ξ C E p
+'BES.Revision.Sparse.extraAvailable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.extraSeparate : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {m : ℕ} {Ξ : Finset (Ten.Model m L)},
+  Seven.Clean L → Ten.Ordinary m L → 2 ≤ m → (↑(GlobalCount.branches L)).PairwiseDisjoint (Revision.Sparse.extra Ξ)
+'BES.Revision.Sparse.extraSeparate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.rootCost : ∀ {α : Type} [inst : DecidableEq α] {R L : Fam α} {m : ℕ} {C E : Finset (Fam α)}
+  {Ξ : Finset (Ten.Model m L)},
+  Seven.Clean L →
+    Ten.Ordinary m L →
+      2 ≤ m →
+        Ten.Model.coherent Ξ →
+          R ∈ Ten.Model.ones L →
+            ∑ t ∈ Ten.Model.bunch Ξ R, t.tax ≤ 150 + ∑ p ∈ Revision.Sparse.extra Ξ R, Revision.Sparse.credit Ξ C E p
+'BES.Revision.Sparse.rootCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.rootSum : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {m : ℕ} {C E : Finset (Fam α)}
+  {Ξ : Finset (Ten.Model m L)},
+  Seven.Clean L →
+    Ten.Ordinary m L →
+      2 ≤ m →
+        Ten.Model.coherent Ξ →
+          ∑ t ∈ Ξ, t.tax ≤
+            150 * #(Ten.Model.ones L) +
+              ∑ R ∈ Ten.Model.ones L, ∑ p ∈ Revision.Sparse.extra Ξ R, Revision.Sparse.credit Ξ C E p
+'BES.Revision.Sparse.rootSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.payOnce : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {m : ℕ} {C E : Finset (Fam α)}
+  {Ξ : Finset (Ten.Model m L)},
+  Seven.Clean L →
+    Ten.Ordinary m L →
+      2 ≤ m →
+        Ten.Model.coherent Ξ →
+          ∑ t ∈ Ξ, Revision.Sparse.proceeds Ξ C E t + ∑ t ∈ Ξ, t.tax ≤
+            150 * #(Ten.Model.ones L) + (∑ p ∈ Six.allP L, Ten.Model.low Ξ C E p) * Ten.Model.factor m +
+              ∑ p ∈ Six.allP L, Revision.Sparse.credit Ξ C E p
+'BES.Revision.Sparse.payOnce' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.primarySum : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {m : ℕ} {C E : Finset (Fam α)}
+  {Ξ : Finset (Ten.Model m L)},
+  Seven.Clean L →
+    Ten.Ordinary m L →
+      2 ≤ m →
+        Ten.Model.coherent Ξ →
+          #Ξ = #(Ten.Model.prim L) →
+            #(Ten.Model.prim L) * (150 * Ten.Model.factor m) ≤
+              300 * #(Ten.Model.prim L) + 150 * #(Ten.Model.ones L) +
+                  (∑ p ∈ Six.allP L, Ten.Model.low Ξ C E p) * Ten.Model.factor m +
+                ∑ p ∈ Six.allP L, Revision.Sparse.credit Ξ C E p
+'BES.Revision.Sparse.primarySum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.exactTotal : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {m : ℕ} {C E : Finset (Fam α)}
+  {Ξ : Finset (Ten.Model m L)},
+  Seven.Clean L →
+    Ten.Ordinary m L →
+      2 ≤ m →
+        Ten.Model.coherent Ξ →
+          #Ξ = #(Ten.Model.prim L) →
+            (450 * Ten.Model.factor m - 150) * #L ≤
+              (∑ p ∈ Six.allP L, Revision.Sparse.weight Ξ C E p) * Ten.Model.factor m
+'BES.Revision.Sparse.exactTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.exactMass : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {m : ℕ} {C E : Finset (Fam α)}
+  {Ξ : Finset (Ten.Model m L)},
+  Seven.Clean L →
+    Ten.Ordinary m L →
+      2 ≤ m →
+        Ten.Model.coherent Ξ →
+          #Ξ = #(Ten.Model.prim L) →
+            150 * Ten.Model.coeff m * ↑(#L) ≤ ↑(∑ p ∈ Six.allP L, Revision.Sparse.weight Ξ C E p)
+'BES.Revision.Sparse.exactMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.noFiveOnEither : ∀ {α : Type} [inst : DecidableEq α] {G S M L : Fam α} {p q : Finset α}
+  {C E : Finset (Fam α)},
+  Eight.Frame G M L C E → Seven.Box L S 3 → p ∈ Seven.locks S → Seven.Long L p → q ∈ Seven.locks S → ¬Eight.inside C q
+'BES.Revision.Sparse.noFiveOnEither' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.bothGaps : ∀ {α : Type} [inst : DecidableEq α] {G M L : Fam α} {C E : Finset (Fam α)},
+  Eight.Frame G M L C E → Ten.Model.Guard L C E
+'BES.Revision.Sparse.bothGaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.clearBlock : ∀ {α : Type} [inst : DecidableEq α] {G B M L : Fam α} {p : Finset α} {m b : ℕ}
+  {C E : Finset (Fam α)} {Ξ : Finset (Ten.Model m L)},
+  Nine.Residual 12 m G →
+    2 ≤ m →
+      Eight.Frame G M L C E →
+        Ten.Model.coherent Ξ →
+          #Ξ = #(Ten.Model.prim L) →
+            Seven.Box G B b →
+              b = 4 ∨ b = 6 →
+                Disjoint B L →
+                  p ∈ Six.allP B →
+                    Revision.Sparse.additional Ξ p → Revision.Return.clearOf L B (Revision.Sparse.paidFive Ξ)
+'BES.Revision.Sparse.clearBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.fourQuiet : ∀ {α : Type} [inst : DecidableEq α] {G A M L : Fam α} {p : Finset α} {m : ℕ}
+  {C E : Finset (Fam α)} {Ξ : Finset (Ten.Model m L)},
+  Nine.Residual 12 m G →
+    2 ≤ m →
+      Eight.Frame G M L C E →
+        Ten.Model.coherent Ξ →
+          #Ξ = #(Ten.Model.prim L) → A ∈ C → p ∈ Six.allP A → Revision.Sparse.additional Ξ p → Eight.Quiet A L E
+'BES.Revision.Sparse.fourQuiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.offGap : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {p : Finset α} {m : ℕ} {C E : Finset (Fam α)}
+  {Ξ : Finset (Ten.Model m L)},
+  Seven.Clean L →
+    Ten.Ordinary m L →
+      2 ≤ m →
+        Ten.Model.coherent Ξ →
+          #Ξ = #(Ten.Model.prim L) →
+            p ∉ Block.near L →
+              ¬Revision.Return.Gap L p →
+                Revision.Sparse.weight Ξ C E p ≤
+                  Eight.fee (Revision.Sparse.paidFive Ξ p) 30 + Eight.fee (Revision.Sparse.additional Ξ p) 3
+'BES.Revision.Sparse.offGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.simpleSplit : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {p : Finset α} {m : ℕ}
+  {C E : Finset (Fam α)} {Ξ : Finset (Ten.Model m L)},
+  Seven.Clean L →
+    Ten.Ordinary m L →
+      2 ≤ m →
+        Ten.Model.coherent Ξ →
+          Ten.Model.Guard L C E →
+            Eight.Own C E p →
+              Revision.Return.Gap L p →
+                ¬Seven.Ext L (Seven.mark L p) 5 →
+                  Revision.Sparse.weight Ξ C E p ≤
+                    Eight.fee (Eight.used L C E p) 75 + Eight.fee (Eight.oddEnd L C E p) 75
+'BES.Revision.Sparse.simpleSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.satisfies83 : ∀ {α : Type} [inst : DecidableEq α] {G M L : Fam α} {m : ℕ} {C E : Finset (Fam α)}
+  {Ξ : Finset (Ten.Model m L)},
+  Nine.Residual 12 m G →
+    2 ≤ m →
+      Eight.Frame G M L C E →
+        Ten.Model.coherent Ξ →
+          #Ξ = #(Ten.Model.prim L) →
+            Revision.Return.Rules L C E (Revision.Sparse.paidFive Ξ) (Revision.Sparse.additional Ξ)
+              (Revision.Sparse.weight Ξ C E)
+'BES.Revision.Sparse.satisfies83' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.gainVia83 : ∀ {α : Type} [inst : DecidableEq α] {G M L : Fam α} {m : ℕ} {C E : Finset (Fam α)}
+  {Ξ : Finset (Ten.Model m L)},
+  Nine.Residual 12 m G →
+    2 ≤ m →
+      Eight.Frame G M L C E →
+        Ten.Model.coherent Ξ →
+          #Ξ = #(Ten.Model.prim L) →
+            ∑ p ∈ Six.allP L, Revision.Sparse.weight Ξ C E p + 450 * (4 * #C + 6 * #E) ≤
+              ∑ p ∈ Six.allP G, Revision.Return.update C E (Revision.Sparse.weight Ξ C E) p
+'BES.Revision.Sparse.gainVia83' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.differentTwo : ∀ {α : Type} [inst : DecidableEq α] {G B D R : Fam α},
+  Seven.Clean G → Seven.First G R D → Revision.RowOne.another G R D B → Seven.Child G R B ∧ Seven.Dia G B ∧ B ≠ D
+'BES.Revision.RowOne.differentTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.separateTwo : ∀ {α : Type} [inst : DecidableEq α] {G B D R : Fam α},
+  Seven.Clean G → Seven.First G R D → Revision.RowOne.another G R D B → Disjoint (R ∪ D) B
+'BES.Revision.RowOne.separateTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.twoMore : ∀ {α : Type} [inst : DecidableEq α] {G B D R : Fam α},
+  Seven.Clean G → Seven.First G R D → Revision.RowOne.another G R D B → Seven.Box G (R ∪ D ∪ B) 5
+'BES.Revision.RowOne.twoMore' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.onlyTwo : ∀ {α : Type} [inst : DecidableEq α] {G D F R : Fam α},
+  Seven.Clean G →
+    Seven.First G R D → Seven.Box G F 5 → R ∪ D ⊆ F → ∃ (B : Fam α), Revision.RowOne.another G R D B ∧ F = R ∪ D ∪ B
+'BES.Revision.RowOne.onlyTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.filledIff : ∀ {α : Type} [inst : DecidableEq α] {G D R : Fam α} {p : Finset α},
+  Seven.Clean G →
+    Seven.First G R D → p ∈ Seven.locks (R ∪ D) → (p ∈ Block.near G ↔ ∃ (B : Fam α), Seven.Dia G B ∧ p ∈ TypeA.gaps B)
+'BES.Revision.RowOne.filledIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.childCard : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α},
+  Seven.Clean G →
+    ∀ (R : Fam α), #(Seven.kids G R Seven.Child) = #(Seven.kids G R Seven.First) + #(Seven.kids G R Seven.Second)
+'BES.Revision.RowOne.childCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.childMem : ∀ {α : Type} [inst : DecidableEq α] {G B R : Fam α},
+  Seven.Child G R B → B ∈ Seven.kids G R Seven.Child
+'BES.Revision.RowOne.childMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.witnessLarge : ∀ {α : Type} [inst : DecidableEq α] {G B D X R : Fam α},
+  Seven.Clean G →
+    Seven.First G R D →
+      Revision.RowOne.another G R D B → Revision.RowOne.another G R D X → B ≠ X → Revision.RowOne.largeGroup G R
+'BES.Revision.RowOne.witnessLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.twoWays : ∀ {α : Type} [inst : DecidableEq α] {G B D X R : Fam α},
+  Seven.Clean G →
+    Seven.First G R D →
+      Revision.RowOne.another G R D B → Revision.RowOne.another G R D X → B ≠ X → Revision.RowOne.chosen G (R ∪ D ∪ B)
+'BES.Revision.RowOne.twoWays' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.fromList : ∀ {α : Type} [inst : DecidableEq α] {G B D R : Fam α},
+  Seven.Clean G →
+    Seven.First G R D →
+      Revision.RowOne.another G R D B → Revision.RowOne.largeGroup G R → Revision.RowOne.chosen G (R ∪ D ∪ B)
+'BES.Revision.RowOne.fromList' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.listedIff : ∀ {α : Type} [inst : DecidableEq α] {G F : Fam α},
+  Seven.Clean G → (F ∈ Revision.RowOne.usedFive G ↔ Revision.RowOne.listed G F)
+'BES.Revision.RowOne.listedIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.weightedGap : ∀ {α : Type} [inst : DecidableEq α] {G K : Fam α} {p : Finset α},
+  Seven.Clean G →
+    K ∈ Revision.RowOne.simple G →
+      p ∈ Seven.locks K →
+        ∀ (w : Fam α → Finset α → ℝ),
+          Revision.RowOne.realWeight G w p = w K p + ↑(Revision.RowOne.longPay G p) ∧
+            Revision.RowOne.initial G Seven.equalPay p = 14 + Revision.RowOne.longPay G p
+'BES.Revision.RowOne.weightedGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.extraBound : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α} {p : Finset α},
+  Revision.RowOne.longPay G p ≤ 2
+'BES.Revision.RowOne.extraBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.independentSum : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α},
+  Seven.Clean G →
+    ∀ {w : Fam α → Finset α → ℝ},
+      Revision.RowOne.legal G w →
+        ∑ p ∈ Six.allP G, Revision.RowOne.realWeight G w p =
+          ∑ p ∈ Six.allP G, ↑(Revision.RowOne.initial G Seven.equalPay p)
+'BES.Revision.RowOne.independentSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.lemma71 : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α},
+  Seven.Clean G →
+    ∀ {w : Fam α → Finset α → ℝ},
+      Revision.RowOne.legal G w →
+        (∀ (p : Finset α), 0 ≤ Revision.RowOne.realWeight G w p ∧ Revision.RowOne.realWeight G w p ≤ 31) ∧
+          (∀ (p : Finset α),
+              Revision.RowOne.realWeight G w p ≠ 0 → Witness G p 1 ∨ Witness G p 2 ∨ Witness G p 3 ∨ Witness G p 5) ∧
+            92 * ↑(#G) ≤ ∑ p ∈ Six.allP G, Revision.RowOne.realWeight G w p
+'BES.Revision.RowOne.lemma71' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.pairOfGaps : ∀ {α : Type} [inst : DecidableEq α] {G S : Fam α},
+  Seven.Clean G → Revision.RowOne.anchored G S → Seven.Box G S 3 ∧ #(Seven.locks S) = 2
+'BES.Revision.RowOne.pairOfGaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.gapsOfThree : ∀ {α : Type} [inst : DecidableEq α] {G S : Fam α},
+  Seven.Clean G → Seven.Box G S 3 → Seven.locks S = Six.allP S \ Block.near S
+'BES.Revision.RowOne.gapsOfThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.loneGap : ∀ {α : Type} [inst : DecidableEq α] {G S : Fam α},
+  Seven.Clean G → Incidence.Component G S → #S = 3 → #(Seven.locks S) ≤ 1
+'BES.Revision.RowOne.loneGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.ordinary : ∀ {α : Type} [inst : DecidableEq α] {G S : Fam α},
+  Seven.Clean G → Incidence.Component G S → #S = 3 → ¬Revision.RowOne.anchored G S
+'BES.Revision.RowOne.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.useFive : ∀ {α : Type} [inst : DecidableEq α] {G S F J : Fam α},
+  Seven.Clean G →
+    Revision.RowOne.anchored G S →
+      Seven.Box G F 5 → Seven.Box G J 5 → Seven.Box G S 3 → S ⊆ F → S ⊆ J → F ≠ J → F ∈ Revision.RowOne.usedFive G
+'BES.Revision.RowOne.useFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.fiveIff : ∀ {α : Type} [inst : DecidableEq α] {G F : Fam α},
+  Seven.Clean G → (F ∈ Revision.RowOne.usedFive G ↔ Seven.Box G F 5 ∧ Revision.RowOne.chosen G F)
+'BES.Revision.RowOne.fiveIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.atPrimary : ∀ {α : Type} [inst : DecidableEq α] {G S : Fam α} {p : Finset α},
+  Seven.Clean G →
+    Revision.RowOne.anchored G S →
+      Seven.Box G S 3 → p ∈ Seven.locks S → ∀ {ρ : Seven.Pay α}, Revision.RowOne.smallPay G ρ p = Seven.price G ρ S p
+'BES.Revision.RowOne.atPrimary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.atThree : ∀ {α : Type} [inst : DecidableEq α] {G S : Fam α} {p : Finset α},
+  Seven.Clean G →
+    Incidence.Component G S →
+      Seven.Box G S 3 → p ∈ Seven.locks S → ∀ {ρ : Seven.Pay α}, Revision.RowOne.smallPay G ρ p = 1
+'BES.Revision.RowOne.atThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.dominated : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α},
+  Seven.Clean G → ∀ (ρ : Seven.Pay α) (p : Finset α), Revision.RowOne.initial G ρ p ≤ Seven.score G ρ p
+'BES.Revision.RowOne.dominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.twoFilled : ∀ {α : Type} [inst : DecidableEq α] {G S : Fam α} {p q : Finset α},
+  Seven.Clean G →
+    Revision.RowOne.anchored G S →
+      Seven.Box G S 3 →
+        p ∈ Seven.locks S →
+          q ∈ Seven.locks S →
+            p ≠ q →
+              p ∈ Block.near G →
+                q ∈ Block.near G →
+                  24 ≤ Revision.RowOne.selectedBonus G S ∧ (Seven.Friend G S → 28 ≤ Revision.RowOne.selectedBonus G S)
+'BES.Revision.RowOne.twoFilled' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.oneFilled : ∀ {α : Type} [inst : DecidableEq α] {G S : Fam α} {p : Finset α},
+  Seven.Clean G →
+    Revision.RowOne.anchored G S →
+      Seven.Box G S 3 → p ∈ Seven.locks S → p ∈ Block.near G → Seven.Friend G S → 12 ≤ Revision.RowOne.selectedBonus G S
+'BES.Revision.RowOne.oneFilled' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.payPrimary : ∀ {α : Type} [inst : DecidableEq α] {G S : Fam α},
+  Seven.Clean G →
+    ∀ {ρ : Seven.Pay α},
+      Seven.Fair ρ →
+        Revision.RowOne.anchored G S →
+          Seven.Box G S 3 →
+            #(Seven.locks S) = 2 →
+              28 ≤ Revision.RowOne.receipts G ρ S ∧ (Seven.Friend G S → 29 ≤ Revision.RowOne.receipts G ρ S)
+'BES.Revision.RowOne.payPrimary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.oneComponent : ∀ {α : Type} [inst : DecidableEq α] {G D : Fam α},
+  Seven.Clean G →
+    ∀ {ρ : Seven.Pay α},
+      Seven.Fair ρ →
+        Incidence.Component G D →
+          (92 * #D + if #D = 1 then 1 else 0) ≤
+            31 * #(Block.shadow D) + 29 * #(Seven.raw G D) + ∑ K ∈ Seven.grants G D, Revision.RowOne.receipts G ρ K +
+              #(Seven.roots G D)
+'BES.Revision.RowOne.oneComponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.receiptsBound : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α},
+  Seven.Clean G →
+    ∀ (ρ : Seven.Pay α),
+      ∑ S ∈ Seven.centers G, Revision.RowOne.receipts G ρ S ≤
+        ∑ p ∈ Six.allP G, Revision.RowOne.smallPay G ρ p + ∑ p ∈ Six.allP G, Revision.RowOne.longPay G p
+'BES.Revision.RowOne.receiptsBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.integer71 : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α},
+  Seven.Clean G → ∀ {ρ : Seven.Pay α}, Seven.Fair ρ → 92 * #G ≤ ∑ p ∈ Six.allP G, Revision.RowOne.initial G ρ p
+'BES.Revision.RowOne.integer71' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.SixCase.rootSize : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {b : Six.Pack α} {m : ℕ},
+  Revision.Restore.Choice true 6 m H b → #b.X = 6 * b.lo ∨ 4 ≤ b.lo ∧ b.lo ≤ 6 ∧ #b.X = 24
+'BES.Revision.SixCase.rootSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.SixCase.regionEq : ∀ {α : Type} [inst : DecidableEq α] (b : Six.Pack α), Nine.zone 6 b = Six.region b
+'BES.Revision.SixCase.regionEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.SixCase.fortyPairs : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {b : Six.Pack α} {m : ℕ},
+  Adm (6 * m) H → Revision.Restore.Choice true 6 m H b → b.a = 2 → 40 ≤ #(Six.region b)
+'BES.Revision.SixCase.fortyPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.SixCase.atLeast28 : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {b : Six.Pack α} {m : ℕ},
+  Revision.Restore.Choice true 6 m H b → 28 ≤ #(Six.region b)
+'BES.Revision.SixCase.atLeast28' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.SixCase.enoughPairs : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {b : Six.Pack α} {m : ℕ},
+  Revision.Restore.Choice true 6 m H b → b.a ≠ 2 → 66 * b.a + 9 ≤ 3 * #(Six.region b)
+'BES.Revision.SixCase.enoughPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.SixCase.layerTable : ∀ {α : Type} [inst : DecidableEq α] {H P : Fam α} {b : Six.Pack α} {m r : ℕ},
+  Adm (6 * m) H →
+    Revision.Restore.Choice true 6 m H b →
+      m ≠ 3 →
+        b.a = 2 →
+          ∀ {f g : Finset α → Fam α},
+            #P = 6 →
+              r = 5 ∨ r = 7 →
+                (∀ p ∈ P,
+                    External.OnPair b.B (H \ b.B) p (f p) ∧
+                      #(f p) = 4 ∧ f p ⊆ g p ∧ External.OnPair b.B (H \ b.B) p (g p) ∧ #(g p) = r) →
+                  False
+'BES.Revision.SixCase.layerTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.SixCase.tenPairs : ∀ {α : Type} [inst : DecidableEq α] {H G M : Fam α} {b : Six.Pack α} {m : ℕ},
+  Adm (6 * m) H →
+    Revision.Restore.Choice true 6 m H b →
+      m ≠ 3 → b.a = 2 → G ⊆ H \ b.B → M ⊆ Six.allP b.B → (∀ p ∈ M, Six.Nested G p) → #M ≤ 10
+'BES.Revision.SixCase.tenPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.SixCase.localLoss : ∀ {α : Type} [inst : DecidableEq α] {H G P J T : Fam α} {b : Six.Pack α} {m : ℕ},
+  Adm (6 * m) H →
+    Revision.Restore.Choice true 6 m H b →
+      m ≠ 3 →
+        G ⊆ H \ b.B →
+          P ⊆ Six.region b →
+            T ⊆ Six.region b →
+              J ⊆ Six.region b →
+                P ⊆ T →
+                  Disjoint P J →
+                    P ⊆ Block.near (H \ b.B) →
+                      (∀ p ∈ T, p ∉ P → Witness (H \ b.B) p 3) →
+                        (∀ p ∈ J, Six.Nested G p) → 66 * b.a + 4 + (3 * #P + #T + #J) ≤ 4 * #(Six.region b)
+'BES.Revision.SixCase.localLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.SixCase.wtSum : ∀ {α : Type} [inst : DecidableEq α] (U P T J : Fam α),
+  4 * ∑ p ∈ U, Revision.SixCase.wt P T J p = 3 * ↑(#(U ∩ P)) + ↑(#(U ∩ T)) + ↑(#(U ∩ J))
+'BES.Revision.SixCase.wtSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.SixCase.paySix : ∀ {α : Type} [inst : DecidableEq α] {H G M : Fam α} {b : Six.Pack α} {m : ℕ},
+  Adm (6 * m) H →
+    Revision.Restore.Choice true 6 m H b →
+      m ≠ 3 →
+        G ⊆ H \ b.B →
+          (∀ p ∈ M, Six.Nested G p) →
+            11 / 4 * ↑(#b.B) ≤
+              ∑ p ∈ Nine.zone 6 b,
+                  (1 - if p ∈ Block.shadow (H \ b.B) then 1 else Revision.SixCase.wt (Block.near G) (pairs G 3) M p) -
+                1
+'BES.Revision.SixCase.paySix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.SixCase.initial : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α} {m : ℕ},
+  Adm (6 * m) G →
+    2 ≤ m →
+      Six.NoSix G →
+        ∃ (M : Fam α),
+          (∀ p ∈ M, Six.Nested G p) ∧ Nine.Weights (6 * m) G (11 / 4) (Revision.SixCase.wt (Block.near G) (pairs G 3) M)
+'BES.Revision.SixCase.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.SixCase.via63 : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {m : ℕ},
+  Adm (6 * m) H → 2 ≤ m → m ≠ 3 → 11 * #H ≤ 4 * #(pairs H (6 * m))
+'BES.Revision.SixCase.via63' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.SixCase.finite62 : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {m : ℕ},
+  Adm (6 * m) H → 2 ≤ m → 11 * #H ≤ 4 * #(pairs H (6 * m))
+'BES.Revision.SixCase.finite62' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.SixCase.allCases : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {m : ℕ},
+  Adm (6 * m) H → 2 ≤ m → 11 * #H ≤ 4 * (#(V H)).choose 2
+'BES.Revision.SixCase.allCases' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.sparse101 : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {m : ℕ} {C E : Finset (Fam α)}
+  {Ξ : Finset (Ten.Model m L)},
+  2 ≤ m →
+    Ten.Ordinary m L →
+      Seven.Clean L →
+        Ten.Model.Guard L C E →
+          Ten.Model.coherent Ξ →
+            #Ξ = #(Ten.Model.prim L) → Nine.Weights (6 * m) L (Ten.Model.coeff m) (Revision.Sparse.assign Ξ C E)
+'BES.Revision.Sparse.sparse101' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.lemma101 : ∀ {α : Type} [inst : DecidableEq α] {L : Fam α} {m : ℕ},
+  2 ≤ m →
+    Ten.Ordinary m L →
+      (∀ S ⊆ L, Tight S → #S ≠ 4 ∧ #S ≠ 6) →
+        ∃ (Ξ : Finset (Ten.Model m L)),
+          Ten.Model.coherent Ξ ∧
+            #Ξ = #(Ten.Model.prim L) ∧ Nine.Weights (6 * m) L (Ten.Model.coeff m) (Revision.Sparse.assign Ξ ∅ ∅)
+'BES.Revision.Sparse.lemma101' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.gainOf : ∀ {α : Type} [inst : DecidableEq α] {G M L : Fam α} {m : ℕ} {C E : Finset (Fam α)},
+  Nine.Residual 12 m G →
+    2 ≤ m →
+      Eight.Frame G M L C E →
+        ∀ {w : Finset α → ℕ},
+          (∀ (p : Finset α), w p ≤ Ten.cap m L C E p) →
+            ∑ p ∈ Six.allP L, w p + 450 * (4 * #C + 6 * #E) ≤ ∑ p ∈ Six.allP G, Revision.Sparse.update C E w p
+'BES.Revision.Sparse.gainOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.byBlocks : ∀ {α : Type} [inst : DecidableEq α] {G M L : Fam α} {m : ℕ} {C E : Finset (Fam α)}
+  {Ξ : Finset (Ten.Model m L)},
+  Nine.Residual 12 m G →
+    2 ≤ m →
+      Eight.Frame G M L C E →
+        Ten.Model.coherent Ξ →
+          #Ξ = #(Ten.Model.prim L) →
+            Nine.Weights (6 * m) L (Ten.Model.coeff m) (Revision.Sparse.assign Ξ C E) ∧
+              Nine.Weights (12 * m) G (Ten.Model.coeff m) (Revision.Sparse.restored Ξ C E) ∧
+                Nine.Thin G (Revision.Sparse.restored Ξ C E) ∧
+                  ∀ (p : Finset α), Revision.Sparse.restored Ξ C E p ≠ 0 → p ∈ pairs G (6 * m)
+'BES.Revision.Sparse.byBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.lemma111 : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α} {m : ℕ},
+  2 ≤ m →
+    Nine.Residual 12 m G →
+      ∃ (w : Finset α → ℝ),
+        Nine.Weights (12 * m) G (Ten.Model.coeff m) w ∧ Nine.Thin G w ∧ ∀ (p : Finset α), w p ≠ 0 → p ∈ pairs G (6 * m)
+'BES.Revision.Sparse.lemma111' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sparse.light : ∀ {α : Type} [inst : DecidableEq α] {m : ℕ}, 2 ≤ m → Nine.LightInput α m (Ten.Model.coeff m)
+'BES.Revision.Sparse.light' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Subsums.singleSize : ∀ {ι : Type} {I : Finset ι} {f : ι → ℕ} {k j r : ℕ},
+  Revision.Subsums.Avoids I f k → r * j = k → #({i ∈ I | f i = j}) < r
+'BES.Revision.Subsums.singleSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Subsums.completeOnes : ∀ {ι : Type} {I : Finset ι} {f : ι → ℕ}, (∀ i ∈ I, f i = 1) → Revision.Subsums.Full I f
+'BES.Revision.Subsums.completeOnes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Subsums.appendOne : ∀ {ι : Type} [inst : DecidableEq ι] {I : Finset ι} {f : ι → ℕ},
+  Revision.Subsums.Full I f → ∀ x ∉ I, f x ≤ ∑ i ∈ I, f i + 1 → Revision.Subsums.Full (insert x I) f
+'BES.Revision.Subsums.appendOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Subsums.enlarge : ∀ {ι : Type} [DecidableEq ι] {I J : Finset ι} {f : ι → ℕ},
+  Revision.Subsums.Full I f → I ⊆ J → (∀ i ∈ J, f i ≤ ∑ x ∈ I, f x + 1) → Revision.Subsums.Full J f
+'BES.Revision.Subsums.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Subsums.total : ∀ {ι : Type} {I : Finset ι} {f : ι → ℕ}, (∀ i ∈ I, 1 ≤ f i) → #I ≤ ∑ i ∈ I, f i
+'BES.Revision.Subsums.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Subsums.five : ∀ {ι : Type} [DecidableEq ι] {I : Finset ι} {f : ι → ℕ},
+  (∀ i ∈ I, 1 ≤ f i ∧ f i ≤ 3) → Revision.Subsums.Avoids I f 6 → #I ≤ 5
+'BES.Revision.Subsums.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Subsums.eleven : ∀ {ι : Type} [DecidableEq ι] {I : Finset ι} {f : ι → ℕ},
+  (∀ i ∈ I, 1 ≤ f i ∧ f i ≤ 4 ∨ f i = 6) → Revision.Subsums.Avoids I f 12 → #I ≤ 11
+'BES.Revision.Subsums.eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Subsums.localBound : ∀ {α : Type} [inst : DecidableEq α] {H B R : Fam α} {k : ℕ},
+  External.Outside k 12 H B R →
+    ∀ (I : Fam α),
+      (∀ p ∈ I, p ⊆ V B ∧ (Witness R p 1 ∨ Witness R p 2 ∨ Witness R p 3 ∨ Witness R p 4 ∨ Witness R p 6)) → #I ≤ 11
+'BES.Revision.Subsums.localBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Subsums.local94 : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α} {m : ℕ} {w : Finset α → ℝ},
+  Nine.Thin G w → Nine.Local 12 m G (1 / 5) 11 w
+'BES.Revision.Subsums.local94' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Subsums.input94 : ∀ {α : Type} [inst : DecidableEq α] {m : ℕ} {c : ℝ},
+  Nine.LightInput α m c → Nine.Input α 12 m c (1 / 5) 11
+'BES.Revision.Subsums.input94' depends on axioms: [propext, Classical.choice, Quot.sound]
+Revision.Subsums.values : 4 / 5 * (14 * 13 / 2 - 11) - 1 = 63 ∧
+  4 / 5 * (14 * 13 / 2 + 24 - 11) - 1 = 411 / 5 ∧ 4 / 5 * (26 * 25 / 2 - 11) - 1 = 1251 / 5 ∧ 411 / 5 - 72 = 51 / 5
+'BES.Revision.Subsums.values' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Subsums.params94 : ∀ {m : ℕ} {c : ℝ}, 1 ≤ m → 0 < c → c ≤ 3 → Nine.Params 12 m c (1 / 5) 11
+'BES.Revision.Subsums.params94' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Subsums.finite94 : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {m : ℕ} {c : ℝ},
+  2 ≤ m → 0 < c → c ≤ 3 → Nine.LightInput α m c → Adm (12 * m) H → c * ↑(#H) ≤ ↑(#(pairs H (12 * m)))
+'BES.Revision.Subsums.finite94' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Return.casesI : ∀ {α : Type} [inst : DecidableEq α] {G B M L : Fam α} {C E : Finset (Fam α)},
+  Eight.Frame G M L C E →
+    B ∈ E →
+      ∀ {ρ : Seven.Pay α},
+        Seven.Fair ρ →
+          ∑ p ∈ Six.allP B, Eight.bCost C L ρ B p ≤
+            if #(Eight.meet B C) < 3 then 245
+            else if 0 < Eight.cnt (Six.allP B) fun (x : Finset α) => x ∈ Block.near M then 311 else 312
+'BES.Revision.Return.casesI' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Return.casesII : ∀ {α : Type} [inst : DecidableEq α] {G B M L : Fam α} {m : ℕ} {C E : Finset (Fam α)}
+  {l v : Finset α → Prop} {w : Finset α → ℕ},
+  Revision.Blocks.Condition m G →
+    2 ≤ m →
+      Eight.Frame G M L C E →
+        B ∈ E →
+          Revision.Return.Rules L C E l v w →
+            ∑ p ∈ Six.allP B, Revision.Return.bTotal C E w p ≤
+              if #(Eight.meet B C) < 3 then 1290
+              else if 0 < Eight.cnt (Six.allP B) fun (x : Finset α) => x ∈ Block.near M then 1500 else 1440
+'BES.Revision.Return.casesII' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Return.fewBound : ∀ {α : Type} [inst : DecidableEq α] {G B M L : Fam α} {C E : Finset (Fam α)},
+  Eight.Frame G M L C E →
+    B ∈ E →
+      #(Eight.meet B C) < 3 →
+        (Eight.cnt (Six.allP B) fun (x : Finset α) => x ∈ Block.near L) + #(Eight.meet B C) ≤ 2 ∨
+          (Eight.cnt (Six.allP B) fun (x : Finset α) => x ∈ Block.near L) + #(Eight.meet B C) ≤ 7 ∧
+            ∀ q ∈ Six.allP B, ¬Seven.Long L q
+'BES.Revision.Return.fewBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Return.sixBudgetI : ∀ {α : Type} [inst : DecidableEq α] {G B M L : Fam α} {C E : Finset (Fam α)},
+  Eight.Frame G M L C E → B ∈ E → ∀ {ρ : Seven.Pay α}, Seven.Fair ρ → ∑ p ∈ Six.allP B, Eight.bCost C L ρ B p ≤ 312
+'BES.Revision.Return.sixBudgetI' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.extendSix : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α} {E : Finset (Fam α)},
+  (∀ B ∈ E, Seven.Box G B 6) →
+    (↑E).PairwiseDisjoint id → ∃ (M : Fam α) (D : Finset (Fam α)), E ⊆ D ∧ Eight.Strip G M D 6
+'BES.Revision.RowOne.extendSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.packingSlack : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α} {E : Finset (Fam α)},
+  Adm 12 G → (∀ B ∈ E, B ⊆ G ∧ Tight B ∧ #B = 6) → (↑E).PairwiseDisjoint id → 92 * #G + 4 * #E ≤ 31 * #(pairs G 6)
+'BES.Revision.RowOne.packingSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.RowOne.restoredWithSlack : ∀ {α : Type} [inst : DecidableEq α] {G M L : Fam α} {C E : Finset (Fam α)},
+  Eight.Frame G M L C E → 92 * #G + 4 * #E ≤ ∑ p ∈ Six.allP G, Revision.RowOne.afterBlocks L C E p
+'BES.Revision.RowOne.restoredWithSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sampling.Components.inside : ∀ {α : Type} [inst : DecidableEq α] {I : Finset α} {B : α → Fam ℕ}
+  {C : Finset (Finset α)}, Revision.Sampling.Components B I C → ∀ {S : Finset α}, S ∈ C → S ⊆ I
+'BES.Revision.Sampling.Components.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sampling.Components.merge : ∀ {α : Type} [inst : DecidableEq α] {I J : Finset α} {B : α → Fam ℕ}
+  {C D : Finset (Finset α)},
+  Revision.Sampling.Components B J C →
+    Revision.Sampling.Components B (I \ J) D →
+      J ⊆ I → Disjoint (J.biUnion B) ((I \ J).biUnion B) → Disjoint C D ∧ Revision.Sampling.Components B I (C ∪ D)
+'BES.Revision.Sampling.Components.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sampling.Parameters.gain : ∀ {k r b N : ℕ} {p a x c δ : ℝ},
+  Revision.Sampling.Parameters r k b N δ c x a p →
+    0 < δ →
+      ∀ {M H : ℕ} {cost : ℝ},
+        M = N ^ (r + 2) →
+          H = b * N ^ 2 →
+            cost ≤
+                Revision.Sampling.budget (r + 2) r k 1 a * ↑N +
+                  Revision.Sampling.budget (r + 2) r k 2 c * x ^ 2 * ↑N ^ 2 →
+              ↑H * x + δ * cost < δ * (↑M * (p * x ^ b))
+'BES.Revision.Sampling.Parameters.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sampling.allSizes : ∀ {k r b N : ℕ} {E L : ℕ → Seeds.System} {I U : Finset ℕ} {p a x c : ℝ},
+  Construct.Transversals I U E L N (r + 2) b →
+    1 ≤ N →
+      r * k + 2 ≤ #U →
+        0 < x →
+          x ≤ 1 →
+            0 < c →
+              0 ≤ a →
+                a * x ^ b = c * x →
+                  p * ↑N ^ r = a →
+                    ∑ J ∈ Construct.failures k E L I, Construct.price (Construct.unpaid E L) p x J ≤
+                      Revision.Sampling.budget (r + 2) r k 1 a * ↑N +
+                        Revision.Sampling.budget (r + 2) r k 2 c * x ^ 2 * ↑N ^ 2
+'BES.Revision.Sampling.allSizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sampling.analyze : ∀ {k d β : ℕ} {α : Type} [DecidableEq α] {I : Finset α} {E L : α → Seeds.System}
+  {S : Seeds.System},
+  Construct.Batch k d β I E L →
+    2 ≤ k →
+      2 ≤ β ∨ 1 ≤ β ∧ d ∣ 2 →
+        S ⊆ I.biUnion E →
+          Finset.Nonempty S →
+            #S ≤ k →
+              #S + 2 ≤ #(V S) ∧
+                (Tight S →
+                  (3 ≤ #S → d ∣ #S) ∧ (#S ≤ 2 * β + 1 → powersetCard 2 (V S) ⊆ I.biUnion (Construct.shadowAll E)))
+'BES.Revision.Sampling.analyze' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sampling.arbitrarySeed : ∀ {k d β : ℕ} {α : Type} [inst : DecidableEq α] {X : Finset α} {E J : Fam α},
+  2 ≤ k →
+    2 ≤ β →
+      PaperSeed k d β X E J →
+        ∀ {ε : ℝ},
+          0 < ε →
+            ∃ (Y : Finset ℕ) (F : Seeds.System) (P : Seeds.System),
+              PaperSeed k d (2 * β + 1) Y F P ∧ ↑(#E) / ↑(#J) - ε ≤ ↑(#F) / ↑(#P)
+'BES.Revision.Sampling.arbitrarySeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sampling.bankSize : ∀ {B : Seeds.System},
+  (∀ p ∈ B, #p = 2) → ∀ (N : ℕ), #(Revision.Sampling.bank B N) = #B * N ^ 2
+'BES.Revision.Sampling.bankSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Revision.Sampling.budgetNonneg : ∀ (s r k z : ℕ) {a : ℝ}, 0 ≤ a → 0 ≤ Revision.Sampling.budget s r k z a
+'BES.Revision.Sampling.budgetNonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sampling.bySize : ∀ {r q b N : ℕ} {E L : ℕ → Seeds.System} {I U : Finset ℕ} {p a x c : ℝ},
+  Construct.Transversals I U E L N (r + 2) b →
+    1 ≤ N →
+      r * q + 2 ≤ #U →
+        0 < x →
+          x ≤ 1 →
+            0 < c →
+              0 ≤ a →
+                a * x ^ b = c * x →
+                  p * ↑N ^ r = a →
+                    ∀ (k : ℕ),
+                      ∑ J ∈ Construct.failures k E L I with #J = q, Construct.price (Construct.unpaid E L) p x J ≤
+                        Revision.Sampling.record (r + 2) (r * q + 1) q * a ^ q * ↑N +
+                          Revision.Sampling.record (r + 2) (r * q + 2) q * c ^ q * x ^ 2 * ↑N ^ 2
+'BES.Revision.Sampling.bySize' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sampling.componentFormula : ∀ {α : Type} [inst : DecidableEq α] {I : Finset α} {X : α → Finset ℕ}
+  {B : α → Fam ℕ},
+  Construct.Fits X B I →
+    Construct.Thin X I →
+      I.Nonempty →
+        ∃ (C : Finset (Finset α)), Revision.Sampling.Components B I C ∧ Construct.vol B I + #C = #I + #(I.biUnion B)
+'BES.Revision.Sampling.componentFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sampling.connectedCount : ∀ {α : Type} [inst : DecidableEq α] {I : Finset α} {X : α → Finset ℕ}
+  {B : α → Fam ℕ},
+  Construct.Fits X B I →
+    Construct.Thin X I →
+      Revision.Sampling.Connected B I →
+        Construct.vol X I + 2 = 2 * #I + #(I.biUnion X) ∧ Construct.vol B I + 1 = #I + #(I.biUnion B)
+'BES.Revision.Sampling.connectedCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sampling.connectedOfMany : ∀ {α : Type} [inst : DecidableEq α] {I : Finset α} {X : α → Finset ℕ}
+  {B : α → Fam ℕ},
+  Construct.Fits X B I →
+    Construct.Thin X I → I.Nonempty → #I + #(I.biUnion B) ≤ Construct.vol B I + 1 → Revision.Sampling.Connected B I
+'BES.Revision.Sampling.connectedOfMany' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sampling.costOn : ∀ {r q s N : ℕ} {p a x : ℝ} {α γ : Type} [DecidableEq α] [inst : DecidableEq γ]
+  {I : Finset α} {X : α → Finset γ} {U : Finset γ} {D : Finset (Finset α)} {B : α → Seeds.System} {z : ℕ} {v : ℝ},
+  1 ≤ N →
+    p * ↑N ^ r = a →
+      0 ≤ v →
+        Set.InjOn X ↑I →
+          #U = s * N →
+            r * q + z ≤ #U →
+              (∀ J ∈ D, J ⊆ I ∧ J.biUnion X ⊆ U ∧ #(J.biUnion X) ≤ r * q + z) →
+                (∀ J ∈ D, #J = q ∧ a ^ q * x ^ #(J.biUnion B) ≤ v) →
+                  ∑ J ∈ D, Construct.price B p x J ≤ Revision.Sampling.record s (r * q + z) q * v * ↑N ^ z
+'BES.Revision.Sampling.costOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sampling.dense : ∀ {k : ℕ} {F : Seeds.System},
+  2 ≤ k → Adm k F → Finset.Nonempty F → Construct.Dense k (↑(#F) / (2 * ↑(#(pairs F (k / 2)))))
+'BES.Revision.Sampling.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sampling.eachShares : ∀ {α : Type} [inst : DecidableEq α] {I : Finset α} {X : α → Finset ℕ} {B : α → Fam ℕ}
+  {i : α},
+  Construct.Fits X B I →
+    Construct.Thin X I →
+      2 ≤ #I → #I + #(I.biUnion B) ≤ Construct.vol B I + 1 → i ∈ I → ∃ p ∈ B i, p ∈ (I.erase i).biUnion B
+'BES.Revision.Sampling.eachShares' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sampling.exactTransversals : ∀ {k d β N : ℕ} {F P : Seeds.System},
+  Seeds.Valid k d β F P →
+    1 ≤ N →
+      ∃ (I : Finset ℕ) (U : Finset ℕ) (E : ℕ → Seeds.System) (L : ℕ → Seeds.System) (W : Seeds.System),
+        Construct.Transversals I U E L N (#(V F)) #(powersetCard 2 (V F) \ P) ∧
+          #W = #(powersetCard 2 (V F) \ P) * N ^ 2 ∧
+            (∀ i ∈ I, Construct.unpaid E L i ⊆ W) ∧
+              (∀ i ∈ I, Seeds.Valid k d β (E i) (L i)) ∧
+                (∀ i ∈ I, #(E i) = #F) ∧ (∀ i ∈ I, #(L i) = #P) ∧ (Adm k F → ∀ i ∈ I, Adm k (E i))
+'BES.Revision.Sampling.exactTransversals' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sampling.inside : ∀ {k d β : ℕ} {α : Type} [DecidableEq α] {I : Finset α} {E L : α → Seeds.System}
+  {S : Seeds.System},
+  Construct.Batch k d β I E L →
+    2 ≤ k →
+      2 ≤ β ∨ 1 ≤ β ∧ d ∣ 2 →
+        S ⊆ I.biUnion E → Tight S → #S ≤ k → (3 ≤ #S → d ∣ #S) ∧ (#S ≤ 2 * β + 1 → ∃ i ∈ I, S ⊆ E i)
+'BES.Revision.Sampling.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sampling.lift32 : ∀ {k : ℕ}, 2 ≤ k → ∀ (d : ℕ), Seeds.Lift k d
+'BES.Revision.Sampling.lift32' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sampling.liftWith : ∀ {k d β : ℕ} {F P : Seeds.System},
+  2 ≤ k →
+    1 ≤ β →
+      2 ≤ β ∨ 1 ≤ β ∧ d ∣ 2 →
+        Seeds.Valid k d β F P →
+          ∀ {ε : ℝ},
+            0 < ε →
+              ∃ (G : Seeds.System) (Q : Seeds.System),
+                Seeds.Valid k d (2 * β + 1) G Q ∧
+                  Seeds.ratio F P - ε ≤ Seeds.ratio G Q ∧ (k ≤ 2 * β + 1 → Adm k F → Adm k G)
+'BES.Revision.Sampling.liftWith' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sampling.markedSub : ∀ {N : ℕ} (F P : Seeds.System) (z : ↥(V F) → Fin N),
+  powersetCard 2 (V (Construct.warp (Construct.mark z) F)) \ Construct.warp (Construct.mark z) P ⊆
+    Revision.Sampling.bank (powersetCard 2 (V F) \ P) N
+'BES.Revision.Sampling.markedSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sampling.packing : ∀ {k : ℕ}, 2 ≤ k → Construct.PackAll k
+'BES.Revision.Sampling.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sampling.profitableOutcome : ∀ {k r b N : ℕ} {E L : ℕ → Seeds.System} {I U : Finset ℕ} {p a x c δ : ℝ}
+  {W : Seeds.System},
+  Construct.Transversals I U E L N (r + 2) b →
+    Revision.Sampling.Parameters r k b N δ c x a p →
+      0 < δ →
+        #W = b * N ^ 2 →
+          (∀ i ∈ I, Construct.unpaid E L i ⊆ W) →
+            ∃ M ⊆ I, ↑(#(M.biUnion (Construct.unpaid E L))) + δ * ↑(#(Construct.failures k E L M)) < δ * ↑(#M)
+'BES.Revision.Sampling.profitableOutcome' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sampling.project : ∀ {N : ℕ} {p t : Finset ℕ},
+  t ∈ Revision.Sampling.fibre p N → image (fun (v : ℕ) => (Nat.unpair v).1) t = p
+'BES.Revision.Sampling.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sampling.selectParameters : ∀ {r : ℕ} {δ : ℝ},
+  1 ≤ r → 0 < δ → ∀ (k b : ℕ), ∃ (N : ℕ) (c : ℝ) (x : ℝ) (a : ℝ) (p : ℝ), Revision.Sampling.Parameters r k b N δ c x a p
+'BES.Revision.Sampling.selectParameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sampling.sharpCopies : ∀ {k d β : ℕ} {F P : Seeds.System} {δ : ℝ},
+  Seeds.Valid k d β F P →
+    0 < δ →
+      ∃ (I : Finset ℕ) (E : ℕ → Seeds.System) (L : ℕ → Seeds.System),
+        (∀ i ∈ I, Seeds.Valid k d β (E i) (L i)) ∧
+          (∀ i ∈ I, #(E i) = #F) ∧
+            (∀ i ∈ I, #(L i) = #P) ∧
+              ↑(#(I.biUnion (Construct.unpaid E L))) + δ * ↑(#(Construct.failures k E L I)) < δ * ↑(#I) ∧
+                (Adm k F → ∀ i ∈ I, Adm k (E i))
+'BES.Revision.Sampling.sharpCopies' depends on axioms: [propext, Classical.choice, Quot.sound]
+Revision.Sampling.sharpProfitable : ∀ (k d : ℕ), Construct.Profitable k d
+'BES.Revision.Sampling.sharpProfitable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sampling.supportCount : ∀ {r q s N : ℕ} {α γ : Type} [DecidableEq α] [inst : DecidableEq γ] {I : Finset α}
+  {X : α → Finset γ} {U : Finset γ} {D : Finset (Finset α)},
+  Set.InjOn X ↑I →
+    #U = s * N →
+      r ≤ #U →
+        (∀ J ∈ D, J ⊆ I ∧ J.biUnion X ⊆ U ∧ #(J.biUnion X) ≤ r) →
+          (∀ J ∈ D, #J = q) → ↑(#D) ≤ Revision.Sampling.record s r q * ↑N ^ r
+'BES.Revision.Sampling.supportCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Sampling.valid : ∀ {k d β : ℕ} {α : Type} [DecidableEq α] {I : Finset α} {E L : α → Seeds.System},
+  Construct.Batch k d β I E L →
+    2 ≤ k →
+      2 ≤ β ∨ 1 ≤ β ∧ d ∣ 2 → I.Nonempty → Seeds.Valid k d (2 * β + 1) (I.biUnion E) (I.biUnion (Construct.shadowAll E))
+'BES.Revision.Sampling.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Revision.revisedLower : ∀ (k : ℕ), 8 ≤ k → Even k → ∀ b < answer k, ∀ᶠ (n : ℕ) in atTop, b < density k n
+'BES.Revision.revisedLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Revision.Restore.overlapBound : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {I : Finset (Six.Pack α)}
+  {allowSix : Bool},
+  Adm (d * m) H →
+    (∀ z ∈ I, Revision.Restore.Available allowSix d m H z) →
+      (↑I).PairwiseDisjoint Six.Pack.B →
+        Six.volume I ≤ #(Six.base I) + #I ∧ (I.Nonempty → Six.volume I + 1 ≤ #(Six.base I) + #I)
+'BES.Revision.Restore.overlapBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.criterion : ∀ {k e p : ℕ},
+  2 ≤ k →
+    (Templates.optimum k e p ↔
+      (k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 6 ∨ 12 ∣ k) ∧
+        ∃ (t : ℕ), 1 ≤ t ∧ e = t * (Templates.counts k).1 ∧ p = t * (Templates.counts k).2)
+'BES.Templates.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.allParameters : ∀ {k : ℕ},
+  2 ≤ k → IsLUB (Templates.ratios k) (piBES k) ∧ (piBES k ∈ Templates.ratios k ↔ k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 6 ∨ 12 ∣ k)
+'BES.Templates.allParameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.allDensities : ∀ {k : ℕ},
+  2 ≤ k →
+    Tendsto (density k) atTop
+      (𝓝
+        (if ¬2 ∣ k then 1 / 5
+        else if k = 2 then 1 / 6 else if k = 4 then 7 / 36 else if k = 6 then 61 / 330 else answer k))
+'BES.Templates.allDensities' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.allFacts : ∀ {k : ℕ},
+  2 ≤ k →
+    Tendsto (density k) atTop
+        (𝓝
+          (if ¬2 ∣ k then 1 / 5
+          else if k = 2 then 1 / 6 else if k = 4 then 7 / 36 else if k = 6 then 61 / 330 else answer k)) ∧
+      IsLUB (Templates.ratios k) (piBES k) ∧
+        (piBES k ∈ Templates.ratios k ↔ k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 6 ∨ 12 ∣ k) ∧
+          (∀ (e p : ℕ),
+              Templates.feasible k e p →
+                ¬(k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 6 ∨ 12 ∣ k) →
+                  1 / (2 * ↑(Templates.factor k) * ↑p) ≤ piBES k - ↑e / (2 * ↑p) ∧
+                    piBES k / (↑(Templates.factor k) * ↑e + 1) ≤ piBES k - ↑e / (2 * ↑p)) ∧
+            (∀ (E P : ℕ → ℕ),
+                (∀ (i : ℕ), Templates.feasible k (E i) (P i)) →
+                  ¬(k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 6 ∨ 12 ∣ k) →
+                    Tendsto (fun (i : ℕ) => ↑(E i) / (2 * ↑(P i))) atTop (𝓝 (piBES k)) → Tendsto E atTop atTop) ∧
+              ∀ (e p : ℕ),
+                Templates.optimum k e p ↔
+                  (k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 6 ∨ 12 ∣ k) ∧
+                    ∃ (t : ℕ), 1 ≤ t ∧ e = t * (Templates.counts k).1 ∧ p = t * (Templates.counts k).2
+'BES.Templates.allFacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.proportional : ∀ {e p d : ℕ},
+  0 < e → p * (2 * d + 1) = e * (6 * d + 2) → ∃ (t : ℕ), 1 ≤ t ∧ e = t * (2 * d + 1) ∧ p = t * (6 * d + 2)
+'BES.Templates.proportional' depends on axioms: [propext, Quot.sound]
+@Templates.exactRatio : ∀ {e p d : ℕ},
+  0 < p → (↑e / (2 * ↑p) = (2 * ↑d + 1) / (12 * ↑d + 4) ↔ p * (2 * d + 1) = e * (6 * d + 2))
+'BES.Templates.exactRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.ratioIff : ∀ {e p a b : ℕ}, 0 < p → 0 < b → (↑e / (2 * ↑p) = ↑a / (2 * ↑b) ↔ p * a = e * b)
+'BES.Templates.ratioIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.coprimeScale : ∀ {e p a b : ℕ},
+  0 < a → 0 < e → a.Coprime b → p * a = e * b → ∃ (t : ℕ), 1 ≤ t ∧ e = t * a ∧ p = t * b
+'BES.Templates.coprimeScale' depends on axioms: [propext, Quot.sound]
+@Templates.blocked : ∀ {α : Type} [inst : DecidableEq α] {G S : Fam α} {k d : ℕ},
+  Adm k G → S ⊆ G → Tight S → #S + d ≤ k → (∀ F ⊆ G, Tight F → #F ≠ #S + d) → External.Outside k d G S (G \ S)
+'BES.Templates.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.shadowStep : ∀ {α : Type} [inst : DecidableEq α] {G S : Fam α} {p : Finset α} {k : ℕ},
+  Adm k G →
+    S ⊆ G →
+      Tight S →
+        #S < k →
+          p ∈ TypeA.gaps S →
+            p ∈ Block.shadow G → ∃ T ⊆ G, Tight T ∧ #T = #S + 1 ∧ #(Block.shadow T) ≤ #(Block.shadow S) + 3
+'BES.Templates.shadowStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.missing : ∀ {α : Type} [inst : DecidableEq α] {S : Fam α},
+  Tight S → 2 ≤ #S → #(Block.shadow S) < 3 * #S → 0 < #(TypeA.gaps S) ∧ (4 ≤ #S → #S ≤ #(TypeA.gaps S))
+'BES.Templates.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.noRepeatedPair : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α} {p e f : Finset α} {k : ℕ},
+  Adm k G → 8 ≤ k → Even k → pairs G (k / 2) ⊆ Block.shadow G → e ∈ G → f ∈ G → e ≠ f → #p = 2 → p ⊆ e → p ⊆ f → False
+'BES.Templates.noRepeatedPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.closedShadow : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α} {k : ℕ},
+  Adm k G → 8 ≤ k → Even k → pairs G (k / 2) ⊆ Block.shadow G → #(Block.shadow G) = 3 * #G
+'BES.Templates.closedShadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.strictForest : ∀ {α : Type} [DecidableEq α] {ι : Type} [DecidableEq ι] {I : Finset ι} {M : ι → Fam α},
+  TypeA.Forest I M → ∀ (W : Fam α), Finset.Nonempty W → (∀ i ∈ I, M i ⊆ W) → (∀ i ∈ I, 2 ≤ #(M i)) → #I < #W
+'BES.Templates.strictForest' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.chooseLinks : ∀ {α : Type} [inst : DecidableEq α] {k : ℕ} {G : Fam α} {I : Finset (Fam α)},
+  Adm k G →
+    I ⊆ GlobalCount.branches G →
+      Charge.Shut G I → Charge.Linked I → ∃ (C : Finset (Fam α)), Templates.LinkedSet G I C ∧ #I ≤ #C + 1
+'BES.Templates.chooseLinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.chargeStrict : ∀ {α : Type} [inst : DecidableEq α] {k : ℕ} {G : Fam α} {I : Finset (Fam α)},
+  Adm k G →
+    2 ≤ k →
+      I ⊆ GlobalCount.branches G →
+        Charge.Shut G I →
+          I.Nonempty →
+            ∃ (C : Finset (Fam α)),
+              Templates.LinkedSet G I C ∧ 9 * ∑ B ∈ I, #B < 3 * #(I.biUnion Block.near) + #I + 2 * #C
+'BES.Templates.chargeStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.strictCore : ∀ {α : Type} [inst : DecidableEq α] {k : ℕ} {G : Fam α},
+  Adm k G → 12 ≤ k → 6 ∣ k → Six.NoSix G → Finset.Nonempty G → 11 * #G < 4 * #(pairs G 4)
+'BES.Templates.strictCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+Templates.diamondCounts : #Templates.twoEdges = 2 ∧ #Templates.fivePairs = 5
+'BES.Templates.diamondCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Templates.diamondSeed : ∀ (k : ℕ), Seeds.Valid k 2 1 Templates.twoEdges Templates.fivePairs
+'BES.Templates.diamondSeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Templates.threeSeed : Adm 3 Templates.twoEdges ∧ pairs Templates.twoEdges 1 ⊆ Templates.fivePairs
+'BES.Templates.threeSeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.strictOdd : ∀ {k : ℕ} {α : Type} [inst : DecidableEq α] {G : Fam α},
+  Adm k G → 4 ≤ k → Finset.Nonempty G → 5 * #G < 2 * #(pairs G (k / 2))
+'BES.Templates.strictOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.strict51 : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α} {k : ℕ},
+  Adm k G → 8 ≤ k → Even k → Finset.Nonempty G → 8 * #G < 3 * #(pairs G (k / 2))
+'BES.Templates.strict51' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.atMostOne : ∀ {α : Type} [inst : DecidableEq α] {k : ℕ} {G F : Fam α},
+  Adm k G →
+    12 ≤ k → Six.NoSix G → F ⊆ G → Tight F → #F = 4 → #((powersetCard 2 (V F) ∩ Block.near G) \ Block.near F) < 2
+'BES.Templates.atMostOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.fewMarks : ∀ {α : Type} [inst : DecidableEq α] {k : ℕ} {G K F M : Fam α},
+  Adm k G →
+    12 ≤ k →
+      Six.NoSix G →
+        pairs G 4 ⊆ Block.near G → F ⊆ G → Tight F → #F = 4 → 3 ≤ #K → (∀ p ∈ M, Growth.Mark F F K p) → #M < 2
+'BES.Templates.fewMarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.allLinks : ∀ {α : Type} [inst : DecidableEq α] {k : ℕ} {G K : Fam α},
+  Adm k G →
+    12 ≤ k →
+      Six.NoSix G →
+        pairs G 4 ⊆ Block.near G →
+          Growth.Kernel G K → #(TypeA.gaps K) = 2 ∧ ∀ p ∈ TypeA.gaps K, Six.Record3 G K p ∧ p ∉ Block.shadow G
+'BES.Templates.allLinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.onNaturals : ∀ {α : Type} [inst : DecidableEq α] {F : Fam α} {k : ℕ},
+  Adm k F → Finset.Nonempty F → Templates.feasible k (#F) #(pairs F (k / 2))
+'BES.Templates.onNaturals' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.positive : ∀ {k e p : ℕ}, 2 ≤ k → Templates.feasible k e p → 0 < e ∧ 0 < p
+'BES.Templates.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.upper : ∀ {k e p : ℕ}, 2 ≤ k → Templates.feasible k e p → ↑e / (2 * ↑p) ≤ piBES k
+'BES.Templates.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.supremum : ∀ {k : ℕ}, 2 ≤ k → IsLUB (Templates.ratios k) (piBES k)
+'BES.Templates.supremum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.add : ∀ {k e p u v : ℕ},
+  Templates.feasible k e p → Templates.feasible k u v → Templates.feasible k (e + u) (p + v)
+'BES.Templates.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.scale : ∀ {k e p : ℕ}, Templates.feasible k e p → ∀ (t : ℕ), 1 ≤ t → Templates.feasible k (t * e) (t * p)
+'BES.Templates.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.restoredHalf : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {allowSix : Bool}
+  {l : List (Six.Pack α)},
+  Adm (d * m) H →
+    2 ≤ d * m → Revision.Restore.Procedure allowSix d m H l → Revision.Restore.restored d l ⊆ pairs H (d * m / 2)
+'BES.Templates.restoredHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.strictGain : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {allowSix : Bool}
+  {l : List (Six.Pack α)} {w : Finset α → ℝ},
+  Adm (d * m) H →
+    Revision.Restore.Procedure allowSix d m H l →
+      l ≠ [] →
+        (∀ (p : Finset α), 0 ≤ w p ∧ w p ≤ 1) →
+          Revision.Restore.estimate d w H l + 1 ≤ ∑ p ∈ Revision.Restore.restored d l, (1 - w p)
+'BES.Templates.strictGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.strictRestore : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {d m : ℕ} {allowSix : Bool}
+  {l : List (Six.Pack α)} {w : Finset α → ℝ} {c : ℝ},
+  Adm (d * m) H →
+    2 ≤ d * m →
+      Revision.Restore.Procedure allowSix d m H l →
+        l ≠ [] →
+          Nine.Weights (d * m) (Revision.Restore.after H l) c w →
+            (∀ (p : Finset α), w p ≠ 0 → p ∈ pairs (Revision.Restore.after H l) (d * m / 2)) →
+              c * ↑(#H) ≤ c * ↑(#(Revision.Restore.after H l)) + Revision.Restore.estimate d w H l →
+                c * ↑(#H) + 1 ≤ ↑(#(pairs H (d * m / 2)))
+'BES.Templates.strictRestore' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.emptyLoss : ∀ {α : Type} [inst : DecidableEq α] {H B : Fam α} {C : Finset (Fam α)},
+  Adm 18 H → Eight.Strip H ∅ C 6 → B ∈ C → ∑ p ∈ Six.allP B, Revision.Eighteen.deduction ∅ C B p ≤ 1
+'BES.Templates.emptyLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.strict18 : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α},
+  Adm 18 H → Finset.Nonempty H → 11 * #H < 4 * #(pairs H 6)
+'BES.Templates.strict18' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.halfWeights : ∀ {α : Type} [inst : DecidableEq α] {G : Fam α} {m : ℕ},
+  2 ≤ m →
+    ∀ {M : Fam α},
+      (∀ p ∈ M, Six.Nested G p) →
+        ∀ (p : Finset α), Revision.SixCase.wt (Block.near G) (pairs G 3) M p ≠ 0 → p ∈ pairs G (6 * m / 2)
+'BES.Templates.halfWeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.strict62 : ∀ {α : Type} [inst : DecidableEq α] {H : Fam α} {m : ℕ},
+  Adm (6 * m) H → 2 ≤ m → Finset.Nonempty H → 11 * #H < 4 * #(pairs H (6 * m / 2))
+'BES.Templates.strict62' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.oddValue : ∀ {k : ℕ}, 3 ≤ k → ¬2 ∣ k → piBES k = 1 / 5
+'BES.Templates.oddValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.oddStrict : ∀ {k e p : ℕ}, 5 ≤ k → ¬2 ∣ k → Templates.feasible k e p → ↑e / (2 * ↑p) < piBES k
+'BES.Templates.oddStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.saturate : ∀ {k p a b : ℕ},
+  2 ≤ k → Templates.feasible k a p → p ≤ b → piBES k = ↑a / (2 * ↑b) → Templates.feasible k a b
+'BES.Templates.saturate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.smallSizes : ∀ {k e p a b : ℕ},
+  2 ≤ k →
+    Templates.feasible k a b →
+      piBES k = ↑a / (2 * ↑b) → a.Coprime b → (Templates.optimum k e p ↔ ∃ (t : ℕ), 1 ≤ t ∧ e = t * a ∧ p = t * b)
+'BES.Templates.smallSizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.sizeTwo : ∀ {e p : ℕ}, Templates.optimum 2 e p ↔ ∃ (t : ℕ), 1 ≤ t ∧ e = t * 1 ∧ p = t * 3
+'BES.Templates.sizeTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.sizeThree : ∀ {e p : ℕ}, Templates.optimum 3 e p ↔ ∃ (t : ℕ), 1 ≤ t ∧ e = t * 2 ∧ p = t * 5
+'BES.Templates.sizeThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.sizeFour : ∀ {e p : ℕ}, Templates.optimum 4 e p ↔ ∃ (t : ℕ), 1 ≤ t ∧ e = t * 7 ∧ p = t * 18
+'BES.Templates.sizeFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.sizeSix : ∀ {e p : ℕ}, Templates.optimum 6 e p ↔ ∃ (t : ℕ), 1 ≤ t ∧ e = t * 61 ∧ p = t * 165
+'BES.Templates.sizeSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Construct.exactPayment : ∀ {n k : ℕ},
+  4 ≤ k → k ≤ 4 * n → pairs (Construct.sys (Construct.full n)) (k / 2) = Tree.taken (Construct.full n)
+'BES.Construct.exactPayment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.firstTemplate : ∀ {k : ℕ}, 8 ≤ k → Even k → 12 ∣ k → Templates.feasible k (2 * D k + 1) (6 * D k + 2)
+'BES.Templates.firstTemplate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.onlyTwelve : ∀ {k e p : ℕ}, 8 ≤ k → Even k → Templates.feasible k e p → ↑e / (2 * ↑p) = piBES k → 12 ∣ k
+'BES.Templates.onlyTwelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.sizeCriterion : ∀ {k e p : ℕ},
+  8 ≤ k →
+    Even k →
+      (Templates.feasible k e p ∧ ↑e / (2 * ↑p) = piBES k ↔
+        12 ∣ k ∧ ∃ (t : ℕ), 1 ≤ t ∧ e = t * (2 * D k + 1) ∧ p = t * (6 * D k + 2))
+'BES.Templates.sizeCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.attained : ∀ {k : ℕ}, 8 ≤ k → Even k → (piBES k ∈ Templates.ratios k ↔ 12 ∣ k)
+'BES.Templates.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.across : ∀ {α : Type} [inst : DecidableEq α] {H G S : Fam α} {k : ℕ},
+  Adm k H → Adm k G → #(V H ∩ V G) ≤ 1 → S ⊆ H ∪ G → #S ≤ k → S ⊆ H ∨ S ⊆ G ∨ #S + 3 ≤ #(V S)
+'BES.Templates.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.combine : ∀ {α : Type} [inst : DecidableEq α] {H G : Fam α} {k r : ℕ},
+  Adm k H →
+    Adm k G →
+      #(V H ∩ V G) ≤ 1 → r ≤ k → Adm k (H ∪ G) ∧ #(H ∪ G) = #H + #G ∧ #(pairs (H ∪ G) r) = #(pairs H r) + #(pairs G r)
+'BES.Templates.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.rounding : ∀ {e p a b : ℕ} {x : ℝ},
+  0 < p →
+    0 < b →
+      b * e < a * p → x = ↑a / (2 * ↑b) → 1 / (2 * ↑b * ↑p) ≤ x - ↑e / (2 * ↑p) ∧ x / (↑b * ↑e + 1) ≤ x - ↑e / (2 * ↑p)
+'BES.Templates.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.gap : ∀ {k e p : ℕ},
+  2 ≤ k →
+    ¬(k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 6 ∨ 12 ∣ k) →
+      Templates.feasible k e p →
+        1 / (2 * ↑(Templates.factor k) * ↑p) ≤ piBES k - ↑e / (2 * ↑p) ∧
+          piBES k / (↑(Templates.factor k) * ↑e + 1) ≤ piBES k - ↑e / (2 * ↑p)
+'BES.Templates.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Templates.unboundedSize : ∀ {k : ℕ},
+  2 ≤ k →
+    ¬(k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 6 ∨ 12 ∣ k) →
+      ∀ {E P : ℕ → ℕ},
+        (∀ (i : ℕ), Templates.feasible k (E i) (P i)) →
+          Tendsto (fun (i : ℕ) => ↑(E i) / (2 * ↑(P i))) atTop (𝓝 (piBES k)) → Tendsto E atTop atTop
+'BES.Templates.unboundedSize' depends on axioms: [propext, Classical.choice, Quot.sound]

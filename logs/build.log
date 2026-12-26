@@ -1,0 +1,481 @@
+ℹ [5799/5949] Built EvenBES (5.8s)
+info: EvenBES.lean:128:0: 'BES.monoV' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EvenBES.lean:129:0: 'BES.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EvenBES.lean:130:0: 'BES.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EvenBES.lean:131:0: 'BES.uncross' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EvenBES.lean:132:0: 'BES.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EvenBES.lean:133:0: 'BES.count51' depends on axioms: [propext, Quot.sound]
+info: EvenBES.lean:134:0: 'BES.capacity94' depends on axioms: [propext, Quot.sound]
+info: EvenBES.lean:135:0: 'BES.multi11' depends on axioms: [propext, Quot.sound]
+info: EvenBES.lean:136:0: 'BES.exactSteps' depends on axioms: [propext]
+info: EvenBES.lean:137:0: 'BES.firstNine' depends on axioms: [propext]
+info: EvenBES.lean:138:0: 'BES.totals' depends on axioms: [propext]
+info: EvenBES.lean:173:0: 'BES.multi8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EvenBES.lean:174:0: 'BES.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EvenBES.lean:180:0: 'BES.short82' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5803/6543] Built Lemma82 (3.2s)
+info: Lemma82.lean:373:0: 'BES.Block.interface' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lemma82.lean:374:0: 'BES.Block.tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lemma82.lean:375:0: 'BES.Block.branchCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lemma82.lean:376:0: 'BES.Block.partitionExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lemma82.lean:377:0: 'BES.Block.shadowCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lemma82.lean:378:0: 'BES.Block.packJoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lemma82.lean:379:0: 'BES.Block.noOverlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lemma82.lean:380:0: 'BES.Block.forestSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lemma82.lean:381:0: 'BES.Block.forestCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lemma82.lean:382:0: 'BES.Block.shortPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lemma82.lean:383:0: 'BES.Block.uncovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lemma82.lean:384:0: 'BES.Block.lemma82' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lemma82.lean:385:0: @lemma82 : ∀ {α : Type} [inst : DecidableEq α] {G C : Fam α},
+  Adm 12 G → C ⊆ G → Tight C → (#C = 4 → #(U C) ≤ 4) ∧ (#C = 6 → #(U C) ≤ 12)
+ℹ [5806/6543] Built External (2.8s)
+info: External.lean:110:0: 'BES.External.interface' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: External.lean:111:0: 'BES.External.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: External.lean:112:0: 'BES.External.claim92' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: External.lean:113:0: 'BES.External.hitBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: External.lean:114:0: 'BES.External.local94' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5807/6543] Built Statement (5.1s)
+info: Statement.lean:111:0: 'BES.attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Statement.lean:112:0: 'BES.pair_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Statement.lean:113:0: 'BES.finiteUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Statement.lean:114:0: 'BES.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Statement.lean:115:0: 'BES.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5808/6543] Built Chains (3.7s)
+info: Chains.lean:195:0: 'BES.Chains.splitTight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Chains.lean:196:0: 'BES.Chains.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Chains.lean:197:0: 'BES.Chains.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Chains.lean:198:0: 'BES.Chains.lemma54' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Chains.lean:199:0: 'BES.Chains.noCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5815/6543] Built Lemma52 (5.4s)
+info: Lemma52.lean:465:0: 'BES.Incidence.component_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lemma52.lean:466:0: 'BES.Incidence.componentExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lemma52.lean:467:0: 'BES.Incidence.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lemma52.lean:468:0: 'BES.Incidence.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lemma52.lean:469:0: 'BES.Incidence.choosePart' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lemma52.lean:470:0: 'BES.Incidence.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lemma52.lean:471:0: 'BES.Incidence.truncate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lemma52.lean:472:0: 'BES.Incidence.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lemma52.lean:473:0: 'BES.Incidence.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lemma52.lean:474:0: 'BES.Incidence.extractK' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lemma52.lean:475:0: 'BES.Incidence.cycleCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lemma52.lean:476:0: 'BES.Incidence.cycleExtract' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lemma52.lean:477:0: 'BES.Incidence.acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lemma52.lean:478:0: 'BES.Incidence.lemma52' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lemma52.lean:479:0: 'BES.Incidence.lemma52_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lemma52.lean:480:0: 'BES.Incidence.lemma52_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [5816/6543] Built TemplateArithmetic (7.7s)
+✔ [5817/6543] Built Prune (2.5s)
+✔ [5818/6543] Built Repeat (7.8s)
+ℹ [5821/6543] Built Recurrence (4.9s)
+info: Recurrence.lean:122:0: 'BES.Rec.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Recurrence.lean:123:0: 'BES.Rec.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Recurrence.lean:124:0: 'BES.Rec.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Recurrence.lean:125:0: 'BES.Rec.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Recurrence.lean:126:0: 'BES.Rec.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5830/6543] Built Seeds (3.6s)
+info: Seeds.lean:109:0: 'BES.Seeds.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seeds.lean:110:0: 'BES.Seeds.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seeds.lean:111:0: 'BES.Seeds.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seeds.lean:112:0: 'BES.Seeds.lower3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Seeds.lean:113:0: 'BES.Seeds.lower4' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5831/6543] Built Reserve (5.2s)
+info: Reserve.lean:225:0: 'BES.Reserve.leave' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Reserve.lean:226:0: 'BES.Reserve.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Reserve.lean:227:0: 'BES.Reserve.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Reserve.lean:228:0: 'BES.Reserve.lemma53' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5832/6543] Built GlobalCount (5.6s)
+info: GlobalCount.lean:153:0: 'BES.GlobalCount.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalCount.lean:154:0: 'BES.GlobalCount.incidences' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalCount.lean:155:0: 'BES.GlobalCount.global' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalCount.lean:156:0: 'BES.GlobalCount.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GlobalCount.lean:157:0: 'BES.GlobalCount.densityBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [5833/6543] Built PruneStep (4.7s)
+✔ [5834/6543] Built RevisionComponents (5.0s)
+✔ [5841/6543] Built TreeBase (2.6s)
+✔ [5846/6543] Built RepeatCore (3.1s)
+✔ [5851/6543] Built Coin (4.2s)
+✔ [5852/6543] Built Warp (5.3s)
+ℹ [5853/6543] Built Asymptotic (14s)
+info: Asymptotic.lean:83:0: 'BES.Rec.decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Asymptotic.lean:84:0: 'BES.Rec.candidateLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Asymptotic.lean:85:0: 'BES.Rec.candidateRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Asymptotic.lean:137:0: 'BES.Rec.evenLimits' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5854/6543] Built Diamond (5.0s)
+info: Diamond.lean:360:0: 'BES.Diamond.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diamond.lean:361:0: 'BES.Diamond.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diamond.lean:362:0: 'BES.Diamond.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diamond.lean:363:0: 'BES.Diamond.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diamond.lean:364:0: 'BES.Diamond.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diamond.lean:365:0: 'BES.Diamond.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diamond.lean:366:0: 'BES.Diamond.construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diamond.lean:367:0: 'BES.Diamond.strictLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [5855/6543] Built SmallBase (3.2s)
+ℹ [5856/6543] Built TypeA (6.9s)
+info: TypeA.lean:242:0: 'BES.TypeA.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TypeA.lean:243:0: 'BES.TypeA.lemma55' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TypeA.lean:355:0: 'BES.TypeA.paper55' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [5863/6543] Built RepeatParts (3.6s)
+✔ [5872/6543] Built CoinPick (2.5s)
+✔ [5873/6543] Built TreeLeaf (4.1s)
+✔ [5874/6543] Built ThinCount (3.8s)
+✔ [5875/6543] Built TileLocal (4.7s)
+✔ [5876/6543] Built TileData (6.3s)
+ℹ [5877/6543] Built Twelve (7.1s)
+info: Twelve.lean:274:0: 'BES.Twelve.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Twelve.lean:275:0: 'BES.Twelve.newDebt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Twelve.lean:276:0: 'BES.Twelve.fuelStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Twelve.lean:277:0: 'BES.Twelve.exactStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Twelve.lean:278:0: 'BES.Twelve.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Twelve.lean:279:0: 'BES.Twelve.finite12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Twelve.lean:280:0: 'BES.Twelve.lower12' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [5878/6543] Built SmallPoint (6.2s)
+✔ [5879/6543] Built TemplateClosure (4.6s)
+ℹ [5883/6543] Built TypeB (5.9s)
+info: TypeB.lean:175:0: 'BES.TypeB.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TypeB.lean:176:0: 'BES.TypeB.stockForce' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TypeB.lean:235:0: 'BES.TypeB.options' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [5899/6543] Built RepeatTight (6.8s)
+✔ [5900/6543] Built GreedyBase (5.9s)
+✔ [5901/6543] Built CoinPrices (2.3s)
+✔ [5902/6543] Built TreeTouch (11s)
+✔ [5903/6543] Built Transversals (4.4s)
+✔ [5904/6543] Built TileRule (4.6s)
+✔ [5905/6543] Built SmallHost (6.7s)
+ℹ [5907/6543] Built ForestB (4.8s)
+info: ForestB.lean:135:0: 'BES.TypeB.forestB' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [5923/6543] Built RepeatValid (6.7s)
+✔ [5924/6543] Built GreedyGeometry (2.5s)
+✔ [5925/6543] Built TreeDegree (5.2s)
+✔ [5926/6543] Built RevisionFibres (7.7s)
+✔ [5927/6543] Built SmallClosed (5.0s)
+✔ [5928/6543] Built Joint (5.0s)
+ℹ [5929/6543] Built LinkCount (8.2s)
+info: LinkCount.lean:67:0: 'BES.LinkCount.fromLinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [5944/6543] Built GreedyRoot (8.8s)
+✔ [5945/6543] Built TreeLayer (3.5s)
+✔ [5946/6543] Built SmallGap (2.7s)
+✔ [5948/6543] Built Layer (6.0s)
+✔ [5956/6543] Built GreedyTest (3.7s)
+✔ [5957/6543] Built TreeRec (6.7s)
+✔ [5958/6543] Built SmallShadow (2.2s)
+✔ [5960/6543] Built InitialB (2.4s)
+✔ [5968/6543] Built GreedyExpand (1.9s)
+ℹ [5969/6543] Built PaperCount (1.7s)
+info: PaperCount.lean:58:0: 'BES.Rec.exactIncoming' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperCount.lean:59:0: 'BES.Rec.coarseCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [5970/6543] Built TreeLoss (4.2s)
+ℹ [5971/6543] Built TileCert (106s)
+info: TileCert.lean:28:0: 'BES.Tile.cert4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TileCert.lean:29:0: 'BES.Tile.cert6' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [5979/6543] Built SmallPrice (3.1s)
+✔ [5983/6543] Built StepB (4.9s)
+✔ [5984/6543] Built GreedyBoard (3.1s)
+ℹ [5985/6543] Built PaperLoss (2.3s)
+info: PaperLoss.lean:65:0: 'BES.Tree.lemma42' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [5986/6543] Built TreeIdeal (2.1s)
+ℹ [5993/6543] Built TileValid (5.2s)
+info: TileValid.lean:51:0: 'BES.Tile.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TileValid.lean:52:0: 'BES.Tile.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [5998/6543] Built SmallShare (5.9s)
+ℹ [5999/6543] Built Lemma56 (3.4s)
+info: Lemma56.lean:77:0: 'BES.Growth.lemma56' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lemma56.lean:78:0: 'BES.Growth.lemma57' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6000/6543] Built CopyBase (3.0s)
+✔ [6001/6543] Built TreeStage (3.2s)
+✔ [6010/6543] Built GreedyLaw (5.1s)
+✔ [6011/6543] Built SmallTotal (1.9s)
+✔ [6012/6543] Built SmallBranch (2.2s)
+ℹ [6013/6543] Built Charge (2.7s)
+info: Charge.lean:215:0: 'BES.Charge.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6014/6543] Built TreeStop (2.9s)
+✔ [6021/6543] Built CopyAction (7.3s)
+✔ [6028/6543] Built BuildStart (3.5s)
+ℹ [6029/6543] Built SmallUpper (6.8s)
+info: SmallUpper.lean:92:0: 'BES.Small.finite6' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmallUpper.lean:93:0: 'BES.Small.finite4' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6030/6543] Built Theorem51 (3.4s)
+info: Theorem51.lean:39:0: 'BES.theorem51' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theorem51.lean:40:0: 'BES.finite51' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theorem51.lean:41:0: 'BES.upper51' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6035/6543] Built CopyRegular (3.6s)
+✔ [6040/6543] Built BuildTight (4.1s)
+✔ [6041/6543] Built GreedyStep (20s)
+✔ [6046/6543] Built TemplateFirst (3.9s)
+ℹ [6049/6543] Built Paper5 (2.5s)
+info: Paper5.lean:52:0: 'BES.Growth.paper56' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Paper5.lean:53:0: 'BES.Growth.paper57' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Paper5.lean:54:0: 'BES.Growth.paper51' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Paper5.lean:55:0: 'BES.Growth.limit51' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6050/6543] Built BuildExact (3.4s)
+✔ [6055/6543] Built GreedyHit (3.7s)
+✔ [6058/6543] Built GreedyFlow (4.2s)
+✔ [6061/6543] Built GreedyBills (1.7s)
+✔ [6062/6543] Built GreedyRare (2.6s)
+✔ [6067/6543] Built SixForest (7.8s)
+ℹ [6070/6543] Built SixGraph (2.3s)
+info: SixGraph.lean:73:0: 'BES.Six.acyclicFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6073/6543] Built GreedySpill (2.7s)
+✔ [6076/6543] Built SixTile (3.0s)
+✔ [6079/6543] Built GreedyClean (3.7s)
+✔ [6082/6543] Built GreedyDirty (2.4s)
+✔ [6085/6543] Built SixReward (5.3s)
+✔ [6088/6543] Built GreedyAim (3.9s)
+✔ [6091/6543] Built GreedyPairRate (2.3s)
+✔ [6094/6543] Built SixBill (5.6s)
+✔ [6097/6543] Built GreedySlice (2.2s)
+✔ [6100/6543] Built GreedyLinkRate (2.0s)
+✔ [6103/6543] Built SixCharge (4.1s)
+ℹ [6106/6543] Built Theorem61 (2.5s)
+info: Theorem61.lean:65:0: 'BES.Six.forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theorem61.lean:66:0: 'BES.Six.chargeSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theorem61.lean:67:0: 'BES.Six.precise61' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theorem61.lean:68:0: 'BES.Six.theorem61' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6109/6543] Built TemplateNoSix (2.9s)
+✔ [6110/6543] Built GreedyVelocity (6.1s)
+✔ [6111/6543] Built TemplateDiamond (3.0s)
+✔ [6114/6543] Built TemplateUnion (4.4s)
+✔ [6121/6543] Built TemplateCore (2.5s)
+✔ [6122/6543] Built GreedyProduct (2.6s)
+✔ [6127/6543] Built SixPack (6.7s)
+✔ [6130/6543] Built SixBins (4.4s)
+✔ [6133/6543] Built GreedyTaylor (5.9s)
+✔ [6136/6543] Built SixMax (3.2s)
+✔ [6139/6543] Built GreedyLocal (3.2s)
+✔ [6142/6543] Built GreedyBarrier (1.9s)
+✔ [6145/6543] Built SixRow (4.5s)
+✔ [6148/6543] Built GreedyOrbit (5.7s)
+ℹ [6151/6543] Built SixTable (6.2s)
+info: SixTable.lean:79:0: 'BES.Six.ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6154/6543] Built GreedyUniform (3.0s)
+✔ [6157/6543] Built GreedyGuard (3.0s)
+✔ [6160/6543] Built SixArea (6.8s)
+✔ [6163/6543] Built GreedyReach (3.5s)
+✔ [6166/6543] Built GreedyRemove (2.4s)
+ℹ [6169/6543] Built SixLoss (4.3s)
+info: SixLoss.lean:111:0: 'BES.Six.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6172/6543] Built CopyContact (2.9s)
+ℹ [6175/6543] Built GreedyMatching (2.4s)
+info: GreedyMatching.lean:103:0: 'BES.Greedy.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6178/6543] Built CopyUnion (2.2s)
+ℹ [6181/6543] Built CopySupply (2.3s)
+info: CopySupply.lean:68:0: 'BES.Greedy.Mold.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6184/6543] Built SixGain (6.6s)
+info: SixGain.lean:82:0: 'BES.Six.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6187/6543] Built PackDense (4.5s)
+info: PackDense.lean:80:0: 'BES.Construct.packCovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6190/6543] Built Theorem62 (5.1s)
+info: Theorem62.lean:115:0: 'BES.Six.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theorem62.lean:116:0: 'BES.Six.remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theorem62.lean:117:0: 'BES.Six.theorem62' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theorem62.lean:118:0: 'BES.Six.finite62' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theorem62.lean:119:0: 'BES.Six.upper62' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theorem62.lean:120:0: 'BES.Six.limit62' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6193/6543] Built SevenCore (3.3s)
+✔ [6196/6543] Built NineChain (3.6s)
+✔ [6199/6543] Built SevenScore (4.4s)
+✔ [6202/6543] Built SevenFive (4.9s)
+✔ [6205/6543] Built NineOverlap (9.5s)
+✔ [6208/6543] Built SevenPool (3.3s)
+✔ [6211/6543] Built NineRegion (4.1s)
+✔ [6214/6543] Built NineAccount (2.4s)
+✔ [6217/6543] Built Theorem91 (1.9s)
+✔ [6220/6543] Built SevenGroup (5.8s)
+✔ [6223/6543] Built NineChecks (4.9s)
+✔ [6226/6543] Built SevenSum (4.9s)
+✔ [6229/6543] Built NineApps (2.6s)
+✔ [6230/6543] Built SevenReal (4.9s)
+✔ [6232/6543] Built SevenPartition (5.0s)
+✔ [6238/6543] Built EightFrame (3.9s)
+✔ [6241/6543] Built EightTen (2.9s)
+✔ [6244/6543] Built SevenSelection (5.1s)
+✔ [6247/6543] Built EightB (10s)
+✔ [6250/6543] Built EightA (2.4s)
+✔ [6253/6543] Built EightAtom (2.9s)
+✔ [6256/6543] Built EightMulti (3.4s)
+✔ [6259/6543] Built EightRate (4.0s)
+✔ [6262/6543] Built EightBudget (2.8s)
+✔ [6265/6543] Built EightTotal (4.6s)
+✔ [6268/6543] Built Theorem81 (3.5s)
+✔ [6271/6543] Built NineTwelve (3.0s)
+✔ [6274/6543] Built TenStart (6.4s)
+✔ [6277/6543] Built ElevenLong (3.1s)
+✔ [6280/6543] Built ElevenStar (4.1s)
+✔ [6283/6543] Built ElevenCharge (1.0s)
+✔ [6286/6543] Built ElevenB (6.2s)
+✔ [6289/6543] Built ElevenA (9.4s)
+✔ [6292/6543] Built ElevenTotal (6.0s)
+✔ [6295/6543] Built TenModel (3.3s)
+✔ [6298/6543] Built TenReal (5.2s)
+✔ [6301/6543] Built TenPath (2.5s)
+✔ [6304/6543] Built TenConflict (4.5s)
+✔ [6307/6543] Built TenSeparate (3.6s)
+✔ [6310/6543] Built TenFree (5.5s)
+✔ [6313/6543] Built TenBlocking (3.6s)
+✔ [6316/6543] Built TenLock (2.5s)
+✔ [6319/6543] Built TenToll (3.8s)
+✔ [6322/6543] Built TenBank (1.9s)
+✔ [6325/6543] Built TenShort (3.8s)
+✔ [6328/6543] Built TenFull (3.7s)
+✔ [6331/6543] Built TenMixed (3.8s)
+✔ [6334/6543] Built TenExtra (3.0s)
+✔ [6337/6543] Built TenGroup (1.0s)
+✔ [6340/6543] Built TenBaseCost (2.8s)
+✔ [6343/6543] Built TenMass (4.3s)
+✔ [6346/6543] Built ElevenFinal (2.0s)
+ℹ [6349/6543] Built Assembly (7.3s)
+info: Assembly.lean:144:0: BES.Assembly.conditional (h : Inputs) : Theorem11
+info: Assembly.lean:145:0: 'BES.Assembly.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6352/6543] Built NineBridge (3.0s)
+✔ [6355/6543] Built AvoidUpper (3.9s)
+✔ [6358/6543] Built AvoidLimit (4.1s)
+✔ [6361/6543] Built LowerRoute (4.4s)
+✔ [6364/6543] Built RepeatLift (2.7s)
+✔ [6367/6543] Built RepeatDelete (2.1s)
+✔ [6370/6543] Built BadRates (2.2s)
+✔ [6373/6543] Built RevisionSupport (2.3s)
+✔ [6376/6543] Built RevisionSample (3.3s)
+✔ [6379/6543] Built LiftScale (6.2s)
+ℹ [6382/6543] Built Profitable (3.5s)
+info: Profitable.lean:63:0: 'BES.Construct.profitable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Profitable.lean:64:0: 'BES.Construct.lemma32' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Profitable.lean:65:0: 'BES.Construct.viaPacking' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6385/6543] Built PackLift (5.1s)
+ℹ [6388/6543] Built PackAll (5.6s)
+info: PackAll.lean:41:0: @packAll : ∀ {k : ℕ}, 2 ≤ k → PackAll k
+info: PackAll.lean:42:0: 'BES.Construct.packAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PackAll.lean:43:0: 'BES.Construct.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6391/6543] Built PackBound (7.3s)
+✔ [6394/6543] Built PackTransfer (3.4s)
+ℹ [6397/6543] Built PackReduction (4.1s)
+info: PackReduction.lean:39:0: 'BES.Construct.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PackReduction.lean:40:0: 'BES.Construct.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PackReduction.lean:41:0: 'BES.Construct.limitBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PackReduction.lean:42:0: 'BES.Construct.mainInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PackReduction.lean:43:0: 'BES.Construct.throughAssembly' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6400/6543] Built PaperLower (6.9s)
+ℹ [6403/6543] Built PaperMain (3.6s)
+info: PaperMain.lean:75:0: theorem11Explicit : ∀ (k : ℕ),
+  8 ≤ k →
+    Even k →
+      Tendsto (fun n => ↑(extremum n (Avoid k)) / ↑n ^ 2) atTop
+        (𝓝 (if ¬3 ∣ k then 3 / 16 else if k % 12 = 6 then 2 / 11 else (2 * ↑(D k) + 1) / (12 * ↑(D k) + 4)))
+info: PaperMain.lean:76:0: 'BES.theorem11Explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperMain.lean:77:0: 'BES.statementVerified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperMain.lean:78:0: 'BES.both11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperMain.lean:79:0: 'BES.corollary12Rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperMain.lean:80:0: 'BES.corollary12' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6406/6543] Built PaperPairs (5.1s)
+info: PaperPairs.lean:118:0: 'BES.packAdmissibleAny' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperPairs.lean:119:0: 'BES.theorem22Any' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperPairs.lean:120:0: 'BES.supportingPack' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6409/6543] Built PaperValue (4.7s)
+info: PaperValue.lean:60:0: 'BES.tableD' depends on axioms: [propext]
+info: PaperValue.lean:61:0: 'BES.tablePi' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperValue.lean:62:0: 'BES.theorem11Raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6410/6543] Built TemplateRatios (5.9s)
+ℹ [6413/6543] Built PaperSeed (2.9s)
+info: PaperSeed.lean:98:0: 'BES.lemma32Any' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6418/6543] Built Counterexample (7.5s)
+info: Counterexample.lean:70:0: 'BES.Obstruction.naiveFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6419/6543] Built PaperRec (3.6s)
+info: PaperRec.lean:143:0: 'BES.Rec.allSteps' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperRec.lean:144:0: 'BES.Rec.existsUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6420/6543] Built PaperSmall (5.2s)
+info: PaperSmall.lean:90:0: 'BES.piSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperSmall.lean:91:0: 'BES.theorem93' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperSmall.lean:92:0: 'BES.allEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6427/6543] Built RevisionLift (7.2s)
+ℹ [6428/6543] Built PaperBuild (3.5s)
+info: PaperBuild.lean:163:0: 'BES.Construct.greedyEnds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperBuild.lean:164:0: 'BES.Construct.algorithm41' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6433/6543] Built PaperWeight (8.0s)
+info: PaperWeight.lean:97:0: 'BES.Rec.Wstep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperWeight.lean:98:0: 'BES.Rec.Wbounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6436/6543] Built TemplateSmall (3.0s)
+ℹ [6439/6543] Built PaperIdeal (5.2s)
+info: PaperIdeal.lean:132:0: 'BES.Construct.ancestry_antisymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperIdeal.lean:133:0: 'BES.Construct.countIdeals' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperIdeal.lean:134:0: 'BES.Construct.lemma42Nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6442/6543] Built Paper (5.8s)
+info: Paper.lean:138:0: theorem11Standalone : ∃! F,
+  (∀ (l : ℕ), F 0 l = 0) ∧
+    (∀ (j : ℕ), F j 0 = 0) ∧
+      (∀ (l : ℕ), F 1 l = if l = 1 then 1 else 0) ∧
+        (∀ (j : ℕ),
+            1 ≤ j →
+              ∀ (m : ℕ),
+                1 ≤ m →
+                  ↑m * ↑(F (j + 1) m) =
+                    ∑ l ∈ Icc 1 j,
+                      ∑ i ∈ range 3,
+                        have n₂ := 4 * ↑(l.choose 2);
+                        have n₁ := 2 * ↑l * (2 * ↑j + 1 - 2 * ↑l);
+                        have n₀ := 2 * ↑j * ↑j - ↑j + 1 - n₁ - n₂;
+                        if m + i = l + 1 then (if i = 0 then n₀ else if i = 1 then n₁ else n₂) * ↑(F j l) else 0) ∧
+          ∀ (k : ℕ),
+            8 ≤ k →
+              Even k →
+                ∃ f,
+                  (∀ (n : ℕ),
+                      IsGreatest {m | ∃ E, (∀ e ∈ E, #e = 3) ∧ (∀ S ⊆ E, #S = k → k + 3 ≤ #(S.biUnion id)) ∧ #E = m}
+                        (f n)) ∧
+                    have D := ∑ j ∈ Icc 1 (k / 4), F j 1;
+                    have L := if ¬3 ∣ k then 3 / 16 else if k % 12 = 6 then 2 / 11 else (2 * ↑D + 1) / (12 * ↑D + 4);
+                    Tendsto (fun n => ↑(f n) / ↑n ^ 2) atTop (𝓝 L) ∧
+                      ∀ (ε : ℝ), 0 < ε → ∃ N, 1 ≤ N ∧ ∀ n ≥ N, |↑(f n) / ↑n ^ 2 - L| < ε
+info: Paper.lean:139:0: 'BES.theorem11Standalone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Paper.lean:141:0: theorem11Paper : ∃! F,
+  Rec.Recurrence41 F ∧
+    ∀ (k : ℕ),
+      8 ≤ k →
+        Even k →
+          ∃ f,
+            (∀ (n : ℕ),
+                IsGreatest {m | ∃ E, (∀ e ∈ E, #e = 3) ∧ (∀ S ⊆ E, #S = k → k + 3 ≤ #(S.biUnion id)) ∧ #E = m} (f n)) ∧
+              Tendsto (fun n => ↑(f n) / ↑n ^ 2) atTop
+                (𝓝
+                  (if ¬3 ∣ k then 3 / 16
+                  else
+                    if k % 12 = 6 then 2 / 11
+                    else
+                      have z := ∑ j ∈ range (k / 4), F (j + 1) 1;
+                      (2 * ↑z + 1) / (12 * ↑z + 4)))
+info: Paper.lean:142:0: 'BES.theorem11Paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Paper.lean:143:0: 'BES.branches11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Paper.lean:144:0: 'BES.lower11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Paper.lean:145:0: 'BES.upper11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Paper.lean:146:0: 'BES.squeeze11' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6445/6543] Built RevisionRequest (5.3s)
+✔ [6446/6543] Built RevisionRestore (6.1s)
+✔ [6447/6543] Built RevisionBlocks (2.8s)
+✔ [6448/6543] Built RevisionPaths (3.1s)
+✔ [6449/6543] Built RevisionBoundary (8.4s)
+✔ [6450/6543] Built RevisionCosts (8.8s)
+✔ [6451/6543] Built RevisionChain (7.0s)
+✔ [6466/6543] Built RevisionMarked (5.1s)
+✔ [6467/6543] Built RevisionPrimary (5.7s)
+✔ [6472/6543] Built TemplateRestore (3.3s)
+✔ [6475/6543] Built RevisionSubsums (3.3s)
+✔ [6478/6543] Built RevisionRoot (5.8s)
+✔ [6481/6543] Built RevisionEighteen (7.4s)
+✔ [6484/6543] Built RevisionSix (4.5s)
+✔ [6487/6543] Built TemplateSix (4.5s)
+✔ [6490/6543] Built TemplateSup (6.6s)
+✔ [6493/6543] Built RevisionGroups (29s)
+✔ [6496/6543] Built RevisionSevenSets (4.4s)
+✔ [6499/6543] Built RevisionSevenSum (2.0s)
+✔ [6501/6543] Built RevisionSevenNames (6.0s)
+✔ [6505/6543] Built RevisionReturn (5.3s)
+✔ [6508/6543] Built RevisionSevenReal (5.7s)
+✔ [6509/6543] Built RevisionReturnEnds (2.7s)
+✔ [6514/6543] Built RevisionReturnB (9.0s)
+✔ [6517/6543] Built RevisionReturnCounts (5.7s)
+✔ [6520/6543] Built RevisionReturnI (5.4s)
+✔ [6523/6543] Built RevisionEight (3.1s)
+✔ [6526/6543] Built RevisionReturnII (6.8s)
+✔ [6529/6543] Built RevisionLate (5.4s)
+✔ [6532/6543] Built RevisionRules (5.1s)
+✔ [6535/6543] Built RevisionSparse (4.6s)
+✔ [6538/6543] Built Revision (5.3s)
+✔ [6541/6543] Built TemplateAll (8.8s)
+Build completed successfully (6543 jobs).

@@ -1,0 +1,20 @@
+proof.jsonl cumulative 6542983 expressions, 49670 declarations
+  top-level records 47557 {'axiom': 3, 'def': 9491, 'inductive': 1006, 'opaque': 2, 'quot': 4, 'thm': 37051}
+  individual declarations 49670 {'axiom': 3, 'ctor': 1105, 'def': 9491, 'inductive': 1006, 'opaque': 2, 'quot': 4, 'rec': 1008, 'thm': 37051}
+BES.theorem11Standalone 20249 declarations including the theorem itself
+BES.Revision.alternateStandalone 20460 declarations including the theorem itself
+BES.tableD 665 declarations including the theorem itself
+BES.tablePi 21419 declarations including the theorem itself
+BES.error12 21412 declarations including the theorem itself
+BES.corollary12Rate 46103 declarations including the theorem itself
+BES.strictTwelve 21421 declarations including the theorem itself
+BES.multiplesLimit 21427 declarations including the theorem itself
+BES.corollary12 21600 declarations including the theorem itself
+Union of the nine closures 47111
+After including whole inductive blocks 47912
+No dependency on BES.Tile.cert6
+No dependency on _private.TileCert.0.BES.Tile.cert6._proof_1_1
+No dependency on BES.Templates.allFacts
+Declaration records: {'axiom': 3, 'def': 9227, 'inductive': 983, 'opaque': 2, 'quot': 4, 'thm': 35629}
+Selected stream: 368269489 bytes, SHA-256 e1fc31e1f7f105deaa14642b155b2165eeedf378062e7e0a33d62b0239c86704
+SELECTION PASS. Selection does not perform type checking.

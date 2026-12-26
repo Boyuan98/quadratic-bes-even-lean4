@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>由主菱形到恢复权重 · EvenBES</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#142f43;--ink:#1c3144;--blue:#075170;--teal:#00675e;--rule:#d2e0e7;--fog:#f4f8f9;--steel:#526b7a;--rust:#91461e;color-scheme:light}
+html{scroll-padding-top:1.1rem}
+body{margin:0;background:white;color:var(--ink);font:16px/1.85 system-ui,"Noto Sans CJK SC",sans-serif;text-autospace:normal}
+a{color:var(--teal);text-underline-offset:3px;text-decoration-thickness:.055em;overflow-wrap:anywhere}
+a:hover{color:var(--rust);text-decoration-thickness:.1em}
+a:focus-visible{outline:3px solid #e38b3a;outline-offset:2px}
+header{background:var(--navy);color:white}
+.inner,.frame{max-width:1190px;margin:auto;padding:0 40px}
+.inner{padding-top:24px;padding-bottom:24px}
+.head{display:flex;align-items:center;gap:12px;color:#c7dce7;font-size:14px}
+.head b{font-size:21px;line-height:1.4;color:#fff}
+.head span{border-left:1px solid #7292a2;padding-left:12px}
+h1{font-size:clamp(26px,3.2vw,39px);line-height:1.27;max-width:970px;letter-spacing:-.015em;margin:18px 0 20px;text-wrap:balance}
+header nav{display:flex;flex-wrap:wrap;line-height:1.55;gap:7px 25px;font-size:15px}
+header nav a{color:#b7efdf}
+header nav a:hover{color:white}
+header nav strong{font-weight:600;color:#fff}
+.frame{display:grid;grid-template-columns:233px minmax(0,1fr);gap:48px;padding-top:30px;align-items:start}
+aside{position:sticky;top:18px;max-height:calc(100vh - 32px);overflow:auto;font-size:14px;line-height:1.62;border-top:3px solid var(--teal);padding:13px 4px 16px 0}
+aside strong{font-size:13px;letter-spacing:.1em;color:var(--steel)}
+aside nav{display:grid;margin-top:7px}
+aside a{display:block;padding:7px 2px 7px 0;text-decoration:none;color:var(--blue)}
+aside a:hover{text-decoration:underline}
+aside .nested{padding:4px 0 4px 15px;font-size:13px}
+aside .source{margin-top:13px;border-top:1px solid var(--rule);font-size:13px;padding-top:12px}
+main{min-width:0}
+h2,h3{line-height:1.5;color:var(--navy);text-wrap:pretty}
+h2{font-size:22px;margin:36px 0 13px;border-top:1px solid #bdced9;padding-top:17px}
+h2:first-child{margin-top:0;padding-top:0;border:0}
+h3{font-size:18px;margin:24px 0 11px}
+h2:target,h3:target{color:var(--teal);background:#e6f3ef}
+p,ul,ol{margin:0 0 1.02em}
+li>p:last-child{margin-bottom:0}
+li+li{margin-top:8px}
+li::marker{color:var(--teal)}
+ul,ol{padding-left:1.35em}
+table{width:100%;border-collapse:collapse;margin:15px 0 22px;font-size:15px;line-height:1.65}
+th,td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+th{color:var(--navy);background:#eaf2f4;border-top:1px solid #b8cbd4}
+td:first-child{width:33%}
+tbody tr:nth-child(even){background:#f7fafb}
+colgroup{display:none}
+code,pre{font: .89em/1.6 "DejaVu Sans Mono","SFMono-Regular",Consolas,monospace}
+code{background:#eff3f7;border-radius:3px;padding:.08em .27em;overflow-wrap:anywhere;word-break:break-word}
+a code{background:#eaf6f3;color:#075951}
+pre{overflow:auto;border-radius:6px;background:var(--navy);color:#edf5ff;padding:14px 17px;line-height:1.6;margin:15px 0 22px}
+pre code{padding:0;background:transparent;font-size:1em}
+math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math;font-size:1.09em}
+math[display=block]{margin:auto;min-width:max-content}
+.eq{display:block;max-width:100%;overflow-x:auto;padding:.5em .2em;line-height:1.35;color:var(--navy);scrollbar-width:thin}
+.eqi{display:inline-block;vertical-align:middle;overflow-x:auto;max-width:100%;line-height:1.6;scrollbar-width:thin}
+.eqi math{padding-block:2px}
+footer{margin:36px 0 32px;padding-top:18px;font-size:14px;display:flex;gap:12px 24px;flex-wrap:wrap;border-top:1px solid #bacdd7}
+@media(max-width:920px){
+  .inner,.frame{padding-left:23px;padding-right:23px}.frame{display:block;padding-top:20px}aside{position:static;max-height:none;border-top:0;border-bottom:1px solid var(--rule);margin-bottom:22px;padding-top:0}
+  aside nav{display:flex;flex-wrap:wrap;gap:7px 21px}aside nav a{padding:0}aside .source{border:0;padding:0;margin:7px 0 0}aside .nested{display:none}
+}
+@media(max-width:560px){
+ .inner,.frame{padding-left:17px;padding-right:17px}.inner{padding-block:17px}.head b{font-size:19px}header nav{gap:7px 18px;font-size:14px}h2{font-size:20px}h1{font-size:26px;margin-block:14px}
+ aside nav{display:grid;gap:6px;font-size:14px}.frame{padding-top:15px}
+ table,tbody,tr,td,td:first-child{display:block;width:100%}thead{display:none}td{padding:4px 10px 10px;border:0}
+ td:first-child{font-weight:600;color:var(--blue);border-top:1px solid var(--rule);padding:10px 10px 1px}tr:last-child{border-bottom:1px solid var(--rule)}
+ table:has(th:nth-child(3)){display:table;table-layout:fixed;font-size:14px}
+ table:has(th:nth-child(3)) thead{display:table-header-group}
+ table:has(th:nth-child(3)) tbody{display:table-row-group}
+ table:has(th:nth-child(3)) tr{display:table-row}
+ table:has(th:nth-child(3)) th,table:has(th:nth-child(3)) td{width:31%;display:table-cell;padding:7px 5px;border-bottom:1px solid var(--rule)}
+ table:has(th:nth-child(3)) td:first-child,table:has(th:nth-child(3)) th:first-child{width:38%}
+}
+@media print{
+ header{color:var(--ink);background:white}.head,.frame aside,header nav,footer{display:none}.frame{display:block}
+ .inner,.frame{padding:0}body{font-size:10.5pt}h2,h3{break-after:avoid}h1{font-size:19pt}
+ tr,pre,.eq{break-inside:avoid}.eq,.eqi{overflow:visible}pre{white-space:pre-wrap}
+}
+</style></head><body>
+<header id="top"><div class="inner">
+<div class="head"><b>EvenBES</b><span>完整证明与修订稿</span></div><h1>由主菱形到恢复权重</h1><nav aria-label="导航"><a href="START.html">阅读首页</a><a href="EvenBES-Revised.pdf">英文主稿</a><a href="EvenBES-Revision-Notes-zh.pdf">中文说明</a><a href="EvenBES-Templates.pdf">补篇</a><a href="replies.html">十一项答复</a><a href="claims.html">定理对照</a><a href="counts.html">计数演示</a><strong>权重导读</strong><a href="SmallCases.html">小参数</a><a href="Matching.zh.html">打包导读</a><a href="logs/index.html">Lean 声明</a></nav>
+</div></header>
+<div class="frame"><aside><strong>本页目录</strong><nav><a href="#part-1">1. 同一个点对有哪几种描述</a><a href="#part-2">2. 哪些点对可以领取长见证的费用</a><a href="#part-3">3. 为什么可以逐层处理请求</a><a href="#part-4">4. 点对上的数与核算中的数</a><a href="#part-5">5. 从分配到恢复</a><a href="#part-6">6. 引理 8.2 中的 4 与 12 都能取到</a><a href="#part-7">7. 在同一层改变次序会怎样</a><a href="#part-8">8. 从逐次计算到极限</a></nav><a class="source" href="Weights.zh.md">Markdown 源文件</a></aside>
+<main><p>这份对照说明正文第 7、8、10、11 节的集合和算式怎样进入 Lean。主工程中的声明可以点击查看实际类型、源码和依赖路径。第 6 节给出引理 8.2 的两个取等例。第 7、8 节给出逐次处理请求的形式化与复验入口。另见<a href="extras/index.html">36 项附加结果的类型、证明和依赖</a>。</p>
+<h2 id="part-1">1. 同一个点对有哪几种描述</h2>
+<p>固定 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>12</mn><mi>m</mi></mrow><annotation encoding="application/x-tex">K=12m</annotation></semantics></math></span>，<span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">m\ge2</annotation></semantics></math></span>。删去六边块和四边块所余的系统为 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math></span>。代码中 <a href="logs/index.html#BES.Eight.Frame"><code>Eight.Frame</code></a> 的两个族 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>,</mo><mi>E</mi></mrow><annotation encoding="application/x-tex">C,E</annotation></semantics></math></span> 依次是四边块族和六边块族，先删 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math></span>。<a href="logs/index.html#BES.Seven.Clean"><code>Seven.Clean</code></a> 要求 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math></span> 对 12 可容许，且没有紧四边集和紧六边集。<a href="logs/index.html#BES.Ten.Ordinary"><code>Ten.Ordinary</code></a> 要求对 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></span> 可容许并排除第 10 节列出的嵌套。排除紧 18 边集包含在紧 24 边集中的情形，用于恢复到较大的系统。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>代码中的对象</th>
+<th>怎样对应英文稿</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="logs/index.html#BES.Six.allP"><code>Six.allP</code></a></td>
+<td><span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\binom{V(S)}2</annotation></semantics></math></span>，不要求有短见证。</td>
+</tr>
+<tr class="even">
+<td><a href="logs/index.html#BES.Block.near"><code>Block.near</code></a></td>
+<td><span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mo>≤</mo><mn>2</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P_{\le2}(S)</annotation></semantics></math></span>，见证必须在 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math></span> 内。注意系统 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math></span> 和单个块会给出不同的集合。</td>
+</tr>
+<tr class="odd">
+<td><a href="logs/index.html#BES.Chains.Forces"><code>Chains.Forces</code></a>、<a href="logs/index.html#BES.Seven.locks"><code>Seven.locks</code></a></td>
+<td><span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math></span> 在 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">V(S)</annotation></semantics></math></span> 内，且 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math></span> 中凡是为 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math></span> 作证的紧子集都必须含整个 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math></span>。</td>
+</tr>
+<tr class="even">
+<td><a href="logs/index.html#BES.Seven.First"><code>Seven.First</code></a>、<a href="logs/index.html#BES.Seven.Second"><code>Seven.Second</code></a></td>
+<td>单边根 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math></span> 上的主菱形 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math></span>，以及尖端为一个缺对的次菱形。菱形在这里是恰有两条边的连通分量。</td>
+</tr>
+</tbody>
+</table>
+<p>设 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>a</mi><mi>b</mi><mi>c</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">R=\{abc\}</annotation></semantics></math></span>、<span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>b</mi><mi>u</mi><mi>v</mi><mo>,</mo><mi>c</mi><mi>u</mi><mi>v</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">D=\{buv,cuv\}</annotation></semantics></math></span>。<span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>∪</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">R\cup D</annotation></semantics></math></span> 有十个点对。八对有一边见证，唯一的两边紧集是 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math></span>，它不能见证 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>u</mi><mo>,</mo><mi>a</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">au,av</annotation></semantics></math></span>。因此该三边集的 locks 正是这两个缺对。对单个菱形用 <a href="logs/index.html#BES.TypeA.gaps"><code>TypeA.gaps</code></a> 则只得到它的尖端点对 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">bc</annotation></semantics></math></span>。把这两种集合都译成“缺对”会导致误计。</p>
+<p><a href="logs/index.html#BES.Revision.Sparse.extensionIff"><code>Sparse.extensionIff</code></a> 给出三边集能延到五边的充要条件，即另有一个同根主菱形，或者某个缺对已经填入次菱形。反向识别时，新添的每条边与原五个顶点至多交一点，否则得到紧四边集。并集只有两个新顶点，所以两边都含这两个新点。若这个菱形还有相邻边，可再添一边得到紧六边集。其尖端若整个落在 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math></span> 内，则两个菱形给出紧四边集。余下选择恰是根上的点对或 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>u</mi><mo>,</mo><mi>a</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">au,av</annotation></semantics></math></span>。因此 <a href="logs/index.html#BES.Revision.RowOne.simple"><code>RowOne.simple</code></a> 所用的“不能延到五边”与正文 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>h</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d=1,h=0</annotation></semantics></math></span> 一致。</p>
+<h2 id="part-2">2. 哪些点对可以领取长见证的费用</h2>
+<p><a href="logs/index.html#BES.Revision.RowOne.listedIff"><code>RowOne.listedIff</code></a> 从两方面描述第 7 节所列的紧五边集。它由根、主菱形和相应的另一个菱形组成，且该组的主次菱形总数至少三。对次菱形，两个新点分别连到旧五点中除尖端外的三个点，得到六对。对两个主菱形，分别从两个公共点对中各取一点，得到四对。相应的集合等式及基数见 <a href="logs/index.html#BES.Revision.Sparse.sixFromSecondary"><code>Sparse.sixFromSecondary</code></a>、<a href="logs/index.html#BES.Revision.Sparse.fourBetween"><code>Sparse.fourBetween</code></a>。正是这两类贡献产生 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi>h</mi><mo>+</mo><mn>4</mn><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>d</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">6h+4\binom d2</annotation></semantics></math></span>。</p>
+<p>代码还用到更一般的 <a href="logs/index.html#BES.Seven.Long"><code>Seven.Long</code></a>。它要求某个紧五边集 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math></span> 满足 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∈</mo><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">k</mi><mi mathvariant="normal">s</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p\in\mathrm{locks}(S)</annotation></semantics></math></span>，存在紧七边集 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>⊃</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">T\supset S</annotation></semantics></math></span>，且 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math></span> 不全在新增两边的顶点中。对上面列举的五边集，可以先增加一个未用主菱形，若无则增加一个父菱形已在的次菱形。这个新菱形的两个旧点恰是它的尖端。被计费的点对跨越新旧两部分或两个不同的主菱形，不能等于该尖端点对。程序中从具体点对得到这个条件，再用它排除冲突。没有把所有满足 Long 的点对都列为收费对象。</p>
+<p>第 7 节允许简单组两缺对间任意实数分配，总量为 28，见 <a href="logs/index.html#BES.Revision.RowOne.legal"><code>RowOne.legal</code></a> 和 <a href="logs/index.html#BES.Revision.RowOne.lemma71"><code>RowOne.lemma71</code></a>。恢复采用整数分配，见 <a href="logs/index.html#BES.Revision.RowOne.integer71"><code>RowOne.integer71</code></a>。第 8 节第一行有时先用逐点上界估算损失。原总量的下界仍由实际权重给出。</p>
+<h2 id="part-3">3. 为什么可以逐层处理请求</h2>
+<p><a href="logs/index.html#BES.Ten.Model"><code>Ten.Model</code></a> 记录一份复制的根、主菱形和映射 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mi>ℕ</mi><mo>→</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">f\colon\mathbb N\to\alpha</annotation></semantics></math></span>，其中 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span> 是容纳系统的顶点类型。映射在所有自然数上有定义，但相容条件只检查 <code>forest (3*m)</code> 中出现的有限多个附着点对。<a href="logs/index.html#BES.Ten.Can"><code>Ten.Can</code></a> 测试目标点对是否是某个菱形分量的尖端。有这样的菱形时它唯一，两个不同分量会给出 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2+2=4</annotation></semantics></math></span>，见 <a href="logs/index.html#BES.Ten.takeEq"><code>Ten.takeEq</code></a>。</p>
+<p>在形式附着点对 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math></span> 上，如果这个测试成功，<a href="logs/index.html#BES.Ten.Fits"><code>Ten.Fits</code></a> 要求 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math></span> 与它产生的两个新点的像集正好是该菱形的四个顶点。尖端有两点，剩余两点必须由新点逐一给出。<a href="logs/index.html#BES.Ten.fitAll"><code>Ten.fitAll</code></a> 按父节点在前的次序延长映射。因为每步只改动这一步出生的两个形式顶点，以前决定的像集保持不变。<a href="logs/index.html#BES.Ten.modelExists"><code>Ten.modelExists</code></a> 将这一步用于给定主菱形。<a href="logs/index.html#BES.Ten.Model.coherent"><code>Model.coherent</code></a> 只要求按主菱形取值为单射。再加族的基数等于主菱形数，由 <a href="logs/index.html#BES.Revision.Sparse.completePrimaries"><code>Sparse.completePrimaries</code></a> 才能推出全部主菱形都正好出现一次。<a href="logs/index.html#BES.Ten.Model.makeMarket"><code>Model.makeMarket</code></a> 构造这样的族。</p>
+<p>代码的层号 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math></span> 是含当前菱形的主理想 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math></span> 的大小。请求的边数是 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>2</mn><mi>j</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">q=2j-1</annotation></semantics></math></span>，其见证是根加上 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math></span> 去掉唯一极大元后剩下的所有菱形。第 1 层是已填的初始主菱形。正文从第 2 层开始提出请求，第 2、3、4 层分别对应 3、5、7 条边，最高层 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>m</mi></mrow><annotation encoding="application/x-tex">3m</annotation></semantics></math></span> 对应 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>/</mi><mn>2</mn><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">K/2-1</annotation></semantics></math></span> 条边。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>条件</th>
+<th>在本层的含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="logs/index.html#BES.Tree.query"><code>Tree.query</code></a></td>
+<td><span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math></span> 有唯一极大元，且唯一极大元的每个真祖先已经通过填入测试。</td>
+</tr>
+<tr class="even">
+<td><a href="logs/index.html#BES.Tree.miss"><code>Tree.miss</code></a>、<a href="logs/index.html#BES.Tree.stop"><code>Tree.stop</code></a></td>
+<td>对上一行中未填的极大元计数。第 2 层达到 1 个、第 3 层达到 5 个、第 4 层及以后任一层达到 50 个，就在该层结束后停止。</td>
+</tr>
+<tr class="odd">
+<td><a href="logs/index.html#BES.Tree.runs"><code>Tree.runs</code></a>、<a href="logs/index.html#BES.Ten.Model.Req"><code>Model.Req</code></a></td>
+<td>所有较早层均未停，当前理想满足查询且 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>≤</mo><mn>3</mn><mi>m</mi></mrow><annotation encoding="application/x-tex">j\le3m</annotation></semantics></math></span>。停止层本身仍会被处理。</td>
+</tr>
+</tbody>
+</table>
+<p>固定一个模型后，按较小的层已经处理完毕作归纳。第 2 层只需初始主菱形。在第 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math></span> 层，每个真祖先的层号都严格小于 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math></span>。若其中有一个未填，当前请求不进入查询。反之，祖先全部已填，两个附着顶点的像已确定。同层的其他请求既不改变这个像，也不影响本层是否已经开始。每个合格理想恰好处理一次后，未填数恰是 miss 的基数。这解释了为何测试可先在所有形式点上定义，却只在已到达的层和祖先齐全的理想上计费。未到达的形式点上预设的映射值不影响此归纳。</p>
+<p>仅靠映射的存在不能推出不同请求对应不同点对。<a href="logs/index.html#BES.Ten.Model.realize"><code>Model.realize</code></a> 对边数受限的已填理想验证实现，<a href="logs/index.html#BES.Ten.Model.Req.box"><code>Req.box</code></a> 给出每个请求的紧见证和真正的二元点对。<a href="logs/index.html#BES.Ten.Model.Req.unique"><code>Req.unique</code></a> 处理同一模型，<a href="logs/index.html#BES.Ten.Model.Req.different"><code>Req.different</code></a> 处理不同主菱形，后者在层号 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,2)</annotation></semantics></math></span> 时带有增长前提。不能直接用它删去简单组缺对与五边请求的重合。<a href="logs/index.html#BES.Ten.Model.disHigh"><code>Model.disHigh</code></a> 用在实际计数的请求集合上，第二层只有已填请求进入该集合。未填缺对另算。</p>
+<p><a href="logs/index.html#BES.Ten.Model.Req.path"><code>Req.path</code></a> 从祖先理想出发逐个扩充，<a href="logs/index.html#BES.Ten.Model.Req.tall"><code>Req.tall</code></a> 给出较大请求所需的延伸。正文引理 10.2 的奇偶端点单独见 <a href="logs/index.html#BES.Revision.Paths.endpoints"><code>Paths.endpoints</code></a>。令 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>q</mi><mo>+</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">s=q+u</annotation></semantics></math></span>、<span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>K</mi><mo>,</mo><mn>2</mn><mi>s</mi><mo>+</mo><mn>8</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T=\min(K,2s+8)</annotation></semantics></math></span>，先把总数截到 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math></span>，然后从 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math></span> 每次加二到 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>−</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">T-u</annotation></semantics></math></span>。当另一份是请求时 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>j</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">u=j&#39;</annotation></semantics></math></span> 是它的奇数边数。当恢复的块也固定时 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>b</mi><mo>+</mo><mi>j</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">u=b+j&#39;</annotation></semantics></math></span>，见 <a href="logs/index.html#BES.Revision.Sparse.fixedOffset"><code>Sparse.fixedOffset</code></a>。这里 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">j&#39;</annotation></semantics></math></span> 与表示层数的 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math></span> 不同。</p>
+<h2 id="part-4">4. 点对上的数与核算中的数</h2>
+<p>令 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mn>2</mn><msub><mi>D</mi><mi>K</mi></msub><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">F=2D_K+1</annotation></semantics></math></span>，所以正文 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><mn>1</mn><mi>/</mi><mi>F</mi></mrow><annotation encoding="application/x-tex">\varepsilon=1/F</annotation></semantics></math></span>。<a href="logs/index.html#BES.Ten.Model.factor"><code>Model.factor</code></a> 用累计到 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>m</mi></mrow><annotation encoding="application/x-tex">3m</annotation></semantics></math></span> 层的首列给出 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math></span>。正文按 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>150</mn></mrow><annotation encoding="application/x-tex">1/150</annotation></semantics></math></span> 为一单位计费。<a href="logs/index.html#BES.Revision.Sparse.weight"><code>Sparse.weight</code></a> 是实际整数权重，<a href="logs/index.html#BES.Revision.Sparse.assign"><code>Sparse.assign</code></a> 再除以 150。</p>
+<ul>
+<li>在 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mo>≤</mo><mn>2</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P_{\le2}(L)</annotation></semantics></math></span> 上，实际权重恒为 150。已填的请求不会再增加 30 或 3。</li>
+<li>在其余点对上，实际权重为 <a href="logs/index.html#BES.Ten.Model.low"><code>Model.low</code></a> 加 <a href="logs/index.html#BES.Revision.Sparse.units"><code>Sparse.units</code></a>。前者处理未填缺对，后者按五边请求或跨份请求给 30，按较晚请求给 3。<a href="logs/index.html#BES.Revision.Sparse.gapRequests"><code>Sparse.gapRequests</code></a> 识别缺对，<a href="logs/index.html#BES.Revision.Sparse.levels"><code>Sparse.levels</code></a>、<a href="logs/index.html#BES.Revision.Sparse.crossDisjoint"><code>Sparse.crossDisjoint</code></a> 与 <a href="logs/index.html#BES.Revision.Sparse.exactFee"><code>Sparse.exactFee</code></a> 核对不同层及额外请求。未填而恰为三边分量中菱形尖端的五边请求已经在 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mo>≤</mo><mn>2</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P_{\le2}(L)</annotation></semantics></math></span>，不能再给 30。</li>
+<li><a href="logs/index.html#BES.Revision.Sparse.credit"><code>Sparse.credit</code></a> 是乘上 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math></span> 后证明总量下界所用的数。一个已填的请求可以使用两条新边所带来的宽限，即 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>⋅</mo><mn>150</mn><mi>ε</mi><mi>F</mi><mo>=</mo><mn>300</mn></mrow><annotation encoding="application/x-tex">2\cdot150\varepsilon F=300</annotation></semantics></math></span>。这个数没有付给尖端点对。</li>
+</ul>
+<p><a href="logs/index.html#BES.Revision.Sparse.perPrimary"><code>Sparse.perPrimary</code></a> 证明每个主菱形的支出 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>150</mn><mi>F</mi></mrow><annotation encoding="application/x-tex">150F</annotation></semantics></math></span> 由该份的收入、主菱形两条边的 300 和一笔至多 150 的根边宽限支付。程序只要到达第 4 层就允许使用根边宽限，见 <a href="logs/index.html#BES.Ten.Model.Big"><code>Model.Big</code></a>。这比正文只给从未停下的复制本使用这项宽限更宽松，因而合并时也按更大的集合扣重。</p>
+<p>若同根有至少两个主菱形且有一个到达第 4 层，在跨份点对中只选一个。<a href="logs/index.html#BES.Revision.Sparse.extraCount"><code>Sparse.extraCount</code></a> 控制个数，<a href="logs/index.html#BES.Revision.Sparse.extraGeometry"><code>Sparse.extraGeometry</code></a> 给出所选点对恰在两份主菱形的公共点对之间。<a href="logs/index.html#BES.Ten.Model.Cross.off"><code>Model.Cross.off</code></a> 排除对原有收费请求的重复使用。根上最多三份，故超计至多 300。已填时两条新边足够，未填时 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn><mi>F</mi><mo>&gt;</mo><mn>300</mn></mrow><annotation encoding="application/x-tex">30F&gt;300</annotation></semantics></math></span>。<a href="logs/index.html#BES.Revision.Sparse.rootCost"><code>Sparse.rootCost</code></a> 和 <a href="logs/index.html#BES.Revision.Sparse.payOnce"><code>Sparse.payOnce</code></a> 按根及全系统求和。最终 <a href="logs/index.html#BES.Revision.Sparse.exactTotal"><code>Sparse.exactTotal</code></a> 为</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>450</mn><mi>F</mi><mo>−</mo><mn>150</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>e</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>F</mi><munder><mo>∑</mo><mi>p</mi></munder><msub><mi>w</mi><mi>L</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(450F-150)e(L)\le F\sum_p w_L(p).
+</annotation></semantics></math></span></p>
+<p>这里 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>L</mi></msub><annotation encoding="application/x-tex">w_L</annotation></semantics></math></span> 指整数单位。除以 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>150</mn><mi>F</mi></mrow><annotation encoding="application/x-tex">150F</annotation></semantics></math></span> 后正是正文的 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>−</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">3-\varepsilon</annotation></semantics></math></span>。<a href="logs/index.html#BES.Revision.Sparse.sparse101"><code>Sparse.sparse101</code></a> 还证明逐点上界和半长支撑。</p>
+<h2 id="part-5">5. 从分配到恢复</h2>
+<p><a href="logs/index.html#BES.Eight.Own"><code>Eight.Own</code></a> 表示有四边块含该点对且没有六边块含它。<a href="logs/index.html#BES.Eight.fast"><code>Eight.fast</code></a> 表示至少一个四边块可在内部用至多两边见证它。若同时满足这两个条件，正文选择有短见证的四边块。<a href="logs/index.html#BES.Revision.Sparse.ruleBoth"><code>Sparse.ruleBoth</code></a> 把两行的分摊写成同一表达式，起始半额分别为 14、75。双方都合格时，两次转移都发生。</p>
+<p><a href="logs/index.html#BES.Ten.Model.Guard"><code>Model.Guard</code></a> 用于给简单组分配权重。长见证的点对和落在四边块中的点对可以是同一紧三边集的两个不同缺对。<a href="logs/index.html#BES.Revision.Sparse.noFiveOnEither"><code>Sparse.noFiveOnEither</code></a> 证明一个缺对有长见证时，两个缺对都不会落在四边块中。其证明将三边集与五边集共边的情形先行排除，再把三个边不交的集合接成 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">4+3+5=12</annotation></semantics></math></span>。据此可以处理未填五边请求和简单组缺对重合的情形。</p>
+<p><a href="logs/index.html#BES.Revision.Return.Rules"><code>Return.Rules</code></a> 把点对权重、费用上界与块上必须排除的见证分开。<a href="logs/index.html#BES.Revision.Sparse.satisfies83"><code>Sparse.satisfies83</code></a> 从第二行的实际权重构造这些条件，<a href="logs/index.html#BES.Revision.Sparse.gainVia83"><code>Sparse.gainVia83</code></a> 得到费用不等式。单次接触的全额支付保留在 <a href="logs/index.html#BES.Revision.Return.fourBudgetI"><code>Return.fourBudgetI</code></a>、<a href="logs/index.html#BES.Revision.Return.fourBudgetII"><code>Return.fourBudgetII</code></a> 中。<a href="logs/index.html#BES.Revision.Sparse.lemma111"><code>Sparse.lemma111</code></a> 通过实际分解与模型选择给出存在性，同时保留 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mrow><mo>≤</mo><mi>K</mi><mi>/</mi><mn>2</mn></mrow></msub><annotation encoding="application/x-tex">P_{\le K/2}</annotation></semantics></math></span> 上的支撑和指定集合外的 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">1/5</annotation></semantics></math></span> 上界。</p>
+<p>查看某个辅助引理时应区分两件事。上述对照中有些结果专门核实定义或补查纸面端点。主定理究竟调用哪些声明，可在<a href="claims.html">对照表</a>筛选“新主证明”，或查<a href="logs/alternative.tsv">实际依赖闭包</a>。</p>
+<h2 id="part-6">6. 引理 8.2 中的 4 与 12 都能取到</h2>
+<p>固定两个点 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math></span>，取 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math></span> 对互不相交的新点 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>i</mi></msub><mo>,</mo><msub><mi>v</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">u_i,v_i</annotation></semantics></math></span>。在第 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></span> 对上添两条边 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><msub><mi>u</mi><mi>i</mi></msub><msub><mi>v</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">xu_iv_i</annotation></semantics></math></span> 和 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><msub><mi>u</mi><mi>i</mi></msub><msub><mi>v</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">yu_iv_i</annotation></semantics></math></span>。取 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>2</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">s=2,3</annotation></semantics></math></span>，分别得到紧四边集和紧六边集。</p>
+<p>任取非空子族，设它触及 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math></span> 枚菱形。若它含一枚完整菱形，就有 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>t</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2t+2</annotation></semantics></math></span> 个顶点和至多 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">2t</annotation></semantics></math></span> 条边。否则恰有 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math></span> 条边，至少有 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>t</mi><mo>+</mo><mn>1</mn><mo>≥</mo><mi>t</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2t+1\ge t+2</annotation></semantics></math></span> 个顶点。两个系统的总边数均小于 12，故都对 12 可容许。</p>
+<p>每枚菱形给出五个不同的影子点对。不同菱形中的两边至多交一点，故紧二边集恰是这些菱形。它们都只补上同一对 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">xy</annotation></semantics></math></span>。所以</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>P</mi><mrow><mo>≤</mo><mn>2</mn></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mn>5</mn><mi>s</mi><mo>+</mo><mn>1</mn><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><mi>U</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mn>2</mn><mi>s</mi><mo>+</mo><mn>2</mn></mrow><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mi>s</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ |P_{\le 2}|=5s+1,\qquad |U|=\binom{2s+2}{2}-(5s+1).
+</annotation></semantics></math></span></p>
+<p>这给出 11 对与 16 对，未覆盖点对恰为 4 对与 12 对。只用块的可容许性和紧性，无法降低这两个上限。若想降低整个块的费用，还须利用它与外部系统的关系。</p>
+<p><a href="extras/Sharp82.lean">Sharp82.lean</a> 直接调用可容许性和点对扫描的正确性引理。两次有限计算使用 Lean 内核归约。定理 <a href="extras/index.html#BES.Sharp82.sharp">sharp</a> 将任意顶点类型上的四边块和六边块分别同这两个例子比较。</p>
+<h2 id="part-7">7. 在同一层改变次序会怎样</h2>
+<p><a href="extras/Order10.lean">Order10.lean</a> 将正文的逐个处理写成列表递推。首层把给定的主菱形放进去，第 2 层才开始计请求。每层列出恰有一个极大元的理想，每个理想只看一次。试验顺序可以任意指定。每读一个理想 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math></span> 就作三步判断。</p>
+<ol type="1">
+<li>先从 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math></span> 删去极大元。留下的菱形若有一个还没有填入，就跳过。</li>
+<li>否则用已赋的像计算附着点对，将它记为一次请求。即使别处已找到同一个分支，也照常测试。</li>
+<li>失败时记一笔未填。成功时立即填入菱形，并把两个新点映到公共点对。整层结束后才按本层的失败数决定是否继续。</li>
+</ol>
+<p>这里并未假定当层的所有测试一开始就固定。证明看已经读过的任意一段。此时的已填集合包含前一层结束时的集合，其中每个节点都通过填入测试。如果某理想去掉极大元后各节点都通过测试，剩下的理想至多只有前一层那么大，所以这些节点在本层开始前就已填好。反过来，只要其中有一个没有通过测试，读到本层末尾它也不会变成已填节点。这就证明了 <a href="extras/index.html#BES.Order10.Prefix.eligible">Prefix.eligible</a>。<a href="extras/index.html#BES.Order10.Prefix.image">Prefix.image</a> 保证当场计算出的附着点对正是模型中的点对，<a href="extras/index.html#BES.Order10.Prefix.fresh">Prefix.fresh</a> 保证不覆盖先前的像。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>新声明</th>
+<th>核查的量词或结论</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="extras/index.html#BES.Order10.initialImages">initialImages</a>、<a href="extras/index.html#BES.Order10.orderExists">orderExists</a>、<a href="extras/index.html#BES.Order10.scheduleExists">scheduleExists</a></td>
+<td>根的赋值、顶点配对规则和枚举都确实存在。</td>
+</tr>
+<tr class="even">
+<td><a href="extras/index.html#BES.Order10.completion">completion</a>、<a href="extras/index.html#BES.Order10.orderIndependent">orderIndependent</a></td>
+<td>先定根的赋值和每个节点的配对规则，再选一个适合所有枚举的模型。</td>
+</tr>
+<tr class="odd">
+<td><a href="extras/index.html#BES.Order10.modelOrder">modelOrder</a>、<a href="extras/index.html#BES.Order10.realizeModel">realizeModel</a></td>
+<td>反向从任一相容模型取出配对规则，实际执行任意枚举都重现该模型的请求。</td>
+</tr>
+<tr class="even">
+<td><a href="extras/index.html#BES.Order10.visitsOnce">visitsOnce</a>、<a href="extras/index.html#BES.Order10.everyPrefix">everyPrefix</a>、<a href="extras/index.html#BES.Order10.level">level</a></td>
+<td>每个候选恰出现一次。任意已读部分的记录和整层的三个集合都与模型吻合。</td>
+</tr>
+<tr class="odd">
+<td><a href="extras/index.html#BES.Order10.exactRun">exactRun</a>、<a href="extras/index.html#BES.Order10.requests">requests</a>、<a href="extras/index.html#BES.Order10.actualPairs">actualPairs</a></td>
+<td>已到达的层、停止层、未填请求及点对的像都吻合。在停止后的层，请求和未填记录均为空。</td>
+</tr>
+<tr class="even">
+<td><a href="extras/index.html#BES.Order10.compareRuns">compareRuns</a></td>
+<td>两份枚举的请求、未填、已填集合和继续标志相同。已赋值的每个顶点的像也相同。根以外的初值可以全部不同。</td>
+</tr>
+<tr class="odd">
+<td><a href="extras/index.html#BES.Order10.interleaving">interleaving</a>、<a href="extras/index.html#BES.Order10.globalLevel">globalLevel</a></td>
+<td>在同一层交错读取不同主菱形的候选，只需将列表投影到各份。每份的结果与单独执行相同。</td>
+</tr>
+</tbody>
+</table>
+<p>比较时固定每个节点把两点映到指定点对的次序。允许把这一次序提前选定，因为每个节点只出现一次。没有声称改变顶点配对方式后，实际点对仍逐个相同。</p>
+<h2 id="part-8">8. 从逐次计算到极限</h2>
+<p><a href="extras/Weights10.lean">Weights10.lean</a> 中的 Choices 给出根的像和各主菱形下的顶点配对规则。它不预设请求、停止位置、相容模型或费用界。对每套选择，<a href="extras/index.html#BES.Order10.selectModels">selectModels</a> 先构造恰好覆盖所有主菱形的模型族。任意枚举都可使用同一族模型。</p>
+<ul>
+<li><a href="extras/index.html#BES.Order10.askedForIff">askedForIff</a> 从处理完一层时的记录读取点对。第 2 层恰好给出原来的 early。第 3 层和以后各层恰好给出 request。</li>
+<li><a href="extras/index.html#BES.Order10.optionsEq">optionsEq</a> 只读取第 3 层结束时的继续标志，再和同根不同的主菱形配合。因此跨份请求的候选点对集与原证明一致。两个版本在相同的非空集合上用同一个选择函数取一对。若改选另一对，所获点对集合可能不同。</li>
+<li><a href="extras/index.html#BES.Order10.paidEq">paidEq</a> 对每个点对证明计算所得权重与 weight 相等，包括在块中转移的 75、短见证的 150、其余请求的 30 或 3。<a href="extras/index.html#BES.Order10.budgets">budgets</a> 直接用逐次计算所得的权重重述并证明两笔整数预算。</li>
+<li><a href="extras/index.html#BES.Order10.sequential">sequential</a> 给出剩余系统的分解和权重。<a href="extras/index.html#BES.Order10.sequentialLight">sequentialLight</a> 将它用于引理 9.4 的前提。<a href="extras/index.html#BES.Order10.finite">finite</a> 和 <a href="extras/index.html#BES.Order10.bound">bound</a> 对所有可容许系统给出有限上界。最后 <a href="extras/index.html#BES.Order10.sequentialLimit">sequentialLimit</a> 对每个整数 <span class="eqi"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">m\ge2</annotation></semantics></math></span> 证明</li>
+</ul>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>lim</mo><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><mfrac><mrow><msub><mi>f</mi><mrow><mn>12</mn><mi>m</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mi>n</mi><mn>2</mn></msup></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><msub><mi>D</mi><mrow><mn>12</mn><mi>m</mi></mrow></msub><mo>+</mo><mn>1</mn></mrow><mrow><mn>12</mn><msub><mi>D</mi><mrow><mn>12</mn><mi>m</mi></mrow></msub><mo>+</mo><mn>4</mn></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\lim_{n\to\infty}\frac{f_{12m}(n)}{n^2}
+=\frac{2D_{12m}+1}{12D_{12m}+4}.
+</annotation></semantics></math></span></p>
+<p><a href="extras/paths.log">从证明项读出的依赖路径</a> 中，这一极限经过选取模型、逐次计算、费用相等、块恢复和一般传递。下界共用修订稿的 revisedLower。上界没有引用已有的极限或总上界。反向对应、直接比较两次枚举和跨份交错等结果另行核查。它们是为了说明过程的性质，原主证明、修订主证明和补篇均不依赖这组新增结果。</p>
+<p>新增 36 个公开定理的<a href="extras/types.log">全部类型和公理</a>由 <a href="extras/ReviewChecks.lean">ReviewChecks.lean</a> 输出。完整包中的构建和重放指令见阅读首页的 Lean 4 工程部分。</p>
+<footer><a href="START.html">阅读首页</a><a href="THIRD_PARTY.html">材料与许可</a><a href="Weights.zh.md">Markdown 源文件</a><a href="#top">返回页首</a></footer></main></div></body></html>

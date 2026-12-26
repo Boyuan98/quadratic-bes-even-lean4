@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>材料与许可 · EvenBES</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#142f43;--ink:#1c3144;--blue:#075170;--teal:#00675e;--rule:#d2e0e7;--fog:#f4f8f9;--steel:#526b7a;--rust:#91461e;color-scheme:light}
+html{scroll-padding-top:1.1rem}
+body{margin:0;background:white;color:var(--ink);font:16px/1.85 system-ui,"Noto Sans CJK SC",sans-serif;text-autospace:normal}
+a{color:var(--teal);text-underline-offset:3px;text-decoration-thickness:.055em;overflow-wrap:anywhere}
+a:hover{color:var(--rust);text-decoration-thickness:.1em}
+a:focus-visible{outline:3px solid #e38b3a;outline-offset:2px}
+header{background:var(--navy);color:white}
+.inner,.frame{max-width:1190px;margin:auto;padding:0 40px}
+.inner{padding-top:24px;padding-bottom:24px}
+.head{display:flex;align-items:center;gap:12px;color:#c7dce7;font-size:14px}
+.head b{font-size:21px;line-height:1.4;color:#fff}
+.head span{border-left:1px solid #7292a2;padding-left:12px}
+h1{font-size:clamp(26px,3.2vw,39px);line-height:1.27;max-width:970px;letter-spacing:-.015em;margin:18px 0 20px;text-wrap:balance}
+header nav{display:flex;flex-wrap:wrap;line-height:1.55;gap:7px 25px;font-size:15px}
+header nav a{color:#b7efdf}
+header nav a:hover{color:white}
+header nav strong{font-weight:600;color:#fff}
+.frame{display:grid;grid-template-columns:233px minmax(0,1fr);gap:48px;padding-top:30px;align-items:start}
+aside{position:sticky;top:18px;max-height:calc(100vh - 32px);overflow:auto;font-size:14px;line-height:1.62;border-top:3px solid var(--teal);padding:13px 4px 16px 0}
+aside strong{font-size:13px;letter-spacing:.1em;color:var(--steel)}
+aside nav{display:grid;margin-top:7px}
+aside a{display:block;padding:7px 2px 7px 0;text-decoration:none;color:var(--blue)}
+aside a:hover{text-decoration:underline}
+aside .nested{padding:4px 0 4px 15px;font-size:13px}
+aside .source{margin-top:13px;border-top:1px solid var(--rule);font-size:13px;padding-top:12px}
+main{min-width:0}
+h2,h3{line-height:1.5;color:var(--navy);text-wrap:pretty}
+h2{font-size:22px;margin:36px 0 13px;border-top:1px solid #bdced9;padding-top:17px}
+h2:first-child{margin-top:0;padding-top:0;border:0}
+h3{font-size:18px;margin:24px 0 11px}
+h2:target,h3:target{color:var(--teal);background:#e6f3ef}
+p,ul,ol{margin:0 0 1.02em}
+li>p:last-child{margin-bottom:0}
+li+li{margin-top:8px}
+li::marker{color:var(--teal)}
+ul,ol{padding-left:1.35em}
+table{width:100%;border-collapse:collapse;margin:15px 0 22px;font-size:15px;line-height:1.65}
+th,td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+th{color:var(--navy);background:#eaf2f4;border-top:1px solid #b8cbd4}
+td:first-child{width:33%}
+tbody tr:nth-child(even){background:#f7fafb}
+colgroup{display:none}
+code,pre{font: .89em/1.6 "DejaVu Sans Mono","SFMono-Regular",Consolas,monospace}
+code{background:#eff3f7;border-radius:3px;padding:.08em .27em;overflow-wrap:anywhere;word-break:break-word}
+a code{background:#eaf6f3;color:#075951}
+pre{overflow:auto;border-radius:6px;background:var(--navy);color:#edf5ff;padding:14px 17px;line-height:1.6;margin:15px 0 22px}
+pre code{padding:0;background:transparent;font-size:1em}
+math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math;font-size:1.09em}
+math[display=block]{margin:auto;min-width:max-content}
+.eq{display:block;max-width:100%;overflow-x:auto;padding:.5em .2em;line-height:1.35;color:var(--navy);scrollbar-width:thin}
+.eqi{display:inline-block;vertical-align:middle;overflow-x:auto;max-width:100%;line-height:1.6;scrollbar-width:thin}
+.eqi math{padding-block:2px}
+footer{margin:36px 0 32px;padding-top:18px;font-size:14px;display:flex;gap:12px 24px;flex-wrap:wrap;border-top:1px solid #bacdd7}
+@media(max-width:920px){
+  .inner,.frame{padding-left:23px;padding-right:23px}.frame{display:block;padding-top:20px}aside{position:static;max-height:none;border-top:0;border-bottom:1px solid var(--rule);margin-bottom:22px;padding-top:0}
+  aside nav{display:flex;flex-wrap:wrap;gap:7px 21px}aside nav a{padding:0}aside .source{border:0;padding:0;margin:7px 0 0}aside .nested{display:none}
+}
+@media(max-width:560px){
+ .inner,.frame{padding-left:17px;padding-right:17px}.inner{padding-block:17px}.head b{font-size:19px}header nav{gap:7px 18px;font-size:14px}h2{font-size:20px}h1{font-size:26px;margin-block:14px}
+ aside nav{display:grid;gap:6px;font-size:14px}.frame{padding-top:15px}
+ table,tbody,tr,td,td:first-child{display:block;width:100%}thead{display:none}td{padding:4px 10px 10px;border:0}
+ td:first-child{font-weight:600;color:var(--blue);border-top:1px solid var(--rule);padding:10px 10px 1px}tr:last-child{border-bottom:1px solid var(--rule)}
+ table:has(th:nth-child(3)){display:table;table-layout:fixed;font-size:14px}
+ table:has(th:nth-child(3)) thead{display:table-header-group}
+ table:has(th:nth-child(3)) tbody{display:table-row-group}
+ table:has(th:nth-child(3)) tr{display:table-row}
+ table:has(th:nth-child(3)) th,table:has(th:nth-child(3)) td{width:31%;display:table-cell;padding:7px 5px;border-bottom:1px solid var(--rule)}
+ table:has(th:nth-child(3)) td:first-child,table:has(th:nth-child(3)) th:first-child{width:38%}
+}
+@media print{
+ header{color:var(--ink);background:white}.head,.frame aside,header nav,footer{display:none}.frame{display:block}
+ .inner,.frame{padding:0}body{font-size:10.5pt}h2,h3{break-after:avoid}h1{font-size:19pt}
+ tr,pre,.eq{break-inside:avoid}.eq,.eqi{overflow:visible}pre{white-space:pre-wrap}
+}
+</style></head><body>
+<header id="top"><div class="inner">
+<div class="head"><b>EvenBES</b><span>完整证明与修订稿</span></div><h1>材料与许可</h1><nav aria-label="导航"><a href="START.html">阅读首页</a><a href="EvenBES-Revised.pdf">英文主稿</a><a href="EvenBES-Revision-Notes-zh.pdf">中文说明</a><a href="EvenBES-Templates.pdf">补篇</a><a href="replies.html">十一项答复</a><a href="claims.html">定理对照</a><a href="counts.html">计数演示</a><a href="Weights.zh.html">权重导读</a><a href="SmallCases.html">小参数</a><a href="Matching.zh.html">打包导读</a><a href="logs/index.html">Lean 声明</a></nav>
+</div></header>
+<div class="frame"><aside><strong>本页目录</strong><nav><a href="#part-1">证明工程</a></nav><a class="source" href="THIRD_PARTY.md">Markdown 源文件</a></aside>
+<main><p>数学核查和修订以给定的 40 页稿及同名 TeX 为准。下列指纹用于区分收到的版本。未在包中另行收录原始文稿、备忘录或第三方论文。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>输入</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>EvenBES(1).pdf 与 EvenBES.pdf</td>
+<td><code>d31b34a80f2df4fad83451afe83c8e3f4115ad68bc1ca337116c13d488ddec2c</code></td>
+</tr>
+<tr class="even">
+<td>EvenBES.tex</td>
+<td><code>a952168e47ad804a2863d8598f16dec07c08ebe7ff4f87053d0c17811a7d7b17</code></td>
+</tr>
+<tr class="odd">
+<td>Verification &amp; Errata Note — EvenBES.pdf</td>
+<td><code>cbf89e2ec8b901727b122a75637f561e137f892df72120e29b97504d66348a5b</code></td>
+</tr>
+<tr class="even">
+<td>EvenBES-Lean4.zip</td>
+<td><code>2d4b9060648841af06522c5d60b929d01aa5a3475e6a83fa9a21a4e36e0ba9fd</code></td>
+</tr>
+</tbody>
+</table>
+<p>主稿所用文献见英文稿末的九条参考文献及其 DOI 或版本链接。补篇以正文定理为起点，另外注明外部结果。中文稿说明了文字风格参照的材料。原作者信息、原创性与优先权由署名者核实。</p>
+<p>中文 PDF 使用 Noto CJK 和 DejaVu 字体子集。见 <a href="licenses/NotoCJK.txt">Noto</a> 和 <a href="licenses/DejaVu.txt">DejaVu</a> 的许可说明。依赖图由 Graphviz 的 dot 生成，旁附同名 DOT 文件。网页本地显示数学原文、Lean 源码和输出，不从网络载入脚本或字体。</p>
+<h2 id="part-1">证明工程</h2>
+<p>包内保留了输入工程的 201 个原始证明模块及匹配证明导读。见 <a href="baseline.sha256">基线指纹</a> 和 <a href="Matching.zh.html">导读</a>。新增修订证明模块、补篇和独立规格检查。原包根目录另有十份检查文件。八份未动，扩写的 <a href="CheckTarget.lean">CheckTarget.lean</a> 与 <a href="Inspect.lean">Inspect.lean</a> 用于输出和检查新声明的类型及依赖。原工具链与依赖锁文件逐字节保留。可查<a href="diagnostic/original.log">直接比较记录</a>。有原包时，运行 <code>python3 diagnostic/original.py /path/to/EvenBES-Lean4.zip</code> 可按原包内 Lake 的目标清单重新比较，见<a href="diagnostic/original.py">脚本</a>。证书由 Lean 4.36.0 的 leanexport 产生，含实际引用的 Lean、Mathlib 和依赖库的定义与证明项。导出改变了表示格式。未手工改写导出的外部库证明。</p>
+<ul>
+<li><a href="https://github.com/leanprover/lean4/tree/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9">Lean 4</a> 的许可见 <a href="licenses/Lean.txt">Lean.txt</a>。</li>
+<li><a href="https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842">Mathlib 4</a> 及其他固定仓库的网址与提交见 <a href="logs/packages.tsv">packages.tsv</a>。各包的许可证副本依次为<a href="licenses/mathlib.txt">mathlib</a>、<a href="licenses/plausible.txt">plausible</a>、<a href="licenses/LeanSearchClient.txt">LeanSearchClient</a>、<a href="licenses/importGraph.txt">importGraph</a>、<a href="licenses/proofwidgets.txt">proofwidgets</a>、<a href="licenses/aesop.txt">aesop</a>、<a href="licenses/Qq.txt">Qq</a>、<a href="licenses/batteries.txt">batteries</a>、<a href="licenses/Cli.txt">Cli</a>。构建依赖清单不能用来推断某个定理使用全部库。</li>
+<li><a href="https://github.com/ammkrn/nanoda_lib">Nanoda</a> 是另行运行的 Rust 检查器。随附配置、导出数据和复核日志。包内不含其可执行文件，也不含 Lean 安装或 Git 仓库。</li>
+</ul>
+<footer><a href="START.html">阅读首页</a><strong>材料与许可</strong><a href="THIRD_PARTY.md">Markdown 源文件</a><a href="#top">返回页首</a></footer></main></div></body></html>

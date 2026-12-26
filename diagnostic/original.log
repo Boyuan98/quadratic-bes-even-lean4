@@ -1,0 +1,5 @@
+Earlier ZIP SHA-256 2d4b9060648841af06522c5d60b929d01aa5a3475e6a83fa9a21a4e36e0ba9fd
+Unchanged toolchain, dependency locks, original Lake targets and matching guide.
+201 original proof modules byte-identical in the ZIP and the revision.
+Of 10 extra root-level Lean files, 8 unchanged. Updated: CheckTarget.lean Inspect.lean
+47 new target modules. INPUT COMPARISON PASS.

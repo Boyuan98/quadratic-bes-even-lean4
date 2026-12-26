@@ -1,0 +1,123 @@
+structure BES.Nine.Chain {α : Type} [DecidableEq α] (d n : ℕ) (B X : Fam α) : Prop
+number of parameters: 6
+fields:
+  BES.Nine.Chain.pos : 1 ≤ n
+  BES.Nine.Chain.seq : ∃ f,
+      f (Nine.half n) = X ∧
+        f n = B ∧
+          (∀ (i : ℕ), Nine.half n ≤ i → i ≤ n → Tight (f i) ∧ #(f i) = d * i) ∧
+            ∀ (i j : ℕ), Nine.half n ≤ i → i ≤ j → j ≤ n → f i ⊆ f j
+constructor:
+  BES.Nine.Chain.mk {α : Type} [DecidableEq α] {d n : ℕ} {B X : Fam α} (pos : 1 ≤ n)
+    (seq :
+      ∃ f,
+        f (Nine.half n) = X ∧
+          f n = B ∧
+            (∀ (i : ℕ), Nine.half n ≤ i → i ≤ n → Tight (f i) ∧ #(f i) = d * i) ∧
+              ∀ (i j : ℕ), Nine.half n ≤ i → i ≤ j → j ≤ n → f i ⊆ f j) :
+    Nine.Chain d n B X
+def BES.Nine.Special : {α : Type} → [DecidableEq α] → ℕ → ℕ → Fam α → Fam α → Prop :=
+fun {α} [DecidableEq α] d n B X => d = 12 ∧ n = 2 ∧ X ⊆ B ∧ Tight B ∧ #B = 24 ∧ Tight X ∧ #X = 18
+structure BES.Nine.Residual {α : Type} [DecidableEq α] (d m : ℕ) (G : Fam α) : Prop
+number of parameters: 5
+fields:
+  BES.Nine.Residual.small : Adm d G
+  BES.Nine.Residual.adm : Adm (d * m) G
+  BES.Nine.Residual.ordinary : ∀ (n : ℕ), 1 ≤ n → n < m → ∀ B ⊆ G, ∀ (X : Fam α), ¬Nine.Chain d n B X
+  BES.Nine.Residual.special : d = 12 → 2 ≤ m → ∀ B ⊆ G, ∀ X ⊆ B, Tight B → #B = 24 → Tight X → #X ≠ 18
+constructor:
+  BES.Nine.Residual.mk {α : Type} [DecidableEq α] {d m : ℕ} {G : Fam α} (small : Adm d G) (adm : Adm (d * m) G)
+    (ordinary : ∀ (n : ℕ), 1 ≤ n → n < m → ∀ B ⊆ G, ∀ (X : Fam α), ¬Nine.Chain d n B X)
+    (special : d = 12 → 2 ≤ m → ∀ B ⊆ G, ∀ X ⊆ B, Tight B → #B = 24 → Tight X → #X ≠ 18) : Nine.Residual d m G
+structure BES.Nine.Params (d m : ℕ) (c r l : ℝ) : Prop
+number of parameters: 5
+fields:
+  BES.Nine.Params.hd : 2 ≤ d
+  BES.Nine.Params.hm : 1 ≤ m
+  BES.Nine.Params.pos : 0 < c
+  BES.Nine.Params.nonneg : 0 ≤ r
+  BES.Nine.Params.lt : r < 1
+  BES.Nine.Params.cost : 0 ≤ l
+  BES.Nine.Params.five : Nine.Five d c r l
+constructor:
+  BES.Nine.Params.mk {d m : ℕ} {c r l : ℝ} (hd : 2 ≤ d) (hm : 1 ≤ m) (pos : 0 < c) (nonneg : 0 ≤ r) (lt : r < 1)
+    (cost : 0 ≤ l) (five : Nine.Five d c r l) : Nine.Params d m c r l
+def BES.Nine.Five : ℕ → ℝ → ℝ → ℝ → Prop :=
+fun d c r l => ∀ (n : ℕ), 1 ≤ n → c * ↑(d * n) ≤ (1 - r) * (↑(Nine.capacity d n) - l) - 1
+def BES.Nine.Input : (α : Type) → [DecidableEq α] → ℕ → ℕ → ℝ → ℝ → ℝ → Prop :=
+fun α [DecidableEq α] d m c r l =>
+  ∀ (G : Fam α), Nine.Residual d m G → ∃ w, Nine.Weights (d * m) G c w ∧ Nine.Local d m G r l w
+structure BES.Nine.Weights {α : Type} [DecidableEq α] (k : ℕ) (G : Fam α) (c : ℝ) (w : Finset α → ℝ) : Prop
+number of parameters: 6
+fields:
+  BES.Nine.Weights.val : ∀ (p : Finset α), 0 ≤ w p ∧ w p ≤ 1
+  BES.Nine.Weights.supp : ∀ (p : Finset α), w p ≠ 0 → p ∈ pairs G k
+  BES.Nine.Weights.mass : c * ↑(#G) ≤ ∑ p ∈ pairs G k, w p
+constructor:
+  BES.Nine.Weights.mk {α : Type} [DecidableEq α] {k : ℕ} {G : Fam α} {c : ℝ} {w : Finset α → ℝ}
+    (val : ∀ (p : Finset α), 0 ≤ w p ∧ w p ≤ 1) (supp : ∀ (p : Finset α), w p ≠ 0 → p ∈ pairs G k)
+    (mass : c * ↑(#G) ≤ ∑ p ∈ pairs G k, w p) : Nine.Weights k G c w
+def BES.Nine.Local : {α : Type} → [DecidableEq α] → ℕ → ℕ → Fam α → ℝ → ℝ → (Finset α → ℝ) → Prop :=
+fun {α} [DecidableEq α] d m G r l w =>
+  ∀ (H R B : Fam α),
+    G ⊆ R → External.Outside (d * m) d H B R → ∀ (n : ℕ), 1 ≤ n → n < m → #B = d * n → ↑(#(Nine.bad B R w r)) ≤ l
+structure BES.External.Outside {α : Type} [DecidableEq α] (k d : ℕ) (H B R : Fam α) : Prop
+number of parameters: 7
+fields:
+  BES.External.Outside.adm : Adm k H
+  BES.External.Outside.block : B ⊆ H
+  BES.External.Outside.rest : R ⊆ H
+  BES.External.Outside.tight : Tight B
+  BES.External.Outside.sep : Disjoint B R
+  BES.External.Outside.slack : #B + d ≤ k
+  BES.External.Outside.excluded : ∀ X ⊆ R, #X = d → d < #(V X \ V B)
+constructor:
+  BES.External.Outside.mk {α : Type} [DecidableEq α] {k d : ℕ} {H B R : Fam α} (adm : Adm k H) (block : B ⊆ H)
+    (rest : R ⊆ H) (tight : Tight B) (sep : Disjoint B R) (slack : #B + d ≤ k)
+    (excluded : ∀ X ⊆ R, #X = d → d < #(V X \ V B)) : External.Outside k d H B R
+def BES.Nine.bad : {α : Type} → [DecidableEq α] → Fam α → Fam α → (Finset α → ℝ) → ℝ → Finset (Finset α) :=
+fun {α} [DecidableEq α] B R w r => {p ∈ Six.allP B | r < w p ∨ p ∈ Block.shadow R}
+def BES.Nine.LightInput : (α : Type) → [DecidableEq α] → ℕ → ℝ → Prop :=
+fun α [DecidableEq α] m c => ∀ (G : Fam α), Nine.Residual 12 m G → ∃ w, Nine.Weights (12 * m) G c w ∧ Nine.Thin G w
+def BES.Nine.Thin : {α : Type} → [DecidableEq α] → Fam α → (Finset α → ℝ) → Prop :=
+fun {α} [DecidableEq α] G w =>
+  ∀ (p : Finset α), ¬Witness G p 1 → ¬Witness G p 2 → ¬Witness G p 3 → ¬Witness G p 4 → ¬Witness G p 6 → w p ≤ 1 / 5
+def BES.Nine.Remaining : ℕ → Prop :=
+fun m => ∀ (n : ℕ), Nine.LightInput (Fin n) m (Assembly.rate (12 * m))
+@check91 : ∀ {α : Type} [inst : DecidableEq α] {d m : ℕ} {c r l : ℝ},
+  2 ≤ d →
+    1 ≤ m →
+      0 < c →
+        0 ≤ r →
+          r < 1 →
+            0 ≤ l →
+              (∀ (a : ℕ),
+                  1 ≤ a →
+                    c * ↑(d * a) ≤
+                      (1 - r) * (↑((d * ((a + 1) / 2) + 2).choose 2 + if a = 2 then 2 * d else 0) - l) - 1) →
+                (∀ (G : Fam α),
+                    Nine.Residual d m G →
+                      ∃ w,
+                        (∀ (p : Finset α), 0 ≤ w p ∧ w p ≤ 1) ∧
+                          (∀ (p : Finset α), w p ≠ 0 → p ∈ pairs G (d * m)) ∧
+                            c * ↑(#G) ≤ ∑ p ∈ pairs G (d * m), w p ∧
+                              ∀ (H R B : Fam α),
+                                Adm (d * m) H →
+                                  G ⊆ R →
+                                    R ⊆ H →
+                                      B ⊆ H →
+                                        Tight B →
+                                          Disjoint B R →
+                                            ∀ (a : ℕ),
+                                              1 ≤ a →
+                                                a < m →
+                                                  #B = d * a →
+                                                    (∀ T ⊆ R, #T = d → d < #(V T \ V B)) →
+                                                      ↑(#({p ∈ powersetCard 2 (V B) | r < w p ∨ p ∈ Block.shadow R})) ≤
+                                                        l) →
+                  ∀ (H : Fam α), Adm (d * m) H → c * ↑(#H) ≤ ↑(#(pairs H (d * m)))
+'check91' depends on axioms: [propext, Classical.choice, Quot.sound]
+'checkPi91' depends on axioms: [propext, Classical.choice, Quot.sound]
+'check93' depends on axioms: [propext, Classical.choice, Quot.sound]
+'check94' depends on axioms: [propext, Classical.choice, Quot.sound]
+'checkAssembly9' depends on axioms: [propext, Classical.choice, Quot.sound]

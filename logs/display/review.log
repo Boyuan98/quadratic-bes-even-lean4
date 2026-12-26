@@ -1,0 +1,6 @@
+Review PASS. 2322 separate #check and 2322 separate #print axioms results.
+1674 named project theorems and lemmas, all axioms matched against declarations.tsv.
+Three proof closures checked against actual dependency paths.
+Closing imported axiom lists along all project references adds standard axioms at 11 declarations, zero named source theorems.
+SHA-256 of closure.tsv: ea5c9b982b694307ed48c5f68bddc65bc0c1c00829206cca181b403fe497679c
+SHA-256 of all-types.log: 4fec4eb99bcee0deee6347ff2c4afa1cd02ae49c54c6cb04032db0c7b5aa0f22

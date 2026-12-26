@@ -1,0 +1,46 @@
+{
+  "modules": 248,
+  "generated_duplicates": 5,
+  "declarations": 6663,
+  "kinds": {
+    "def": 981,
+    "inductive": 98,
+    "thm": 5373,
+    "ctor": 113,
+    "rec": 98
+  },
+  "named": 2322,
+  "source_theorems": 1674,
+  "references": 39456,
+  "checked_prints": 1058,
+  "target_prints": 450,
+  "statement_constants": 90,
+  "statement_project_constants": 0,
+  "alternative_statement_constants": 97,
+  "alternative_project_constants": 0,
+  "alternative_constants": 3821,
+  "alternative_modules": 184,
+  "template_constants": 4540,
+  "template_modules": 207,
+  "template_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "template_dependencies_of_main": 0,
+  "alternative_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "compiler_helpers": [
+    "BES.Greedy.Tag.ctorIdx._impl"
+  ],
+  "main_constants": 3665,
+  "main_modules": 163,
+  "main_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

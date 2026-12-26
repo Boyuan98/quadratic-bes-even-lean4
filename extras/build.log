@@ -1,0 +1,17 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Six-edge proof: original
+3b535afabfe08df8f96828d821dacd1aee6b7100de8c2ff7c16e624a2d8d9be1 Sharp82.lean
+replaying Sharp82
+f1b65486a91f2c38353133c426ac490ad08358b2cf714aa5133a34a6bb589712 Order10.lean
+replaying Order10
+5dab8253c455e90cd9cedf3dfc8a2e164097aad98b56987eda0cfdd8da93bebc Weights10.lean
+replaying Weights10
+882ef2fc1700fc74366f772be2b4dbb9511f8149c2159f972003676ab7cf2a18 ReviewChecks.lean
+All 36 public results checked. Only propext, Classical.choice and Quot.sound.
+Exporting 1723 proof roots
+{"exporter": {"exporter": {"name": "lean4export", "version": "3.1.0"}, "format": {"version": "3.1.0"}, "lean": {"githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9", "version": "4.36.0"}}, "bytes": 371750209, "sha256": "09c68dc2a9ca4c8c0cdd924da2351d407c857aee8d083ba5f6aa64f1373e694a", "project_roots": 1723, "exported_theorems": 37261, "exported_defs": 9565, "inductive_groups": 1012, "axioms": ["Classical.choice", "Quot.sound", "propext"]}
+PASS: every named project theorem occurs as a theorem with its proof in the export. Exported axioms match the whitelist.
+Full export matches the published SHA-256 digest.
+Byte-identical prefix 369986759 bytes
+Appended bytes 1763450 SHA-256 e2b985ebec970c940ccfde25dcd93d346eaab6a217c409fda75c8603318ea51b
+EXTRA BUILD PASS

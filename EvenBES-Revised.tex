@@ -1,0 +1,2518 @@
+% Standalone manuscript. Compile with pdfLaTeX until the references settle.
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=29mm,top=25mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,enumitem,microtype}
+\setlist{leftmargin=*,itemsep=2pt,parsep=0pt,topsep=5pt}
+\setlist[itemize]{label=$\bullet$}
+\usepackage[hidelinks,pdfencoding=auto,psdextra,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Even edge counts in the quadratic Brown--Erd\H{o}s--S\'os problem},
+  pdfsubject={Extremal triple systems}}
+\setlength{\parindent}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{corollary}[theorem]{Corollary}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1em}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\title{Even edge counts in the quadratic\\ Brown--Erd\H{o}s--S\'os problem}
+\author{}
+\date{}
+\makeatletter
+\ifx\@author\@empty\ifx\@date\@empty
+  \renewcommand{\maketitle}{\begin{center}\LARGE\bfseries\@title\par\end{center}}
+\fi\fi
+\makeatother
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How many triples can one choose on $n$ vertices if every $k$ of them
+span at least $k+3$ vertices? For each fixed even $k\ge8$ we determine
+the coefficient of $n^2$ in the maximum. It is $3/16$ if $3\nmid k$
+and $2/11$ if $k\equiv6\pmod{12}$. For multiples of twelve it depends
+on $k$ and decreases strictly to $1/6$. We give a recurrence for these
+values and determine the rate of convergence.
+\end{abstract}
+
+\section{Introduction}
+
+A triple system is a family of distinct three-element subsets of a
+finite set. For $k\ge2$ let $f^{(3)}(n;k+2,k)$ be the maximum number
+of triples on $n$ vertices such that every $k$ of them span at least
+$k+3$ vertices. Brown, Erd\H{o}s and S\'os \cite{BES} conjectured
+that the limit
+\[
+ \pi(k)=\lim_{n\to\infty}\frac{f^{(3)}(n;k+2,k)}{n^2}
+\]
+exists. Delcourt and Postle \cite{DP} proved this conjecture.
+
+Chao, Huang and Liu \cite[Theorems~1.1 and 1.2]{CHL} proved that
+$\pi(k)=1/5$ for every odd $k\ge3$ and that $\pi(k)>1/6$ for every
+even $k\ge4$. The first three even values are
+$\pi(2)=1/6$, $\pi(4)=7/36$ and $\pi(6)=61/330$
+\cite{BES,GJKKLP,GKLPS}. For $k=8$, Pikhurko and Sun
+\cite[Theorem~1.2 and Conjecture~1.3]{PS} proved the lower bound
+$3/16$ and conjectured equality. Bodn\'ar et al.~\cite[Theorem~1.2]{BPSWZ}
+obtained the upper bound $5053/26544$. Liu and Wang
+\cite[Theorem~2]{LW} and Wu and Peng \cite[Theorem~1.1]{WP}
+give the matching upper bound $3/16$.
+
+We answer Question~5.1 of Chao, Huang and Liu \cite{CHL}.
+
+\begin{theorem}\label{thm:main}
+For each even integer $k\ge 8$,
+\[
+ \pi(k)=
+ \begin{cases}
+ 3/16 & \text{if } 3\nmid k,\\[3pt]
+ 2/11 & \text{if } k\equiv 6\pmod{12},\\[3pt]
+ \dfrac{2D_k+1}{12D_k+4} & \text{if }12\mid k.
+ \end{cases}
+\]
+For $12\mid k$, the integer $D_k=\sum_{j=1}^{k/4}F(j,1)$ is
+defined by the recurrence in Section~\ref{sec:diamond-count}.
+It counts the diamonds in the construction of
+Section~\ref{sec:diamond-lower}.
+\end{theorem}
+The first three multiples of twelve give the following values.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$k$ & $12$ & $24$ & $36$\\
+\midrule
+$D_k$ & $15$ & $41715$ & $1378151859$\\
+$\pi(k)$ & $31/184$ & $83431/500584$ & $2756303719/16537822312$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{corollary}\label{cor:asymp}
+As $k$ runs through the multiples of twelve, $\pi(k)$ decreases
+strictly to $1/6$, and as $k\to\infty$,
+\[
+ \pi(k)-\frac16=\frac1{36D_k+12}
+   =\exp\left(-\frac{k}{4}\log k+O(k)\right).
+\]
+The subsequential limits as $k$ tends to infinity through even
+integers are exactly $1/6$, $2/11$ and $3/16$.
+\end{corollary}
+
+\section{Pairs in tight sets}\label{sec:pairs}
+
+Write $xy$ for $\{x,y\}$ and $xyz$ for $\{x,y,z\}$. We identify a
+triple system with its edge set. For a family $S$ of triples put
+$e(S)=|S|$ and $V(S)=\bigcup_{e\in S} e$. Its ground set may contain
+vertices outside $V(S)$.
+
+Fix $k\ge2$. A triple system $H$ is \emph{admissible for $k$} if
+\[
+ |V(S)|\ge
+ \begin{cases}
+ j+2 &\text{if }1\le j<k,\\
+ j+3 &\text{if }j=k
+ \end{cases}
+ \qquad(S\subseteq H,\ e(S)=j).
+\]
+There is no restriction for $j>k$. A \emph{tight $j$-set} is a
+family of $j\ge1$ edges on exactly $j+2$ vertices. It is a
+\emph{witness} for each pair of its vertices. Let $P_j(H)$ be the
+set of pairs with such a witness in $H$ and put
+$P_{\le t}(H)=\bigcup_{1\le j\le t}P_j(H)$. In particular $P_1(H)$
+is the shadow. We say that an edge covers a pair if it contains
+it. The only tight two-sets are \emph{diamonds}
+$\{xuv,yuv\}$. We call $uv$ the common pair and $xy$ the tip pair.
+
+Delcourt and Postle proved the following result
+\cite[Theorem~1.2]{DP}. The extra forbidden configurations in their
+definition of $g_k(n)$ are precisely $j$ edges on at most $j+1$
+vertices for $2\le j<k$.
+\begin{theorem}\label{dp}
+If $g_k(n)$ is the maximum number of edges in an $n$-vertex system
+admissible for $k$, then both limits exist and
+\[
+ \pi(k)=\lim_{n\to\infty}g_k(n)/n^2 .
+\]
+\end{theorem}
+
+We use the packing theorem in the form given by Glock, Kim, Lichev,
+Pikhurko and Sun \cite[Theorem~4.1]{GKLPS}, a consequence of the
+theorem of Glock, Joos, Kim, K\"uhn, Lichev and Pikhurko
+\cite[Theorem~3.1]{GJKKLP}.
+\begin{theorem}\label{packing}
+For every nonempty finite $F$ admissible for $k$,
+\[
+ \pi(k)\ge \frac{e(F)}{2|P_{\le\lfloor k/2\rfloor}(F)|}.
+\]
+\end{theorem}
+
+Indeed, for triples the excluded configurations in \cite{GKLPS}
+give just admissibility. For $1\le |S|\le k/2$, the condition
+$|V(S)\cup p|\le |S|+2$ on a pair $p$ says exactly that $S$ is
+tight and $p\subseteq V(S)$. Thus the set of pairs in the denominator
+is the one in \cite{GKLPS}. The bound there is on the lower limit,
+which equals $\pi(k)$ by Theorem~\ref{dp}.
+
+\subsection*{Joining tight sets}
+
+We record three observations used repeatedly below. All families
+lie in a system $H$ admissible for $k$.
+
+\smallskip
+\noindent\emph{Edge-disjoint families.}
+Suppose $S_1,\ldots,S_l$ are pairwise edge-disjoint tight sets.
+If each $S_i$ after the first meets the preceding vertex union in
+at least two vertices, their union spans at most $2+\sum_i e(S_i)$
+vertices. Thus the sum cannot be $k$. If it is smaller, the union
+is tight and each intersection has size exactly two. Indeed, the
+first set contributes $e(S_1)+2$ vertices and each later set adds at
+most its number of edges. We use sums of sizes to indicate such
+unions. Several sets may be joined along the same pair.
+
+\smallskip
+\noindent\emph{Common edges.}
+If tight $S,T$ have a common edge and $e(S\cup T)\le k$, then
+$S\cap T$ and $S\cup T$ are tight and
+$V(S\cap T)=V(S)\cap V(T)$. Indeed,
+\[
+ |V(S\cup T)|+|V(S\cap T)|
+ \le |V(S)|+|V(T)|= e(S\cup T)+e(S\cap T)+4.
+\]
+Admissibility forces equality in every bound and $e(S\cup T)<k$.
+
+\smallskip
+\noindent\emph{Witnesses outside a tight set.}
+Let $C$ be tight. Suppose $S,T$ are witnesses in $H\setminus C$
+for distinct pairs of $V(C)$ and
+$e(C)+e(S)+e(T)\le k$. Then $S,T$ are edge-disjoint. Otherwise
+$S\cup T$ is tight by the preceding observation and meets $V(C)$
+in at least three vertices, contrary to the first observation.
+The same argument applies to a single witness containing two
+distinct pairs of $V(C)$ whenever its size plus $e(C)$ is at most $k$.
+
+\section{Two lower bounds from divisibility}
+\begin{theorem}\label{thm:lower}
+For every $k\ge4$,
+\[
+  3\nmid k\ \Longrightarrow\ \pi(k)\ge 3/16,\qquad
+  4\nmid k\ \Longrightarrow\ \pi(k)\ge 2/11.
+\]
+\end{theorem}
+We adapt the random construction of Chao, Huang and Liu
+\cite[Section 3.1]{CHL}. We use either the three-edge
+configuration of Pikhurko and Sun \cite[Section 3]{PS} or two
+diamonds with a common tip pair. The argument preserves divisibility
+of the sizes of tight sets larger than a diamond.
+
+Let $k\ge2$, $d\ge1$ and $\beta\ge2$ be integers. Let $V$ be
+finite, $\varnothing\ne E\subseteq\binom V3$ and
+$P_1(E)\subseteq J\subseteq\binom V2$. For every nonempty
+$S\subseteq E$ with $|S|\le k$ require the following.
+\begin{enumerate}
+\item $|V(S)|\ge |S|+2$.
+\item If $S$ is tight and $|S|\ge3$, then $d\mid |S|$.
+\item If $S$ is tight and $|S|\le\beta$, then $\binom{V(S)}2\subseteq J$.
+\end{enumerate}
+When $k\ge4$ and $d\nmid k$, the first two conditions imply
+admissibility for $k$.
+
+\begin{lemma}\label{lift}
+For any $\varepsilon>0$, a triple $(V,E,J)$ with these properties
+can be replaced by $(V',E',J')$ satisfying the properties with
+$2\beta+1$ in place of $\beta$, and
+$|E'|/|J'|\ge |E|/|J|-\varepsilon$.
+\end{lemma}
+\begin{proof}
+Discard isolated vertices and the pairs of $J$ containing them.
+This can only increase the ratio. Write $s=|V|$,
+$B=\binom V2\setminus J$ and $b=|B|$. If $b=0$ take the same
+triple. Otherwise put $\delta=\varepsilon/|E|$. Since $|J|\ge1$,
+we have $|E|/(|J|+\delta)\ge |E|/|J|-\varepsilon$.
+
+\smallskip
+\noindent\emph{Selecting the copies.}
+Put $c=(b+1)/\delta$. We shall take $0<x<1$ small and then an
+integer $N\ge k$ large. Put $V'=V\times[N]$, where
+$[N]=\{1,\ldots,N\}$. Consider all $N^s$ maps $\phi:V\to V'$
+preserving the first coordinate. Retain each of the $bN^2$ possible
+pairs in the images of $B$ with probability $x$. Give each map a
+coin with success probability
+\[
+ p=c x^{1-b}N^{2-s}.
+\]
+All these trials are independent. We have $p\le1$ for large $N$
+since $s\ge3$. Select a map if its coin succeeds and every pair of
+$\phi(B)$ is retained. If $X$ counts selected maps and $Z$ retained
+pairs, then
+\[
+ \mathbb E X=N^spx^b=cxN^2,\qquad \mathbb E Z=bxN^2.
+\]
+
+For a family of $q$ distinct maps, $2\le q\le k$, write
+\[
+ h=qs-\left|\bigcup_\phi\phi(V)\right|,\qquad
+ D=qb-\left|\bigcup_\phi\phi(B)\right|.
+\]
+Let $Y$ count all families of $2\le q\le k$ selected maps for which
+\[
+ h\ge2q-1,\qquad\text{or}\qquad h=2q-2\ \text{ and }\ D\le q-2 .
+\]
+The probability of selecting all maps of a given family is
+$p^q x^{qb-D}$. There are at most $C N^t$ families using at most
+$t\le ks$ vertices, for a constant $C$ depending only on $k,s$.
+Indeed, choose a containing $t$-set in at most $(sN)^t$ ways.
+A map is determined by its image, so at most $2^t$ maps are
+available on this set, giving at most $2^{tq}$ choices for fixed $q$.
+
+For the first type take $t=q(s-2)+1$ and bound the probability by
+$p^q$. For the second take $t=q(s-2)+2$ and use
+$qb-D\ge q(b-1)+2$. Hence, increasing $C$ if necessary,
+\[
+ \mathbb E Y\le C\sum_{q=2}^k
+ \big((cx^{1-b})^q N+c^q x^2N^2\big).
+\]
+Choose $x$ so the terms in $N^2$ contribute less than
+$xN^2/(2\delta)$, then $N$ so the linear terms do too.
+Thus $\delta\mathbb E(X-Y)>\mathbb E Z$.
+Fix such an outcome with $\delta(X-Y)>Z$ and delete one map
+from each counted family still present. There remain
+$M\ge X-Y>0$ maps and $Z<\delta M$.
+
+By the first exclusion for $q=2$, two remaining maps share at most
+two image vertices. Thus their copies of $E$ are edge-disjoint.
+Let $E'$ be the union of these copies and let $J'$ consist of
+all pairs lying in a remaining copy of $V$. Each such pair either
+lies in the corresponding copy of $J$ or was retained. Thus
+\[
+ |E'|/|J'|\ge M|E|/(M|J|+Z)\ge |E|/(|J|+\delta).
+\]
+
+\smallskip
+\noindent\emph{Tight sets in the union.}
+Within one copy conditions 1 and 2 persist, and $J'$ contains all its pairs.
+Now take $i\le k$ edges from $q\ge2$ copies, with $i_j>0$ edges on
+vertex set $U_j$ in copy $j$. Restricting the copies to the $U_j$
+cannot increase the number of repetitions, since a vertex occurring
+$r$ times contributes $\max\{r-1,0\}$. Thus
+\[
+ \left|\bigcup_j U_j\right|\ge\sum_j|U_j|-h
+ \ge i+2q-h\ge i+2.
+\]
+Equality forces each part to be tight and $h=2q-2$. Also every
+vertex repeated in the full copies must remain in every part in
+which it occurred.
+
+In this equality case $D\ge q-1$ by the second exclusion. Join two
+of the $q$ maps when their images of $B$ have a common pair. In
+each component order the maps so that each after the first shares
+a pair with some earlier map. Every prefix of $l$ maps then has
+at least $2l-2$ repeated vertices, and at most this many by the
+first exclusion. Hence each map after the first repeats exactly
+two vertices and exactly one pair from its image of $B$. Since
+different components share no such pair, $D$ equals $q$ minus
+the number of components. Thus the graph is connected. Every part
+contains a pair of its own copy of $B$, because both ends of that
+pair are repeated. By condition 3 each $i_j>\beta$, so condition 2
+gives $d\mid i_j$. Hence $d\mid i$ and $i\ge2\beta+2$.
+This verifies the three conditions for $2\beta+1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+Fix $d\in\{3,4\}$ with $d\nmid k$. For $d=3$ start from $E=\{abc,buv,cuv\}$ on five distinct vertices and let
+$J=P_1(E)$. There are eight shadow pairs. The only tight two-edge
+set is $\{buv,cuv\}$, and its tip pair $bc$ belongs to $J$.
+The whole system is tight with three edges. Thus all properties
+hold with $\beta=2$ and $|E|/|J|=3/8$.
+
+For $d=4$ take $E=\{auv,buv,axy,bxy\}$ on six distinct vertices
+and $J=P_1(E)\cup\{ab\}$. The two diamonds have common tip pair
+$ab$. They are the only tight two-edge sets. Every three edges span
+all six vertices, so the only tight set of size at least three has
+size four. We again have the properties for $\beta=2$, now with
+$|E|/|J|=4/11$.
+
+Write $\rho$ for the starting ratio in either construction.
+Apply Lemma~\ref{lift}
+a fixed number of times until $\beta\ge\lfloor k/2\rfloor$,
+with total loss at most $\eta>0$. For the final system,
+$P_{\le\lfloor k/2\rfloor}(E)\subseteq J$. Theorem~\ref{packing}
+gives $\pi(k)\ge (\rho-\eta)/2$. Let $\eta$ tend to zero.
+\end{proof}
+
+\section{The diamond construction}\label{sec:diamond-lower}
+
+We use the extension by diamonds of Chao, Huang and Liu
+\cite[Section~3.2]{CHL}. Starting with one diamond at a single edge,
+we attach a diamond at each pair required by a short tight set.
+The next theorem gives both the exact bound from this construction
+and an estimate that does not require evaluating the recurrence.
+
+\begin{theorem}\label{thm:even-lower}
+For even $k\ge4$ put $r=\lfloor(k-2)/4\rfloor+1$ and
+\[
+ D=\sum_{j=1}^r F(j,1),\qquad
+ N_r=\sum_{j=1}^r\binom{2j}{j-1}2^{j-1}(2j+3)^{j+1},
+\]
+where $F$ is given in Section~\ref{sec:diamond-count}. Then
+\[
+ \pi(k)\ge\frac{2D+1}{12D+4}
+       =\frac16+\frac1{36D+12}\ge\frac16+\frac1{36N_r+12}.
+\]
+In particular $\pi(12)\ge31/184$.
+\end{theorem}
+
+Start with the \emph{root} $abc$. To attach a diamond at $p=uv$,
+introduce two new vertices $x_p,y_p$ and the edges $ux_py_p,vx_py_p$.
+Reserve $p$ and the five shadow pairs of the diamond. Reserve the
+three root pairs and make the first attachment at $bc$. All later
+attachments are at unreserved pairs.
+
+The \emph{parents} of a diamond are the earlier diamonds that
+introduced its attachment vertices, ignoring vertices of the root.
+Order the diamonds by ancestry, with parents below children.
+An \emph{ideal} contains all ancestors of each of its members.
+Write $I_z$ for the ideal consisting of $z$ and its ancestors.
+For a pair $p$ of existing vertices, let $I(p)$ be the union of $I_z$
+over the diamonds $z$ that introduced an endpoint of $p$.
+Thus $I_z=I(p)\cup\{z\}$ if $z$ is attached at $p$.
+
+For $j=2,\ldots,r$, attach a diamond at every unreserved pair $p$
+with $|I(p)|=j-1$. Call this step level $j$, the initial diamond
+being at level one. Each level is finite. An attachment reserves
+just one pair of old vertices, and every pair using one of its new
+vertices has an ideal of size at least $j$. Hence the order within
+a level is immaterial and later steps create no pairs of smaller ideal size.
+In particular the level of $z$ is $|I_z|$.
+
+\smallskip
+\noindent\emph{The tight sets.}
+Every nonempty set of edges spans at least two more vertices than
+edges. The tight sets are precisely single edges, single diamonds,
+and the root together with the diamonds of an ideal. Indeed, consider
+the last diamond used. If earlier edges occur, a single edge of the
+diamond adds at least two new vertices, precluding equality. Both
+edges add at least two, with equality precisely when both attachment
+vertices are present. After the initial attachment the earlier part
+of a tight set cannot consist of just a single edge or diamond,
+since all its pairs have already been reserved. Induction now gives
+the description, as the vertices of the root and an ideal are the
+root vertices and the two new vertices of each of its members.
+Conversely, adding the diamonds of an ideal in order adds two
+vertices per diamond. It follows that the system is admissible for
+every even forbidden size greater than two.
+
+Let $H$ be the resulting system and $J$ the set of reserved pairs.
+We claim that
+\[
+ J=P_{\le k/2}(H).
+\]
+Each reserved pair lies in the root or in a diamond, so has a
+witness of size at most two. Conversely, an unreserved pair $p$
+with a witness of size at most $k/2$ must lie in the root together
+with an ideal of size at most $r-1$. Thus $|I(p)|\le r-1$, and
+the attachment at $p$ would have been made by level $r$.
+
+After the first attachment we may instead repeatedly choose
+\emph{any} unreserved pair witnessed by at most $k/2$ edges.
+Indeed, every such step belongs
+to the construction above. Its parents are already present, and
+a pair of existing vertices can be a shadow pair only through the
+root or the diamonds that introduced its endpoints. Thus the pair
+is available at its prescribed level. Inductively this procedure
+uses a subset of the finitely many prescribed diamonds. At termination
+it contains every level in turn, since any missing attachment with
+all parents present would still be required. Indeed, the root and
+$I(p)$ witness the pair $p$ with $1+2|I(p)|\le k/2$ edges.
+The labels $x_p,y_p$ identify the same construction in every order.
+
+\subsection{Counting ideals}\label{sec:diamond-count}
+
+An ideal of size $1\le j<r$ and the root give $2j+3$ vertices.
+Considering only the reservations made by this ideal and the root,
+there are $8+6(j-1)=6j+2$ reserved pairs. Indeed, the first diamond
+belongs to every nonempty ideal. Each of the remaining
+\[
+ M_j=\binom{2j+3}{2}-(6j+2)=2j^2-j+1
+\]
+pairs allows exactly one diamond to be added to the ideal. Its
+parents belong to the ideal and its attachment occurs by level
+$j+1$. Conversely every one-element extension arises in this way.
+
+For $1\le j\le r$ let $F(j,\ell)$ count ideals of size $j$ with
+$\ell$ maximal elements. More generally, fix an ideal $B$ and let
+$F_B(j,\ell)$ count ideals of size $j$ containing $B$ with
+$\ell$ maximal elements \emph{outside} $B$. Thus $F=F_\varnothing$.
+When $j>|B|$ the count vanishes unless $1\le\ell\le j$, since
+some element outside $B$ must be maximal. We derive a common
+recurrence for $|B|<j<r$.
+
+In an ideal counted by $F_B(j,\ell)$ distinguish the $\ell$ maximal
+diamonds outside $B$. Among the $M_j$ pairs the numbers meeting
+the new vertices of two, one and none of these diamonds are
+\[
+\begin{aligned}
+ n_2(j,\ell)&=4\binom{\ell}{2},\qquad
+ n_1(j,\ell)=2\ell(2j+1-2\ell),\\
+ n_0(j,\ell)&=M_j-n_1(j,\ell)-n_2(j,\ell).
+\end{aligned}
+\]
+Indeed, each of the $2\ell$ new vertices can be paired with any
+of the $2j+3-2\ell$ other vertices outside this group except its two
+attachment vertices. No later diamond in the ideal uses that new
+vertex, by maximality. Between two distinguished diamonds all four
+pairs are available, and within one the pair is reserved.
+
+A pair of type $i$ removes exactly $i$ of the distinguished diamonds
+from the maximal elements and adds one. In reverse, any maximal
+diamond outside $B$ can be removed, leaving an ideal containing $B$.
+Counting extensions in both directions gives, for $m\ge1$,
+\begin{equation}\label{eq:count-ideals}
+ mF_B(j+1,m)=
+ \sum_{\substack{1\le\ell\le j,\ 0\le i\le2\\m=\ell+1-i}}
+ n_i(j,\ell)F_B(j,\ell).
+\end{equation}
+Only terms with $F_B(j,\ell)>0$ need be used. For $B=\varnothing$
+the first row consists of $F(1,1)=1$ and zeros elsewhere. The
+rows up to $r$ do not change when $r$ is increased.
+In particular, the first column starts as follows.
+\[
+ \begin{array}{c|rrrrrrrrr}
+ j&1&2&3&4&5&6&7&8&9\\ \hline
+ F(j,1)&1&2&12&124&1904&39672&1056688&34522640&1342530816
+ \end{array}
+\]
+
+For this column alone there is also a recurrence without division.
+Put $A_j=\sum_\ell F(j,\ell)$ for $j\ge1$ and $A_0=M_0=1$.
+Mark $h$ maximal elements of a $j$-element ideal, where
+$1\le h\le j$. Deleting them gives
+\[
+ \sum_\ell\binom{\ell}{h}F(j,\ell)=A_{j-h}\binom{M_{j-h}}h .
+\]
+Indeed all the deleted diamonds have their parents in the remaining
+ideal. Conversely choose $h$ distinct available pairs there. The new
+diamonds use only old attachment vertices, so all are maximal and
+none prevents another attachment. For the empty ideal only the
+initial diamond is available. Taking alternating sums gives
+\[
+ (A_j,F(j,1))=\sum_{h=1}^j(-1)^{h-1}(1,h)
+                    A_{j-h}\binom{M_{j-h}}h ,
+\]
+since the alternating sum of $\binom{\ell}{h}$ over $h\ge1$ is one
+for $\ell\ge1$, and that of $h\binom{\ell}{h}$ is one for $\ell=1$
+and zero for $\ell>1$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:even-lower}]
+The ideals with one maximal element are exactly the $I_z$. Thus
+there are $D$ diamonds, $2D+1$ edges and $6D+2$ reserved pairs.
+Theorem~\ref{packing} gives the first bound. For $k=12$ we have
+$r=3$ and $D=1+2+12=15$.
+
+The recurrence also gives a short estimate. Put
+$W_j=\sum_{\ell=1}^j F(j,\ell)\ell!/j^\ell$. For each term with
+$F(j,\ell)>0$, its three contributions to $W_{j+1}$ divided by its
+contribution to $W_j$ are bounded above by
+\[
+ \frac{n_0(j,\ell)}{j}\le 2j,\qquad
+ \frac{n_1(j,\ell)}{\ell}\le 4j,\qquad
+ \frac{j n_2(j,\ell)}{\ell(\ell-1)}=2j
+\]
+respectively, replacing $j+1$ by $j$ in the denominators of the
+weights and omitting the last term when $\ell=1$. Hence
+$W_{j+1}\le 8jW_j$, so $F(j,1)\le jW_j\le8^{j-1}j!$.
+Finally $\binom{2j}{j-1}\ge2^{j-1}$ by choosing one point from
+each of $j-1$ disjoint pairs, and $(2j+3)^{j+1}\ge 2^{j-1}j!$.
+Thus $D\le N_r$, proving the second bound.
+\end{proof}
+
+\subsection{Descendants}\label{sec:descendants}
+
+Write $L(x)$ for the number of diamonds $y$ with $x\in I_y$,
+including $x$.
+
+\begin{lemma}\label{lem:descendants}
+For $j=|I_x|\ge3$,
+\[
+ \frac{L(x)}{D}\le
+ \max\left\{\frac{1}{F(j,1)},\frac{M_j}{F(j+1,1)}\right\}
+ \le
+ \begin{cases}
+  4/31 & j=3,\\
+  29/1904 & j\ge4 .
+ \end{cases}
+\]
+When $j=r$, the second term in the maximum may be omitted, or
+evaluated by extending the recurrence one more step.
+\end{lemma}
+
+\begin{proof}
+Put $B=I_x$. If $j<r$, the only nonzero entry of $F_B$ at size
+$j+1$ is $F_B(j+1,1)=M_j$. All coefficients in
+\eqref{eq:count-ideals} for states occurring in either count are
+nonnegative. Starting with this row, comparison with the full
+count gives, for $j<n\le r$,
+\[
+ F_B(n,\ell)\le \frac{M_j}{F(j+1,1)}F(n,\ell).
+\]
+Indeed $F(n+1,1)\ge(4n-2)F(n,1)$, so the denominator is positive.
+Each descendant $y$ with $|I_y|=n>j$ contributes to $F_B(n,1)$.
+At size $j$ only $x$ contributes. Summing the bounds gives the
+first inequality. For the second use $M_3=16$, $M_4=29$ and the
+displayed values of $F(j,1)$. Since $M_{n+1}\le2M_n$ for $n\ge3$,
+both ratios in the maximum decrease from $j=3$ onwards.
+\end{proof}
+
+\section{A general upper bound}\label{sec:upper}
+\begin{theorem}\label{thm:upper}
+Let $k\ge 8$ be even and let $H$ be admissible for $k$. Then
+\[
+ 3|P_{\le k/2}(H)|\ge 8e(H)+
+       |P_{\le k/2}(H)\setminus P_{\le 2}(H)|.
+\]
+In particular $\pi(k)\le 3/16$.
+\end{theorem}
+
+We first count the shadow pairs and some tip pairs. A forest
+records the repetitions in this count. We shall use two further
+forests to make up the loss.
+
+\subsection{Branches and links}
+
+We use the forest argument of Chao, Huang and Liu
+\cite[proof of Theorem~2.4]{CHL}. We give the details to specify the
+choices of pairs and edges used below. Throughout this section
+$k\geq 8$ is even and $H$ is an $n$-vertex system admissible for $k$.
+
+Join two edges of $H$ whenever they share a pair, and call the components
+of this graph \emph{branches}. Every connected set of $j$ edges spans
+at most $j+2$ vertices, by adding edges in a connected order.
+A branch of size at least $k$ would therefore have a connected
+subset of $k$ edges on at most $k+2$ vertices. Thus every branch has
+size less than $k$, and every connected set of edges is tight.
+In a connected ordering of a branch $F$ with $b$ edges, each edge
+after the first introduces one new vertex and meets an earlier edge in
+a pair. This gives $2b+1$ shadow pairs in $F$. For each edge after the
+first, choose one such earlier edge, selecting the resulting diamond
+and its tip pair. Each selected tip pair consists of the new vertex and
+a vertex outside the current edge. It cannot be covered by a later edge,
+whose two old vertices form a previously covered pair. Thus there are
+$b-1$ distinct selected tip pairs, all outside $P_1(F)$.
+
+Form the bipartite incidence graph on the branches and the vertex pairs
+of $H$, joining each branch to its shadow pairs and its selected tip
+pairs. Write $Q$ for the set of pair vertices of positive degree and put
+\[
+ U=|Q\setminus P_1(H)|.
+\]
+A pair is a shadow pair of at most one branch.
+
+\begin{lemma}\label{lem:branch-forest}
+The incidence graph is a forest.
+\end{lemma}
+\begin{proof}
+Suppose a cycle has successive branches $F_1,\ldots,F_t$ of sizes
+$b_1,\ldots,b_t$, respectively. Write $p_i$ for the pair between
+$F_{i-1}$ and $F_i$, with indices modulo $t$. Adding the branches in
+order, each after the first meets the previous union in at least a pair,
+and the last meets it in the two distinct pairs $p_t,p_1$. Thus the
+union spans at most $1+\sum_i b_i$ vertices. By admissibility,
+$\sum_i b_i\geq k$.
+
+Take $b_1$ maximum. It is at least two since two branches cannot
+share a shadow pair. If $b_1=2$, orient the cycle so that $p_2$ is a
+shadow pair of $F_1$, as $F_1$ has only one selected tip pair.
+In either case $F_1$ has a connected subset of $b_1-1$ edges spanning
+$p_2$. Indeed, start with its supporting edge or selected diamond and
+grow a connected set.
+Let $j$ be minimal with $\sum_{i\leq j} b_i\geq k$ and put
+$r=k-\sum_{i<j}b_i$. Here $j\geq 2$. If $r\geq 2$ or $p_j$ is a
+shadow pair of $F_j$, take the first $j-1$ branches in full and a
+connected $r$-edge subset of $F_j$ spanning $p_j$. Otherwise take
+the specified $(b_1-1)$-edge subset of $F_1$, all the intermediate
+branches and the selected diamond of $F_j$ with tip pair $p_j$.
+In either case the sets chosen from different branches are
+edge-disjoint and each after the first shares a pair with its
+predecessor. We obtain $k$ edges on at most $k+2$ vertices, a
+contradiction.
+\end{proof}
+
+At each pair vertex of positive degree, replace the incident star by
+a star on the adjacent branches. Its centre is the branch covering
+the pair if one exists, and an arbitrary adjacent branch otherwise.
+This contracts one incidence edge at each pair vertex. By
+Lemma~\ref{lem:branch-forest}, the resulting graph on branches is a
+forest. We call its edges \emph{links}. In this section we count only links in
+components with at least three branches. The definitions of the two
+types below apply also to components with two branches.
+
+Each link specifies a tight set of edges, its \emph{kernel}.
+\begin{enumerate}
+\item If a branch covers the linking pair $bc$, choose a covering edge
+$abc$ once for this pair. The other branch has a selected diamond
+$buv,cuv$ with tip pair $bc$. The kernel is
+\[
+ R=\{abc,buv,cuv\}.
+\]
+Its five vertices are distinct by admissibility. The only two pairs
+outside its own shadow are $au,av$. If both are outside $P_1(H)$,
+we call the link \emph{type A}. Otherwise call it \emph{type B} and,
+after interchanging $u,v$ if necessary, choose an edge $auz$ covering
+$au$. The initial piece for this type B link is $R\cup\{auz\}$.
+Admissibility forces $z\notin V(R)$.
+\item If no branch covers the linking pair $bc$, take the two
+corresponding selected diamonds as the kernel
+\[
+ \{buv,cuv,bxy,cxy\}.
+\]
+Their six vertices are distinct by admissibility. This is a
+\emph{type B} link with the kernel itself as its initial piece.
+\end{enumerate}
+Different links have distinct kernels. In the first case the only
+diamond in the kernel determines its tip pair and the covering edge.
+In the second case the two diamonds determine the link.
+An initial piece $R\cup\{auz\}$ has only the original diamond, and
+$abc$ is its only edge covering $bc$. In the second case neither
+diamond has its tip pair covered. In particular, each initial piece
+contains only its own kernel among the chosen kernels.
+
+\begin{lemma}\label{lem:initial-reserve}
+For every link in a component with at least three branches, we can
+choose a tight set of edges, called a \emph{reserve}, in one of the
+following two ways.
+\begin{enumerate}
+\item A single edge attached along a shadow pair of the kernel, with
+one new vertex.
+\item A diamond attached by its tip pair along a shadow pair of the
+kernel or, for a kernel of two diamonds, along their common tip
+pair, with two new vertices.
+\end{enumerate}
+The reserve is edge-disjoint from the initial piece (the kernel
+itself for type A). All new vertices lie outside that piece. In particular a reserve for $R$
+does not attach along $au$ or $av$.
+\end{lemma}
+\begin{proof}
+If either of the two branches has an edge outside the kernel, choose
+one adjacent to a kernel edge of that branch. It meets the kernel
+in exactly two vertices by admissibility. Otherwise the two branches
+are exhausted by the kernel. Since the component has at least three
+branches, a third branch is linked to one of these two. For the kernel
+$R$, the only selected tip pair in the two exhausted branches is $bc$,
+covered by $abc$. For the kernel of two diamonds, both selected tip
+pairs equal $bc$. Thus in either case the third branch supplies a
+selected diamond whose tip pair is a shadow pair of the kernel or
+the common tip pair in the second case. The other two vertices are
+new by admissibility.
+
+In the case of $R\cup\{auz\}$, the single reserve edge cannot be $auz$
+since $au$ is outside the shadow of $R$. Each of the two edges of a
+diamond reserve uses only one vertex of $R$, so again neither is $auz$.
+If $z$ were a new vertex of the reserve, the union of the initial
+piece and the reserve would have at most one more vertex than edges,
+contrary to admissibility.
+\end{proof}
+
+Let $L_A,L_B$ count the links of the respective types. We have
+\begin{equation}\label{eq:branch-count}
+ 3|Q|\geq 8e(H)+U-L_A-L_B.
+\end{equation}
+Indeed, consider a component of the forest on branches with $c$
+branches, $m$ hyperedges and $u$ incident pairs outside $P_1(H)$.
+Its branches have $3m$ incidences in the original forest. The
+corresponding number of distinct incident pairs is therefore
+$3m-c+1$. Counting the shadow pairs separately gives $2m+c+u$
+for the same number, so $u=m-2c+1$. Thus
+\[
+ 3(3m-c+1)-8m=u-c+2.
+\]
+This is at least $u$ when $c\leq 2$, and at least $u-(c-1)$ otherwise.
+Summing over the components proves~\eqref{eq:branch-count}.
+
+\subsection{Chains of tight sets}
+
+Call a tight set $W$ an \emph{attachment} to a tight set $F$ along
+a pair $q$ if $W\cap F=\varnothing$ and $V(W)\cap V(F)=q$. Thus
+$W$ adds $|W|$ vertices. We say that a set spans a pair if its vertex
+set contains the pair.
+
+\begin{lemma}\label{lem:chain}
+Let $F_1,\ldots,F_s$ be a nonempty sequence of tight sets, called pieces,
+with $\sum_i |F_i|\le k$. For each $i$ designate a tight subset
+$K_i\subseteq F_i$ of size three or four, called its kernel.
+Suppose that $K_i\not\subseteq F_j$ for $i\ne j$.
+Let $p_0,\ldots,p_s$ be vertex pairs such that
+$p_{i-1},p_i\subseteq V(F_i)$ and $p_{i-1}\ne p_i$ for all $i$.
+Suppose that every tight subset of $F_i$ whose vertex set contains
+either $p_{i-1}$ or $p_i$ contains $K_i$ as an edge set.
+Then the pieces are edge-disjoint, their union is tight, and
+\[
+ V(F_i)\cap V(F_1\cup\cdots\cup F_{i-1})=p_{i-1}
+ \qquad (2\le i\le s).
+\]
+Every tight subset of their union meeting at least two pieces in edges contains the kernels
+of at least two pieces. Moreover, $\sum_i|F_i|<k$ and $p_s\ne p_0$.
+
+We may also prescribe attachments to each $F_i$. Those at the same
+piece must be pairwise edge-disjoint.
+Each attachment at $F_i$ must have fewer than $\min_j|K_j|$ edges
+and attach along a pair different from $p_{i-1},p_i$. If the sum
+of the sizes of the pieces and all prescribed attachments is at
+most $k$, the same conclusions hold for the enlarged pieces, with
+the same kernels. No disjointness between attachments at different
+pieces is assumed.
+\end{lemma}
+
+\begin{proof}
+Write $T_i=F_1\cup\cdots\cup F_i$. First ignore the attachments.
+We argue by induction, also maintaining that any tight subset of $T_i$ whose vertex set contains
+$p_i$ contains $K_i$. All assertions hold for $i=1$.
+
+Suppose $i\ge 2$. If $F_i$ shares an edge with $T_{i-1}$, the intersection
+is tight and its vertex set contains $p_{i-1}$, by Section~\ref{sec:pairs}.
+It follows that $K_i\subseteq T_{i-1}$. This kernel cannot lie in a single
+earlier piece by hypothesis. If it meets more than one earlier piece,
+it contains at least two earlier kernels by induction. These are
+edge-disjoint and have at least six edges together, whereas $|K_i|\le4$.
+This rules out any common edge. Since both vertex sets contain $p_{i-1}$,
+their intersection is exactly $p_{i-1}$ and $T_i$ is tight.
+
+If a tight subset $S$ of $T_i$ uses edges on both sides of this last
+attachment, its two restrictions are tight and each contains $p_{i-1}$
+in its vertex set. Indeed, the two vertex sets overlap in at most two
+vertices and each restriction spans at least two more vertices than
+edges. Equality for $S$ forces equality in both bounds. Thus $S$ contains
+$K_i$ and $K_{i-1}$ by the hypothesis on $F_i$ and the induction
+hypothesis on $T_{i-1}$. This proves the assertion about subsets meeting
+more than one piece. Since $p_i\ne p_{i-1}$, a tight subset of $T_i$
+containing $p_i$ in its vertex set must use an edge of $F_i$. It therefore
+contains $K_i$ whether it lies entirely in $F_i$ or meets both sides.
+This completes the induction. Finally, $T_s$ is tight, so it has fewer
+than $k$ edges. For $s\ge2$, the pair $p_s$ is not contained in
+$V(T_{s-1})$, which contains $p_0$.
+
+Now add the attachments in rounds, at most one per piece in
+each round. Write $J_i$ for the current pieces and suppose that the
+conclusions hold for them. An attachment $W$ at $F_i$ is
+edge-disjoint from $J_i$ and meets $V(J_i)$ in at least its
+attaching pair. By Section~\ref{sec:pairs} the intersection is
+exactly that pair and $J_i\cup W$ is tight. A tight subset of $J_i\cup W$ spanning
+$p_{i-1}$ or $p_i$ must use an edge of $J_i$, since $W$ alone spans
+neither pair. By the common-edge observation in Section~\ref{sec:pairs}
+its intersection with $J_i$ is tight and spans the same pair, so
+contains $K_i$. Moreover, for $j\ne i$ the kernel $K_j$ is disjoint
+from $J_i$ and too large to lie in $W$. We can therefore apply the
+first part of the lemma to the pieces enlarged in this round.
+This proves the assertion by induction.
+\end{proof}
+
+\subsection{The pairs from links of type A}
+For each counted link of type A put an edge between the pairs $au$ and $av$
+of its kernel $R=\{abc,buv,cuv\}$ in a multigraph on the pairs outside
+$P_1(H)$. Both pairs are outside the shadow by definition. In $R$,
+neither has a tight witness smaller than $R$ itself. Indeed, the only
+tight two-edge subset is the diamond $\{buv,cuv\}$, which omits $a$.
+
+\begin{lemma}
+The multigraph of type A is a forest.\label{lem:a-forest} In particular,
+\[
+ L_A\leq \binom{n}{2}-|P_1(H)|.
+\]
+\end{lemma}
+\begin{proof}
+Suppose that it contains a cycle, allowing a cycle of length two.
+By Lemma~\ref{lem:chain} applied with the pieces equal to their kernels,
+the cycle has more than $k/3$ edges. At each kernel fix a reserve
+from Lemma~\ref{lem:initial-reserve}. It has size one or two and
+attaches along a shadow pair, so Lemma~\ref{lem:chain} applies to
+any segment with any of its reserves whenever the total size is
+at most $k$. We reach $k$ as follows.
+
+If $3\mid k$, taking $k/3$ successive kernels already contradicts
+Lemma~\ref{lem:chain}. If $k\equiv 2\pmod 3$, take
+$s=(k-2)/3$ successive kernels.
+A reserve of size two or two reserves of size one suffice, and $s\geq2$.
+If $k\equiv 1\pmod 3$ and some reserve has size one, take a segment of
+$s=(k-1)/3$ kernels containing its kernel and use this reserve.
+Otherwise choose $s=(k-4)/3\geq 2$ and use two reserves of size two.
+Every case gives a contradiction.
+\end{proof}
+
+\subsection{The pairs from links of type B}
+
+For type B we enlarge the initial piece until it gives two pairs
+outside $P_{\le 2}(H)$. We keep some attachments in reserve so that
+we can again reach exactly $k$ edges. Here each attachment is a single
+edge or a diamond attached by its tip pair.
+
+\begin{lemma}\label{lem:grow-b}
+For each counted link of type B with kernel $K$, there is a tight piece $F$
+of size $\ell$ with $4\leq\ell\leq k/2$, two distinct marked pairs
+$p,p'\subseteq V(F)$ outside $P_{\leq 2}(H)$, and a family
+$\mathcal W$ of reserve attachments to $F$, with the following properties.
+\begin{enumerate}
+\item Among the kernels of the chosen links, $F$ contains only $K$.
+Every tight subset of $F$ whose vertex set contains $p$ or $p'$
+contains $K$.
+\item The attachments in $\mathcal W$ have mutually disjoint sets
+of new vertices, and have pairwise disjoint edge sets disjoint from $F$.
+Putting $b=\sum_{W\in\mathcal W}|W|$, we have
+\[
+ \ell+b<k,\qquad b\geq 1,\qquad b\geq \ell-2\quad\text{if }\ell\geq5.
+\]
+If all reserve attachments have size two, then $\ell$ is even.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We keep the size bounds and the disjointness conditions in part 2,
+and require that $F$ contain only its own kernel $K$. We also keep
+at least four distinct candidate pairs in $V(F)$. Each tight
+subset of $F$ spanning a candidate must contain $K$, and no reserve
+may attach along a candidate. Put
+$J=F\cup\bigcup_{W\in\mathcal W}W$. It is tight. As in the last
+paragraph of the proof of Lemma~\ref{lem:chain}, every tight subset
+of $J$ spanning a candidate still contains $K$.
+
+Start with the four-edge initial piece and the reserve from
+Lemma~\ref{lem:initial-reserve}. For $F=\{buv,cuv,bxy,cxy\}$
+take $ux,uy,vx,vy$. A tight subset spanning such a pair must use
+both diamonds in full. Indeed, a single edge from one diamond introduces
+two vertices outside the other, while adding just one edge. In the other
+case, $F=\{abc,buv,cuv,auz\}$, take
+\[
+ av,\quad zb,\quad zc,\quad zv.
+\]
+In $R=\{abc,buv,cuv\}$ the only tight subset spanning $au$ or $av$
+is $R$ itself. A tight subset of $F$ using $auz$ and at least one
+other edge must include a tight subset of $R$ spanning $au$, since
+$z$ is new. This also handles $av$ if the subset uses $auz$.
+The initial reserve attaches along none of the four candidates
+and gives $b\ge1$, $\ell+b\le6<k$.
+
+Suppose now there are fewer than two candidates outside
+$P_{\leq 2}(H)$. Choose three distinct candidates $q_1,q_2,q_3$ in
+$P_{\leq 2}(H)$. For each choose a single edge covering it if possible,
+and otherwise a diamond with that tip pair. This is possible since a
+tight two-edge witness is a diamond and the only pair outside its
+shadow is its tip pair. Denote the three choices by $D_i$ and their
+sizes by $d_i$, ordering them so that $d_2\leq d_1\leq d_3$.
+
+Each $D_i$ is disjoint from $J$. Otherwise
+$|D_i\cup J|\le|J|+1\le k$, so $D_i\cap J$ would be tight, span
+$q_i$ and hence contain $K$, although $d_i\le2$. The three $D_i$
+are pairwise edge-disjoint by the observation on outside witnesses
+in Section~\ref{sec:pairs}, applied to $F$ with
+$\ell+d_i+d_j\le k/2+4\le k$.
+
+In fact,
+\[
+ \ell+b+d_1+d_2+d_3<k.
+\]
+Otherwise we could take $F$ and select precisely $k-\ell$ further
+edges by taking whole attachments from $\mathcal W$ and the three
+new choices. To see this, a list of ones and twos containing the entry $1$
+realizes every sum from zero to its total. If all entries are
+twos, $\ell$ is even, so the required sum is even. The resulting set
+spans at most $k+2$ vertices, a contradiction. Since the full union
+has fewer than $k$ edges, it is tight by admissibility and all the
+new vertices from different attachments are distinct.
+
+Replace $F$ by $F'=F\cup D_1$ and add $D_2,D_3$ to the reserve family.
+Let $\ell'=\ell+d_1$ and $b'=b+d_2+d_3$. We have
+$b'\geq \ell'-2$. For $\ell=4$ this follows from
+$1+d_2+d_3\geq 2+d_1$, and for $\ell\geq 5$ it follows from
+$b\geq\ell-2$. If the new reserve consists only of diamonds,
+then the old one did too and $d_2=d_3=2$. Hence $d_1=2$ and
+$\ell'$ is even. Since $2\ell'-2\le\ell'+b'<k$ and $k$ is even,
+we also have $\ell'\leq k/2$.
+
+No new kernel occurs in $F'$. Indeed $q_1$ has no witness of size
+one or two in $F$. Hence a single new edge neither forms a diamond
+with an old edge nor covers an old tip pair. If $D_1$ is a diamond,
+each new edge has just one old vertex, and the new tip pair is
+neither covered by an old edge nor a tip pair of an old diamond.
+
+Take as candidates all $d_1\ell\ge4$ pairs joining a new vertex of
+$D_1$ to a vertex of $V(F)\setminus q_1$. A tight subset spanning
+such a pair uses edges on both sides of the join of $D_1$ and $F$.
+As in Lemma~\ref{lem:chain}, its part in $F$ is tight and spans
+$q_1$, so it contains $K$. All reserve attachments meet $V(F')$
+only in old vertices, as required. Each step increases $\ell$,
+which stays at most $k/2$. Thus the process ends with two candidates
+outside $P_{\le 2}(H)$. Mark them.
+\end{proof}
+
+For each counted link of type B put an edge between the two marked pairs
+from Lemma~\ref{lem:grow-b}, on the vertex set of all pairs outside
+$P_{\leq 2}(H)$.
+
+\begin{lemma}\label{lem:b-forest}
+The multigraph of type B is a forest. In particular,
+\[
+ L_B\leq \binom{n}{2}-|P_{\leq 2}(H)|.
+\]
+\end{lemma}
+\begin{proof}
+Suppose there is a cycle, possibly of length two. Apply
+Lemma~\ref{lem:chain} to the pieces of the cycle. Their sizes must
+sum to more than $k$. Starting with a piece of maximum size $L$,
+take a longest initial segment with sum of sizes $m\leq k$ in
+one direction around the cycle. Since $L\leq k/2$, the segment has
+at least two pieces. By Lemma~\ref{lem:chain}, these pieces
+$F_1,\ldots,F_s$ form a tight union with $m<k$ edges. The deficit
+$r=k-m$ satisfies $1\leq r\leq L-1$ by maximality.
+
+We can select whole reserve attachments from the families of
+these pieces with total size $r$, initially counting the attachments
+with their labels. For $L\geq 5$, there are at least $L-2$ reserve edges
+for the first piece and at least one for the second. For $L=4$ all
+pieces have size four, so $r$ is even and at most two, and again
+there are enough edges. If all reserve attachments have size two
+then all pieces have even size, so $r$ is even. Otherwise all sums
+up to the total size are attainable.
+
+Each chosen attachment has size at most two, less than any kernel
+size. Its attaching pair is in $P_{\le 2}(H)$, so differs from both
+marked pairs. Lemma~\ref{lem:chain} now gives a contradiction, since
+the total size including the selected attachments is exactly $k$.
+\end{proof}
+
+\subsection{Completing the count}
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+Put $P=P_{\le k/2}(H)$. The pairs used as vertices incident with
+an edge of either multigraph lie in $P$. A type A pair has a
+three-edge witness and a type B pair has a witness of size
+$\ell\le k/2$. We may therefore discard all vertices outside $P$ in
+Lemmas~\ref{lem:a-forest} and~\ref{lem:b-forest}, giving
+\[
+ L_A\le |P|-|P_1(H)|,\qquad L_B\le |P|-|P_{\le 2}(H)|.
+\]
+Since $P_1(H)\subseteq Q\subseteq P_{\le 2}(H)$ and
+$U=|Q|-|P_1(H)|$, inequality~\eqref{eq:branch-count} implies
+\begin{align*}
+ 8e(H)&\le 3|Q|-U+L_A+L_B\\
+      &\le 2|Q|+2|P|-|P_{\le 2}(H)|\\
+      &\le 2|P|+|P_{\le 2}(H)|.
+\end{align*}
+This is the claimed inequality. On $n$ vertices it gives
+$e(H)\le (3/8)\binom{n}{2}$. Theorem~\ref{dp} gives the upper
+bound on $\pi(k)$.
+\end{proof}
+
+\section{Multiples of six}
+
+We retain the branches, links and kernels of Section~\ref{sec:upper}.
+In the absence of tight six-sets, two edge-disjoint three-edge
+witnesses cannot span the same pair. For links with four-edge pieces
+we shall need a little more information.
+
+\begin{theorem}\label{thm:sixfree}
+Suppose $k\ge 12$ is divisible by six. If $H$ is admissible for $k$
+and has no tight set of six edges, then
+\[
+ 11e(H)\le 4|P_{\le 2}(H)|+
+       |P_{\le 3}(H)\setminus P_{\le 2}(H)|
+       +|P_{\le 4}(H)\setminus P_{\le 2}(H)|.
+\]
+More precisely, the final term may be replaced by $|M|$, where
+$M\subseteq P_4(H)\setminus P_{\le 2}(H)$ and each $p\in M$ has
+nested tight witnesses $F\subset G$ with $|F|=4$ and
+$|G|\in\{5,7\}$.
+\end{theorem}
+
+\begin{proof}
+In this proof use \emph{all} links of the branch forest,
+including a link in a component of two branches. As before, $Q$
+is the set of all shadow and selected tip pairs and
+$U=|Q\setminus P_1(H)|$. The calculation preceding
+\eqref{eq:branch-count} gives, for a component with $c$ branches,
+$m$ edges and $u$ pairs of $Q$ outside the shadow,
+\begin{equation}\label{eq:six-local}
+ 4(3m-c+1)-11m=u-2c+3.
+\end{equation}
+Thus it suffices to count $2c-3$ extra units for each component with
+$c\ge2$. Each link will yield two units, except that for the unique
+link of a component with $c=2$ we need only one. We describe the
+sets of pairs furnishing the units, keeping track of their possible
+intersections.
+
+\medskip
+\noindent\emph{Pairs witnessed by three edges.}
+For every kernel $R=\{abc,buv,cuv\}$ record those of $au,av$ that
+are outside $P_1(H)$. No pair is recorded twice. In fact,
+if two distinct such kernels span the same recorded pair and share
+an edge, their intersection is tight and spans this pair by the
+common-edge observation in Section~\ref{sec:pairs}. In each kernel the
+only tight subset spanning a recorded pair is the kernel itself.
+The kernels would therefore be equal. If the kernels are edge-disjoint,
+their union would be a tight set of six edges. Write $Z$ for the
+set of recorded pairs.
+
+A link with two recorded pairs needs no further work. The same is
+true for a link with one recorded pair if $c=2$. Each remaining
+link with a three-edge kernel has a covering edge $auz$ as in
+Section~\ref{sec:upper}, after relabelling. Take
+$F=R\cup\{auz\}$, and mark the three pairs $zb,zc,zv$.
+If $c\ge3$, Lemma~\ref{lem:initial-reserve} gives a reserve.
+It must be a single edge, since a diamond reserve would make a
+tight set of six edges. If $c=2$, both $au$ and $av$ are covered,
+and we take an edge covering $av$ as the reserve. This edge is outside
+$F$ and adds exactly one new vertex by admissibility. In either case
+$F$ has a single reserve edge which does not cover a marked pair.
+
+\medskip
+\noindent\emph{Links with an uncovered common tip pair.}
+Write $F=\{buv,cuv,bxy,cxy\}$ for the kernel corresponding to any
+such link, and consider the four pairs $ux,uy,vx,vy$.
+If $c\ge3$, or if one of the two branches has more than two edges,
+there is a single reserve edge attached along a shadow pair of $F$.
+Indeed, when a branch has an extra edge, use one adjacent to the
+kernel. In the remaining case with $c\ge3$ the initial reserve
+lemma would give a diamond and hence a forbidden tight six-set.
+Mark any three of the four pairs.
+
+We are left with components consisting of just two diamonds with
+common tip pair $bc$. If $bc\notin Z$, use $bc$ itself for the one
+unit needed in \eqref{eq:six-local}. Write $Z_0$ for the set of
+pairs used this way. They are distinct since each pair vertex of
+the incidence forest belongs to a unique component. If $bc\in Z$
+and one of the four pairs $ux,uy,vx,vy$ is covered, use an edge
+covering that pair as the single reserve edge. Mark the three remaining
+pairs. Finally, if $bc\in Z$ and none of the four pairs is covered,
+take as reserve the three-edge kernel recording $bc$ and mark any
+three of the four pairs. This reserve is edge-disjoint from $F$,
+since the two diamonds constitute a whole component of the branch
+forest and the kernel recording $bc$ lies in another component.
+It meets $V(F)$ exactly in $bc$ by admissibility.
+
+\medskip
+\noindent\emph{A forest for the four-edge sets.}
+Let $\mathcal F$ be the family of four-edge sets $F$ just marked.
+Each $F$ has a reserve $W_F$ of size $d_F\in\{1,3\}$ such that
+$F\cup W_F$ is tight. In each case $V(W_F)\cap V(F)$ is a pair
+different from each of the three marked pairs. We check that every
+marked pair $q$ lies outside $P_{\le2}(H)$.
+Inside $F$, any tight subset spanning $q$ must be all of $F$.
+Indeed, the argument for the initial candidates in
+Lemma~\ref{lem:grow-b} gives this for two diamonds. In the other
+case each mark requires the edge $auz$ and a tight subset of $R$
+spanning $au$, hence all of $R$.
+When $d_F=3$ the marks are uncovered by construction. When $d_F=1$,
+an edge covering a mark would be outside $F\cup W_F$ and would
+give a tight six-set with it. If a diamond witnesses a mark, it is
+edge-disjoint from $F$, since otherwise its intersection with $F$
+would be tight and span that mark. Thus it too would give a tight
+six-set with $F$.
+
+Write $M$ for the set of all marked pairs. Each has the stated
+nested witnesses $F$ and $F\cup W_F$. Form a bipartite incidence graph
+on $\mathcal F$ and $M$, with three incidences per member of $\mathcal F$.
+The pieces are distinct since each contains only its own original
+kernel. On a cycle take $K_i=F_i$ in Lemma~\ref{lem:chain}. The
+cycle has more than $k/4$ pieces, and any $k/4$ consecutive pieces
+give a contradiction if $4\mid k$. Otherwise $k\equiv6\pmod{12}$
+and $k\ge18$. Among the first three pieces, two have reserves of
+the same size $d\in\{1,3\}$. Take the first $(k-2d)/4\ge3$ pieces
+and these two reserves. Each reserve attaches away from the marks
+and has size less than four. The last assertion of
+Lemma~\ref{lem:chain} excludes this choice of total size $k$.
+Thus the graph is a forest and $3|\mathcal F|\le|\mathcal F|+|M|$.
+
+\medskip
+\noindent\emph{Summing over the components.}
+The disjoint sets $Z$ and $Z_0$ are contained in
+$P_{\le3}(H)\setminus P_1(H)$. In each component with $c\ge3$
+we have counted two units per link from the recorded pairs or
+from the four-edge sets. For $c=2$ we have at least one unit.
+Since $|Q\setminus P_1(H)|=U$, summing \eqref{eq:six-local} gives
+\begin{align*}
+ 11e(H)
+ &\le 4|Q|-U+|Z|+|Z_0|+2|\mathcal F|\\
+ &\le 4|Q|+|P_{\le3}(H)\setminus Q|
+            +|M|.
+\end{align*}
+Here $M$ may meet $Z$. A pair in the intersection is allowed a
+unit in each of the two last terms of the theorem. Enlarging $Q$
+to $P_{\le2}(H)$ proves the result.
+\end{proof}
+
+\begin{theorem}\label{thm:sixmultiples}
+For every integer $m\ge2$, we have $\pi(6m)\le2/11$.
+\end{theorem}
+
+The next lemma will also be used in Section~\ref{sec:packet-transfer}.
+
+\subsection{Choosing tight sets of several sizes}\label{sec:choose}
+
+Let $d,m\ge2$ be integers, $K=dm$ and $H$ admissible for $K$. Put
+$h(a)=\lceil a/2\rceil$. At each step choose a family of tight sets
+among the remaining edges, with $1\le a<m$ as large as possible.
+In all choices $|B_j|=dj$. The ordinary choice is
+\[
+ B_{h(a)}\subset\cdots\subset B_a,\qquad X=V(B_{h(a)}).
+\]
+We allow two variations, each only where indicated.
+\begin{enumerate}
+\item For the proof of Theorem~\ref{thm:sixmultiples}, when $d=6$
+and $a\ge7$, we also allow
+\[
+ B_4\subseteq B_5\cap B_6,\qquad
+ B_5\cup B_6\subseteq B_7\subset\cdots\subset B_a.
+\]
+Take $X=V(B_4)$ if $h(a)\le6$ and $X=V(B_{h(a)})$ otherwise.
+We do not require $B_5\subseteq B_6$.
+\item For $d=12$ we also allow $B_{3/2}\subset B_2$ at $a=2$,
+with $X=V(B_{3/2})$. These sets have 18 and 24 edges.
+At a tie at $a=2$ prefer this choice.
+\end{enumerate}
+
+Delete $B_a$ and repeat until no choice remains. The final system
+$G$ has no tight $d$-set, by the option $a=1$. Index the steps by
+$i=1,\ldots,s$. Write $a_i,B^i_j,X_i$ for the choices at step $i$,
+$U_i=V(B^i_{a_i})$ and $H_i$ for the system just after that step.
+Put $A_i=\binom{X_i}{2}$ and
+\[
+ C_i=A_i\cup D_i,\qquad
+ D_i=\begin{cases}
+ P_1(B^i_2\setminus B^i_1)\setminus A_i
+          &\text{for an ordinary choice at } a_i=2,\\
+ \varnothing&\text{otherwise}.
+ \end{cases}
+\]
+Each $C_i$ lies in $\binom{U_i}{2}\cap P_{\le K/2}(H)$. Indeed,
+$2h(a_i)\le a_i+1\le m$, and the 18-edge choice requires $m\ge3$.
+
+\begin{lemma}\label{lem:restore}
+Every $d$ edges of $H_i$ use more than $d$ vertices outside $U_i$.
+For an ordinary choice at $a_i=2$, we have $|D_i|\ge2d$.
+
+Let $w$ be any pair weights in $[0,1]$. Put $v_i(p)=1$ if
+$p\in P_1(H_i)$ and $v_i(p)=w(p)$ otherwise. Raising the weights
+to one on $\bigcup_i C_i$ increases their sum by at least
+\[
+ \mathbf 1_{\{s>0\}}+\sum_{i=1}^s\left(\sum_{p\in C_i}(1-v_i(p))-1\right).
+\]
+\end{lemma}
+\begin{proof}
+The values $a_i$ are nonincreasing. If $d$ edges of $H_i$ use at
+most $d$ vertices outside $U_i$, adjoining them to $B^i_{a_i}$
+gives a forbidden set if $a_i+1=m$, and a tight set otherwise.
+In the latter case append it to the chosen family, dropping initial
+terms if necessary in an ordinary choice. The first variation
+still has the prescribed inclusions. In the second, the last two
+sets have sizes 24 and 36, an ordinary choice at $a=3$. This
+contradicts maximality.
+
+\smallskip
+\noindent\emph{Repetitions among the $A_i$.}
+Join $i$ to $j$ if $|X_i\cap X_j|\ge2$. We claim that in every
+component the $a_i$ sum to less than $m$. Start with an index of
+maximum value $M$ in the component and repeatedly take an index
+adjacent to one already chosen. Suppose the shortest prefix $I$
+reaching a sum of at least $m$ ends with value $b$. It has at least
+two terms. Put $h_i=h(a_i)$ except that $h_i=3/2$ in the second
+variation. As $h_i\le(a_i+1)/2$ and $b\le M$, the first and last
+lower endpoints sum to at most $M+1$. Thus
+\[
+ \sum_{i\in I}h_i\le 1+\sum_{i\in I}a_i-b\le m.
+\]
+For ordinary choices and the first variation, every integer $j$
+from $h_i$ to $a_i$ is available with $X_i\subseteq V(B^i_j)$.
+Pair off the choices with $h_i=3/2$. Each pair gives either
+$3/2+3/2=3$ or $2+2=4$. Use 2 for any unpaired choice.
+We can therefore realize every integer from
+$\lceil\sum_{i\in I}h_i\rceil$ to $\sum_{i\in I}a_i$, in particular
+$m$. The corresponding sets are edge-disjoint, and each after the
+first meets the preceding vertex union in at least two vertices.
+This gives $K$ edges on at most $K+2$ vertices.
+
+Now in the same order use the tight set with vertex set $X_i$
+specified at each step. The union within a component has fewer than
+$K$ edges. Thus each set after the first meets the preceding union
+in exactly two vertices. This costs at most one pair. Distinct
+components share no pair, so $\sum_i|A_i|-|\bigcup_i A_i|\le s-1$
+if $s>0$.
+
+\smallskip
+\noindent\emph{The extra pairs.}
+For an ordinary choice at $a_i=2$, split $B^i_2\setminus B^i_1$
+into components under adjacency along a pair. A component of $t$
+edges has $t+2$ vertices and $2t+1$ shadow pairs, by a connected
+ordering. It meets $X_i$ in at most two vertices since $d+t<K$.
+Thus it gives at least $2t$ pairs in $D_i$. The shadows of the
+components are disjoint, giving $|D_i|\ge2d$. For $j>i$ we have
+$a_j\le2$ and the second variation cannot occur, as it would have
+been preferred at step $i$. Thus $X_j$ is the vertex set of $d$
+edges of $H_i$. By the first assertion $|X_j\cap U_i|\le1$,
+so $D_i\cap A_j=\varnothing$.
+
+Finally $1-v_i(p)=0$ on every later $D_j$, since $D_j\subseteq
+P_1(H_i)$. Hence pairs counted more than once with positive gain
+can repeat only among the $A_i$. The bound follows.
+\end{proof}
+
+\subsection{Restoring the tight six-sets}\label{sec:restore-six}
+
+We shall use the following observation here and in
+Section~\ref{sec:packet-transfer}. For $d=6$ or $12$, any list
+of $d$ positive proper divisors of $d$ has a sublist summing to $d$.
+
+Indeed, suppose that no such sublist exists. For $d=6$ there
+are at most two twos and one three. Thus at least three entries
+are ones. For $d=12$, a six can occur only once. If it occurs,
+there are at most two fours and, by the case $d=6$, at most five
+entries from $\{1,2,3\}$, too few in all. Without a six there
+are at most five twos, three threes and two fours. Hence there
+are at least two ones and the third smallest entry is at most
+three. In both cases left to consider, the entries in increasing
+order start at one and each is at most one plus the sum of its
+predecessors. By induction their subsums fill the interval from
+zero to the total, a contradiction.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sixmultiples}]
+Put $k=6m$ and let $H$ be admissible for $k$. We shall show that
+$11e(H)\le4|P_{\le k/2}(H)|$.
+If $G\subseteq H$ has no tight six-set, Theorem~\ref{thm:sixfree}
+gives pair weights
+\[
+ w(p)=\mathbf{1}_{P_{\le 2}(G)}(p)
+       +\tfrac14\mathbf{1}_{P_{\le 3}(G)\setminus P_{\le 2}(G)}(p)
+       +\tfrac14\mathbf{1}_{M}(p),
+ \qquad \sum_p w(p)\ge \tfrac{11}{4}e(G).
+\]
+Here $M\subseteq P_4(G)\setminus P_{\le 2}(G)$, and each pair in
+$M$ has tight witnesses $F\subset F'$ of sizes four and either five
+or seven. In particular $0\le w(p)\le1$.
+
+\medskip
+\noindent\emph{The case $m=3$.}
+Remove a maximal family of edge-disjoint tight six-sets, leaving $G$.
+Their vertex sets have size eight, any two meet in at most two vertices,
+and no one of them meets two others in pairs, since this would give
+eighteen edges on at most twenty vertices. Thus the total number of
+repeated pairs is at most half the number of removed sets.
+
+For each removed set with vertex set $U$, at most eleven pairs of $U$
+belong to $P_{\le 4}(G)$. Indeed, choose one witness of size at most
+four for each such pair. By Section~\ref{sec:pairs}, as $6+4+4\le18$, these witnesses are
+edge-disjoint, so their sizes have no subcollection with sum twelve.
+The observation with $d=12$ now applies.
+
+Raising the weights to one on the pairs of every removed set gains
+on average at least $28-11-1/2=33/2$ per set. Together with the
+weights on $G$, all of which are supported on $P_{\le 4}(G)$,
+this gives $4|P_{\le 6}(H)|\ge11e(H)$.
+
+\medskip
+\noindent\emph{The case $m\ne3$.}
+Apply the procedure of Section~\ref{sec:choose} with $d=6$,
+allowing the first variation. We first prove
+\begin{equation}\label{eq:sixfourmarks}
+ |M\cap\tbinom{U_i}{2}|\le10 \qquad (a_i=2).
+\end{equation}
+Here $m\ge4$ since $m\ne3$. If there are eleven such pairs, choose
+six with the same larger witness size $r\in\{5,7\}$.
+Write their witnesses in $G$ as $F_j\subset F'_j$,
+where $|F_j|=4$ and $|F'_j|=r$ for $1\le j\le 6$.
+When $m=4$, three four-edge witnesses are edge-disjoint by the
+outside witness observation of Section~\ref{sec:pairs}, since $4+4\le k-12$.
+They give the forbidden $k$ edges together with $B^i_2$.
+When $m\ge5$, even the six larger witnesses are pairwise
+edge-disjoint, since $2r\le14\le k-12$.
+
+Start each of the following four sets with $B^i_2$. The entries
+in the table specify the sizes of the extra witnesses taken in order
+from the six chosen pairs, using $F_j$ for size four and $F'_j$
+for size $r$. Trailing witnesses are omitted.
+\[
+\begin{array}{c|c|c|c}
+ &\text{extra edges}&r=5&r=7\\ \hline
+ B'_4 &12&4,4,4&4,4,4\\
+ B'_5 &18&5,5,4,4&7,7,4\\
+ B'_6 &24&5,5,5,5,4&4,4,4,4,4,4\\
+ B'_7 &30&5,5,5,5,5,5&7,7,4,4,4,4
+\end{array}
+\]
+Each added witness meets $U_i$ in a pair, so $B'_j$ has $6j$ edges
+on at most $6j+2$ vertices. If $5\le m\le7$, row $m$ gives a
+contradiction. If $m\ge8$, all four sets are tight. The inclusions
+$F_j\subset F'_j$ ensure
+$B'_4\subseteq B'_5\cap B'_6$ and $B'_5\cup B'_6\subseteq B'_7$.
+This gives a family of the first variation with $a=7$ available at
+step $i$, contradicting $a_i=2$. This proves \eqref{eq:sixfourmarks}.
+
+\medskip
+\noindent\emph{The gain at one step.}
+With $v_i$ as in Lemma~\ref{lem:restore}, we show that
+\begin{equation}\label{eq:sixgain}
+ |C_i|-\sum_{p\in C_i} v_i(p)-1\ge\frac{33}{2}a_i.
+\end{equation}
+If $C_i\cap M=\varnothing$, choose a witness in $H_i$ of size one,
+two or three for each pair with $v_i(p)>0$. They are edge-disjoint
+by Section~\ref{sec:pairs}, as $k-|B^i_{a_i}|\ge6$. Their sizes
+have no subsum six by Lemma~\ref{lem:restore}. Thus there are at most
+five such pairs by the observation with $d=6$.
+
+Otherwise take a four-edge witness in $G$ for $p\in C_i\cap M$.
+The same argument with $4+2$ rules out a two-edge witness in $G$
+on any other pair of $C_i$, and $p\notin P_{\le2}(G)$. With
+$4+1+1$ we see that at most one pair of $C_i$ lies in $P_1(H_i)$.
+This holds even if one of the two edges covers $p$, since then it
+lies outside $G$ and hence outside the four-edge witness. Finally
+$3+3$ allows at most one pair in $P_3(G)$. Thus
+\[
+  \sum_{p\in C_i}v_i(p)\le \frac54+\frac14|C_i\cap M|.
+\]
+For $a_i=2$, \eqref{eq:sixfourmarks} now gives a bound of five
+in both cases, so the left side of \eqref{eq:sixgain} is at least
+$28+12-5-1=34$.
+For $a_i\ne2$, since $|C_i|\ge28$, the bound
+$5/4+|C_i|/4$ holds in both cases. It suffices that
+\[
+ \frac34|C_i|-\frac94\ge\frac{33}2 a_i .
+\]
+For $a_i=1$ the left side is $75/4$.
+When $X_i$ comes from $B^i_{h(a_i)}$ with $h=h(a_i)\ge2$,
+we have $a_i\le2h$, and the excess over $33h$ is $\tfrac34(h-2)(18h+1)$. In the remaining case
+$|X_i|=26$ and $a_i\le12$, giving the same required estimate
+since $3\cdot325/4-9/4>198$.
+
+By Lemma~\ref{lem:restore} and \eqref{eq:sixgain} the resulting
+total weight is at least
+\[
+ \tfrac{11}{4}e(G)+\tfrac{33}{2}\sum_i a_i=\tfrac{11}{4}e(H).
+\]
+All pairs used belong to $P_{\le k/2}(H)$, as required.
+Now $11e(H)\le4|P_{\le k/2}(H)|\le4\binom{|V(H)|}{2}$ in both cases.
+Theorem~\ref{dp} gives the result.
+\end{proof}
+
+\section{Weights in the absence of tight four- and six-sets}
+\label{sec:clean12}
+
+Let $L$ be admissible for twelve and contain no tight four- or six-set.
+Two edge-disjoint witnesses for the same pair cannot have sizes
+summing to $4$, $6$ or $12$, by Section~\ref{sec:pairs}. We first
+describe the pairs responsible for a loss in the count of
+Section~\ref{sec:upper}.
+
+\subsection{Diamonds at a single edge}\label{sec:primary}
+
+As before, join two edges if they share a pair. The components have
+at most three edges, since four connected edges would be tight.
+A three-edge component $T$ has seven shadow pairs on five vertices.
+Of the three remaining pairs at least two are tips of diamonds in
+$T$, by the connected ordering in Section~\ref{sec:upper}.
+If there is a pair left over, call it the \emph{mark of $T$}.
+Thus $T$ has either three tips or two tips and one mark. None of
+these three pairs is in $P_1(L)$, by $3+1=4$.
+
+In what follows a \emph{diamond component} has exactly two edges.
+No two such components have the same tip pair, by $2+2=4$.
+If the tip pair of a diamond component is covered by an edge $e$,
+then $\{e\}$ is a component. Otherwise $e$ and a neighbour would
+give a two-edge witness disjoint from the diamond, contrary to
+$2+2=4$. In particular $e$ is unique. We call the diamond
+\emph{primary at $\{e\}$}.
+
+Fix a one-edge component $S=\{abc\}$, also called a root. There
+are $d\le3$ primaries at $S$. If $D=\{buv,cuv\}$ is one of them,
+then $S\cup D$ is tight. The only pairs on its five vertices outside
+its shadow are $au,av$. We call these the \emph{gaps of $D$}.
+Neither belongs to $P_1(L)$, by $3+1=4$. If a gap is the tip pair
+of a diamond component, we call that diamond \emph{secondary to $D$}.
+
+All gaps are distinct. For two primaries at the same root this
+follows by joining both to $S$, which gives a tight five-set.
+At different roots it follows from $3+3=6$. The latter sum also
+shows that no gap is a pair of vertices of a three-edge component.
+Consequently the secondary diamonds are distinct and none is primary.
+
+Group each root with its primaries and their secondaries.
+There are $h\le2d$ secondaries in the group. Leave each remaining
+diamond component and each three-edge component in a group by itself.
+This partitions the edges. In a rooted group any choice of at most
+five diamonds, including the primary of every chosen secondary,
+forms a tight set with $S$. Add the primaries first. Each diamond
+uses two old vertices and adds at most two new ones, so it adds
+exactly two by admissibility. In particular the common pairs of
+all diamonds in a group are pairwise disjoint and avoid $V(S)$.
+For any two of them we need only the chosen diamonds and their
+primaries, at most four diamonds.
+
+Call a group with $d=1$ and $h=0$ a \emph{simple group}. Its two
+gaps have a common three-edge witness. In every other rooted group,
+a gap not used by a secondary has witnesses of sizes three and five,
+one containing the other. Indeed, add another primary, or the
+secondary on the other gap. Call such a gap \emph{extendible}.
+
+Conversely, any tight five-set containing $S\cup D$ arises in
+one of these two ways. Its two other edges meet $V(S\cup D)$
+in at most one vertex each, by $3+1=4$. Both must therefore
+contain the two new vertices. They form a diamond component,
+since another neighbour would give a tight six-set. Its tip
+pair lies in $V(S\cup D)$ but not in $V(D)$, by $2+2=4$.
+Thus it is a root pair or a gap of $D$.
+
+For $d+h\ge3$ we use the following additional pairs, called
+\emph{long pairs}.
+\begin{itemize}
+\item For a secondary $D'$ of $D$, join either vertex of the common
+pair of $D'$ to any of the three vertices of $S\cup D$ outside
+the tip pair of $D'$.
+\item For two primaries at $S$, join a vertex of one common pair
+to a vertex of the other.
+\end{itemize}
+These give $6h+4\binom d2$ distinct pairs. None is a gap, a tip
+or a shadow pair within this group, by the description of the
+common pairs. Each has a five-edge witness consisting of $S$
+and the two diamonds used to define it. This extends to seven
+edges by adding an unused primary if possible, and otherwise an
+unused secondary. A long pair lies outside $P_1(L)$ by $5+1=6$,
+and cannot be a long pair of another group by $5+7=12$.
+
+\subsection{The first choice of weights}
+
+We work in units of $1/31$. A contribution below is added to the
+weight on the specified pair. Thus a pair may receive more than one
+contribution.
+\begin{itemize}
+\item Give $31$ to every shadow pair and to every secondary tip.
+\item Give $29$ to the tip of each diamond component left by itself.
+For each $T$ give $29$ to each tip and $1$ to its mark, if any.
+\item In a simple group distribute $28$ between the two gaps in any
+nonnegative proportions. Give $26$ to each extendible gap.
+\item Give $2$ to every long pair.
+\end{itemize}
+
+\begin{lemma}\label{lem:clean12}
+For every such distribution the sum $w_L(p)$ of the contributions
+at $p$ satisfies
+\[
+ 0\le w_L(p)\le31,\qquad \sum_p w_L(p)\ge92e(L).
+\]
+The support is contained in $P_1(L)\cup P_2(L)\cup P_3(L)\cup P_5(L)$.
+\end{lemma}
+
+\begin{proof}
+A shadow pair receives only its $31$ units. A secondary tip has
+witnesses of sizes two, three and five. It has no competing
+contribution, by $2+2=4$, $3+3=6$ and $5+7=12$ applied across
+groups. No unused gap is a charged tip, by the choice of the
+secondaries and the exclusion of pairs of $T$. An extendible gap
+cannot be long by $5+7=12$. A gap of a simple group can receive
+at most $28+2$.
+
+The remaining contributions come from tips and marks of
+three-edge components, tips of diamonds left by themselves,
+and long pairs. There is at most one contribution of each size
+$29,1,2$, by the same three forbidden sums. If all three occurred, they would come from distinct groups
+and give $2+3+7=12$. Thus the weight is at most $31$ in all cases.
+The indicated witnesses give the support.
+
+A three-edge component contributes at least $7\cdot31+2\cdot29+1=276$,
+a diamond left by itself contributes $5\cdot31+29=184$, and a
+simple group contributes $8\cdot31+28=276$. Consider any other
+rooted group. Its shadow has size $3+5d+5h$. Before counting long
+pairs, the excess over $92$ times the edge count is
+\[
+ 31(3+5d+6h)+26(2d-h)-92(1+2d+2h)=1+23d-24h .
+\]
+If $d+h\le2$, then $(d,h)$ is $(0,0),(1,1)$ or $(2,0)$ and this
+is nonnegative. Otherwise the long pairs raise the excess to
+\[
+ 1+23d-12h+8\binom d2\ge 1-d+8\binom d2\ge0,
+\]
+since $h\le2d$. Summing over the groups proves the result.
+\end{proof}
+
+\section{Adding back tight four- and six-sets}
+
+\begin{theorem}\label{thm:twelve-upper}
+Every system $G$ admissible for twelve satisfies
+\[
+ 92 e(G)\le 31\binom{|V(G)|}{2}.
+\]
+More precisely, there are weights $w_G(p)\in[0,1]$ supported on
+$P_{\le6}(G)$ of total weight at least $92e(G)/31$. If
+$p\notin\bigcup_{j\in\{1,2,3,4,6\}}P_j(G)$, then $w_G(p)\le 2/31$.
+\end{theorem}
+
+Throughout this section $G$ is admissible for twelve. For a tight set
+$C\subseteq G$ put $U(C)=\binom{V(C)}2\setminus P_{\le2}(C)$.
+
+\begin{lemma}\label{lem:small-block-capacity}
+If $e(C)=4$, then $|U(C)|\le4$. If $e(C)=6$, then $|U(C)|\le12$.
+\end{lemma}
+\begin{proof}
+Put $j=e(C)$ and let $a$ be the number of components under
+adjacency along a pair. The shadow has $2j+a$ pairs. In the
+incidence forest of Lemma~\ref{lem:branch-forest} applied to $C$,
+each component with $t$ edges has degree $(2t+1)+(t-1)=3t$.
+Restrict the pair vertices to $P_{\le2}(C)$. The forest has $3j$
+edges and $a+|P_{\le2}(C)|$ vertices, so
+$3j\le a+|P_{\le2}(C)|-1$. Adding this to
+$2j+a\le |P_{\le2}(C)|$ gives $2|P_{\le2}(C)|\ge5j+1$.
+For $j=4,6$ this gives at least $11,16$ pairs, respectively.
+\end{proof}
+
+\subsection{The two weight bounds}\label{sec:blockrules}
+
+Choose a maximal collection $\mathcal B$ of pairwise edge-disjoint
+tight six-sets. In the system $M$ left after their removal, choose
+a maximal collection $\mathcal A$ of pairwise edge-disjoint tight
+four-sets. Let $L$ remain after both removals. Thus $M$ has no
+tight six-set and $L$ also has no tight four-set. We refer to
+the members of $\mathcal A,\mathcal B$ as four- and six-edge
+\emph{blocks}, respectively. Write $A\in\mathcal A$ and
+$B\in\mathcal B$. A block contains a pair if its vertex set
+contains it. Let $I$ be the set of pairs contained in any block.
+
+Two blocks are adjacent if they contain a common pair. They can
+have only one such pair. No two six-edge blocks are adjacent, by
+$6+6=12$, and a four-edge block has at most one neighbour in
+$\mathcal A$, by $4+4+4=12$. We call $A$ \emph{paired} if it has
+such a neighbour, and \emph{isolated} otherwise.
+
+We give the count also for use in Section~\ref{sec:peelK}.
+In case I we use the weights of Lemma~\ref{lem:clean12}.
+In case II we assume in addition that $G$ is admissible for
+$K=12m$, $m\ge2$, and that no tight $24$-set is contained in a
+tight $36$-set. The weights for this case will be constructed in
+Section~\ref{sec:clean24}.
+
+We measure weights in units of $1/N$. In this count each pair
+receives a nonnegative integer number of units, at most $N$.
+The table bounds the contributions to $w_L$. The entry $2\rho$ is the
+total for the two gaps of a simple group.
+\[
+\begin{array}{c|rrrrrr}
+ & N &\text{mark of }T& 2\rho &\text{extendible gap}
+ &\text{long pair}&\text{other pairs}\\ \hline
+ \mathrm{I} &31&1&28&26&2&0\\
+ \mathrm{II}&150&0&150&150&30&3
+\end{array}
+\]
+A shadow pair or diamond tip of $L$
+may receive up to $N$ units. A gap with a secondary is counted
+as a diamond tip, with no further contribution as a gap.
+The only other contributions are those on the indicated marks,
+gaps and long pairs of Section~\ref{sec:clean12}, and in case II
+a contribution of at most three on each of certain further pairs,
+called \emph{additional pairs}. We require the following property in
+case II. If a block contains an additional pair, it contains no
+shadow pair of $L$, no gap (even one of weight zero) and no long
+pair with a positive contribution. If it is a four-edge block,
+none of its pairs is covered by an edge in a six-edge block.
+
+For a simple group consider its two gaps. For each gap contained
+in a four-edge block but in no six-edge block, choose a four-edge
+block containing it, preferring one that has a witness of size
+at most two for it. If exactly one gap has a chosen block, put
+$2\rho$ on the other gap. If neither does, split equally.
+
+If both have chosen blocks, call the common three-edge witness
+a \emph{link} between these blocks. Start with $\rho$ at each end.
+If a chosen block has a witness of size at most two for its gap,
+move its $\rho$ to the other end. Both moves are made if both
+ends qualify. The two blocks are distinct and nonadjacent. Indeed, if
+one block contained both gaps, the three-edge witness would meet
+it in at least three vertices. If the blocks were adjacent, the
+same would hold on joining the witness to their tight union of
+size eight. Both are impossible by Section~\ref{sec:pairs}.
+
+\begin{lemma}\label{lem:return}
+Under these conditions put $w(p)=N$ for $p\in I$ and
+$w(p)=w_L(p)$ otherwise. Then
+\[
+ \sum_p w(p)-\sum_p w_L(p)\ \ge\
+ \begin{cases}
+  92(e(G)-e(L)) &\text{in case I},\\
+  450(e(G)-e(L)) &\text{in case II}.
+ \end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+We give the estimates for the two cases together. Thus
+$N=(31,150)$, $\rho=(14,75)$ and $\lambda=(2,30)$ is the
+bound for a long pair. Arithmetic and inequalities on these
+ordered pairs are coordinatewise.
+
+\smallskip
+\noindent\emph{Distribution of the cost.}
+Counting $N$ for every pair of every block gives
+$N(15|\mathcal A|+28|\mathcal B|)$. To get the actual gain we
+must subtract the old weight on $I$ and $N$ for each occurrence
+of a pair after its first. We assign this cost to the blocks.
+It suffices to keep the cost at a four-edge block at most
+$(97,450)$ and that at a six-edge block at most $(316,1500)$.
+Indeed these are $15N-4g$ and $28N-6g$, respectively, where
+$g=92$ or $450$.
+
+For each pair of $I$, assign its old weight to its six-edge block if there
+is one. Otherwise assign it to a four-edge block containing it,
+using the chosen block for each end of a link. In the accounting
+we record each link as two charges of $\rho$ and then carry out
+the transfers just described. Thus we count the link as incident
+with both blocks even if one end finally receives zero.
+
+For the common pair of two adjacent four-edge blocks, each
+pays $N/2$. If a pair of $B$ belongs to one or two four-edge
+blocks, choose one of them, say $A$, and call $(A,B)$ a
+\emph{contact} on this pair. There is one further cost of $N$,
+even when the pair belongs to three blocks. Split it as follows.
+\begin{itemize}
+\item If $B$ has at most two contacts or the pair is outside $U(A)$,
+then $B$ pays $N$.
+\item Otherwise $A$ pays $N$ if the pair is outside $U(B)$.
+\item In the remaining case $A$ pays $(10,50)$, increased to
+$(12,50)$ if the contact pair carries a long-pair contribution.
+The rest is paid by $B$.
+\end{itemize}
+This accounts for all repetitions, since a pair occurs in at most
+two four-edge blocks and at most one six-edge block.
+
+A positive contribution from a mark of $T$, an extendible gap or
+a gap of a simple group is a \emph{three-edge charge}. We count
+at a block only those charges assigned to it, before transfers.
+The only simple groups giving three-edge charges at $A$ are the
+links incident with it. Each pair has at most one three-edge
+charge, by Section~\ref{sec:primary} and $3+3=6$.
+
+\smallskip
+\noindent\emph{Long pairs in case II.}
+A four-edge block $A$ contains at most five long pairs. A six-edge
+block $B$ with at least two contacts contains at most three.
+Indeed start with $A$ in the first case, and with $B$ and two
+four-edge blocks at distinct contacts in the second. The latter
+blocks are distinct since two blocks share at most one pair.
+The two starting sizes are $4$ and $14$.
+
+Suppose there are six or four long pairs, respectively. Take a
+five-edge witness for each of them except the last, for which we
+take a seven-edge witness. These witnesses lie in $L$ and are
+pairwise edge-disjoint by Section~\ref{sec:pairs}, since
+$6+5+7\le K$. They are also disjoint in edges from all blocks.
+Each meets the original $A$ or $B$ in at least a pair. This
+suffices even if a long pair of $B$ is itself a contact pair.
+Join the witnesses in order. We reach
+\[
+ 4+4\cdot5=24\quad\text{or}\quad 6+2\cdot4+2\cdot5=24,
+ \qquad\text{then}\qquad 24+5+7=36.
+\]
+For $K=24$ or $36$ we reach the forbidden size, and for $K>36$
+we obtain the excluded nested sets.
+
+\subsubsection*{Six-edge blocks}
+
+At most five pairs of $B$ are shadow pairs of $L$, at most two
+have a two-edge witness in $L$, and at most one has a three-edge
+charge. In fact witnesses of the same size $j\in\{1,2,3\}$ on
+different pairs are edge-disjoint by Section~\ref{sec:pairs}.
+We cannot join $6/j$ of them to $B$. Also a shadow pair excludes
+all long-pair contributions, by $6+1+5=12$. The two witnesses
+are disjoint since the pairs are distinct.
+
+With one or two contacts there is at most one shadow pair of
+$L$ and no two-edge witness in $L$, by $6+4+1+1=12$ and
+$6+4+2=12$. Thus with at most two contacts, including none,
+the cost is at most
+\[
+  2N+2\rho+\max\{5N,28\lambda\}=(245,1290).
+\]
+Here the first term pays either for two-edge witnesses or for
+contacts. The last term pays for shadow pairs or for all long and
+additional pairs.
+
+Now suppose that $B$ has at least three contacts. No contact pair
+has a two-edge witness in its opposite block $A$, by $6+4+2=12$
+using a different contact. There is at most one single edge
+covering a pair of $B$ in $L$ or covering a contact pair in its
+opposite $A$. Indeed, given two such edges, take a contact avoiding
+both sources and use $6+4+1+1=12$. This works even when the two
+edges cover the same pair. Conversely, one edge outside $B$ cannot
+cover two different pairs of $B$. Such a single edge again
+excludes all long-pair contributions, even when it comes from a
+block, by $6+1+5=12$.
+
+Except for this possible single edge, every contact at which
+$B$ pays a positive amount uses a different pair of $U(B)$.
+There are at most twelve by Lemma~\ref{lem:small-block-capacity}.
+If a single edge occurs, the cost is at most
+\[
+  N+2\rho+12(21,100)=(311,1500).
+\]
+In case II, if there are additional pairs, their total cost is
+at most $28\cdot3<150$ and replaces the three-edge charge.
+
+Suppose there is no such single edge. In case I allow two units
+on each of the $28$ pairs. A contact costing $B$ more than $19$
+costs $21$ and has no long-pair contribution, so these two units
+cover the difference. The total is at most
+$28+2\cdot28+12\cdot19=312$. Here $28$ is the largest possible
+three-edge charge.
+
+In case II at most three long pairs occur, as proved above.
+The cost is at most $12\cdot100+150+3\cdot30<1500$, again allowing
+all additional pairs in place of the three-edge charge.
+
+\subsubsection*{Four-edge blocks}
+
+After paying for its possible neighbour in $\mathcal A$, a block
+$A$ has $(97,450)$ available if isolated and $(163/2,375)$ if
+paired. A pair of $A$ cannot have a two-edge witness in $L$, by
+$4+2=6$ in $M$. For the same reason $A$ contains at most one
+shadow pair of $L$, by $4+1+1=6$.
+
+Let $s$ count the shadow pairs of $L$ assigned to $A$. Of the
+contacts at which $A$ pays, let $x$ count those at which it pays
+part of $N$, and $y$ those at which it pays all of $N$. Put
+$b=x+y$. Let $z$ count the ends of links at $A$ whose pairs
+belong to $U(A)$, and $t$ the opposite ends whose cost is
+transferred to $A$. The link cost is $\rho(z+t)$. All $b$
+contact pairs and $z$ link pairs are distinct members of $U(A)$.
+Indeed, no link pair is in a six-edge block, and two different
+links cannot use the same gap. Thus
+\[
+ x+y+z\le4.
+\]
+
+We give the restrictions on $s,x,y$ once. Each of the $y$ contacts
+has a one- or two-edge witness in the opposite six-edge block.
+When $b\ge2$ it cannot have a two-edge witness there, by
+$4+6+2=12$ with another contact. When $b\ge3$, we have
+$s+y\le1$ by $4+6+1+1=12$, choosing a contact different from
+the two sources. The same sum gives $y=0$ if $b=2$ and $s=1$.
+Consequently, if $a$ bounds a partial payment, the cost of
+the assigned shadow pairs and the contacts is at most
+\[
+ \begin{cases}
+ 2N & (b\le2),\\
+ N+4a & (b\ge3).
+ \end{cases}
+\]
+Here $a=(12,50)$ in general, and $a=(10,50)$ in the absence of
+long-pair contributions at $A$. In the first line with $s=1$
+and $b=2$ we used $2a\le N$.
+
+In particular, if no pair of $A$ is covered in $L$ or in an
+opposite six-edge block, the bound improves to
+$\max\{N,4a\}$. The term $N$ is needed for $b=1$, when the
+opposite block may still supply a two-edge witness. For $b\ge2$
+we have $y=0$.
+
+\smallskip
+\noindent\emph{No three-edge charge at $A$.}
+Here we consider long and additional contributions on all pairs
+of $A$, wherever assigned. If there are none, the preceding bounds
+give at most $(79,350)$. If there is a long-pair contribution,
+its seven-edge witness excludes a
+shadow edge in $L$ or in an opposite block, by $4+7+1=12$.
+For an edge in $L$ the two pairs are distinct and we use
+Section~\ref{sec:pairs}. For an additional pair we have the
+same exclusion by hypothesis. The contacts therefore cost at
+most $(48,200)$.
+
+The long pairs together cost at most $15\cdot2$ in case I and
+$5\cdot30$ in case II. If there is an additional pair, all such
+pairs together cost at most $15\cdot3$ and there is no long-pair
+contribution. Thus the costs including contacts are at most $(78,350)$,
+which fit even the smaller allowances.
+
+\smallskip
+\noindent\emph{At least one three-edge charge at $A$.}
+There is no additional pair, and no positive long-pair contribution
+even on a pair assigned elsewhere, by $4+3+5=12$. For distinct
+pairs the witnesses are disjoint by Section~\ref{sec:pairs}.
+On the same pair the charges must come from different groups.
+Likewise a charge from an extendible gap excludes every other
+three-edge charge at $A$, by $4+5+3=12$.
+
+When $A$ is paired, $4+4+3+1=12$ excludes any shadow edge
+of $L$ and any single edge at an opposite contact. A shadow edge
+is disjoint from the three-edge witness by Section~\ref{sec:pairs},
+since a charged gap or mark is outside the shadow. The same
+sum excludes a single edge
+witnessing the opposite end of any incident link. In this case
+take the link as the three-edge witness. Its opposite block is
+not the paired neighbour, and the single edge joins the union
+along the opposite gap.
+
+Suppose first there is just one three-edge charge. Its cost,
+including any transfer, is at most $2\rho=(28,150)$. Thus if
+$A$ is paired, the cost is at most
+$2\rho+\max\{N,4(10,50)\}=(68,350)$. The maximum includes
+the full payment when $b=y=1$. If $A$ is isolated with
+$b\le2$, it is at most $2\rho+2N=(90,450)$.
+
+Let $A$ be isolated with $b\ge3$. For a link or a mark of $T$ the
+cost is at most
+\[
+ \rho(z+1)+N+(4-z)(10,50)\le(89,450),
+\]
+since $z\le1$ and $t\le1$. For a mark of $T$ we use its
+cost $1\le14$ in case I. There is no such charge in case II.
+For an extendible gap in case I the
+bound is $26+31+4\cdot10=97$. In case II we need
+$150+150(s+y)+50x\le450$. Since $x+y\le4$ and $s+y\le1$,
+only $s=1$, $x=4$ could fail. In fact $s=1$ rules out $x\ge3$.
+Choose one of these partial payments. Its six-edge block has at
+least three contacts, so we can join $A$ and two other four-edge
+blocks to it. Add the five-edge witness of the gap and the shadow
+edge counted by $s$. Both lie in $L$ and they are edge-disjoint by
+Section~\ref{sec:pairs} applied at $A$, since the gap is outside
+the shadow. This gives $6+3\cdot4+5+1=24$ edges. Two other
+six-edge blocks counted by $x$ both meet $A$ in a pair and
+increase the size to $36$, again impossible.
+
+\smallskip
+\noindent\emph{Two or more three-edge charges at $A$.}
+Only links and marks of $T$ remain. We claim that
+\[
+ y+t+s\le1,\qquad y+t+s=0\quad\text{if $A$ is paired}.
+\]
+The three-edge witnesses at $A$ are pairwise edge-disjoint by
+Section~\ref{sec:pairs}, since the charged pairs are distinct.
+For any unit counted in $y$ or $t$,
+$4+3+3+2=12$ excludes a two-edge witness at the opposite block.
+For a transfer use its link as one of the three-edge witnesses.
+Thus each unit counted in $y+t+s$ supplies a single edge.
+In the paired case all these edges have already been excluded.
+
+Given two units, choose two three-edge witnesses, including the
+links needed for the transfers among those units. Each single
+edge meets the resulting ten-edge family in at least a pair,
+and is outside that family. For an edge counted by $s$ this
+last fact follows from the distinct pairs at $A$. If the two
+single edges are distinct, we have $4+3+3+1+1=12$. They could
+coincide only for two transfers from the same opposite block.
+But the two opposite gaps are distinct. An edge covering both
+would have all three vertices in the ten-edge family, contrary
+to admissibility on eleven edges. This proves the claim.
+
+Put $\eta=(1,0)$. The number of marks of $T$ assigned to $A$
+is at most $15-z-x-y-s$, since the indicated pairs are distinct.
+The cost is at most
+\[
+\begin{aligned}
+ &\eta(15-z-x-y-s)+\rho(z+t)+(10,50)x+N(y+s)\\
+ &\quad\le15\eta+4(\rho-\eta)+(N-\eta)=(97,450).
+\end{aligned}
+\]
+Here $x+z\le4$, $(10,50)\le\rho$ and $\rho\le N-\eta$.
+For a paired block the last term is absent, giving $(67,300)$.
+This proves all the required bounds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:twelve-upper}]
+Use case I of Lemma~\ref{lem:return} and divide the resulting
+weights by $31$. By Lemma~\ref{lem:clean12} their sum is at least
+$92e(G)/31$. Every pair of $I$ has a witness of size four or six.
+Outside $I$ only a long pair can receive weight without a witness
+of size at most three, and its contribution is $2/31$.
+
+In fact, for any family $\mathcal D$ of pairwise edge-disjoint
+tight six-sets in $G$ we have
+$92e(G)+4|\mathcal D|\le31|P_{\le6}(G)|$.
+Indeed, extend $\mathcal D$ to the maximal family $\mathcal B$
+at the outset. Each of its members costs at most $312$ units
+in case I, four less than the allowance of $316$.
+\end{proof}
+
+\section{Passing to multiples}\label{sec:packet-transfer}
+
+For integers $d\ge2$ and $m\ge1$ put $K=dm$ and
+$h(a)=\lceil a/2\rceil$. Call $G$ \emph{residual} for $d,m$ if
+it is admissible for both $d$ and $K$ and contains no nested
+sequence of tight sets of sizes
+\[
+ dh(a),d(h(a)+1),\ldots,da\qquad(1\le a<m).
+\]
+For $d=12$ and $m\ge2$ we also require that no tight $18$-set lie
+in a tight $24$-set. All weights below are extended by zero to
+pairs outside the system on which they are defined.
+
+\begin{theorem}\label{thm:packet-transfer}
+Fix $d,m$ as above. Suppose $c>0$, $0\le\alpha<1$ and $L\ge0$
+satisfy, for every integer $a\ge1$,
+\begin{equation}\label{eq:packet-numerical}
+ (1-\alpha)\left(\binom{d h(a)+2}{2}
+             +2d\,\mathbf 1_{\{a=2\}}-L\right)-1\ge cda .
+\end{equation}
+Suppose we can assign to each residual $G$ weights
+$w_G(p)\in[0,1]$ supported on $P_{\le K}(G)$ with
+$\sum_p w_G(p)\ge c e(G)$, subject to the following condition.
+
+Let $G\subseteq R\subseteq H$, where $G$ is residual and $H$
+is admissible for $K$. Let $B\subseteq H\setminus R$ be a tight
+$da$-set with $1\le a<m$ and put $U=V(B)$.
+If every set of $d$ edges of $R$ uses more than $d$ vertices outside
+$U$, then
+\begin{equation}\label{eq:packet-overlap}
+ \left|\left\{p\in\binom U2:w_G(p)>\alpha \text{ or } p\in P_1(R)\right\}\right|\le L .
+\end{equation}
+Then every $H$ admissible for $K$ satisfies
+$|P_{\le K}(H)|\ge c e(H)$. In particular $\pi(K)\le 1/(2c)$.
+\end{theorem}
+
+We use the following consequence of Section~\ref{sec:pairs}.
+\begin{claim}\label{cl:packet-external}
+In the setting of \eqref{eq:packet-overlap}, a witness $J$ of size
+$j<d$ in $R$ for $p\in\binom U2$ satisfies $V(J)\cap U=p$.
+Witnesses for distinct pairs in $\binom U2$ are edge-disjoint if
+their sizes sum to at most $d$. Consequently one cannot choose distinct
+pairs in $\binom U2$ whose witnesses have sizes below $d$ summing to $d$.
+\end{claim}
+\begin{proof}
+Apply the observations of Section~\ref{sec:pairs} to $B$, noting that
+$da+d\le K$. For the last assertion, the chosen witnesses would
+be pairwise edge-disjoint and use at most $d$ vertices outside $U$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:packet-transfer}]
+For $m=1$ use the weights on $H$ itself. Let $m\ge2$. Apply the
+procedure of Section~\ref{sec:choose}, using ordinary choices and,
+only for $d=12$, the second variation. The remaining $G$ has no
+tight $d$-set, hence is admissible for $d$. It is residual by the
+stopping rule. When $d=12$ and $m=2$, admissibility itself excludes
+a tight $24$-set.
+
+Use Lemma~\ref{lem:restore} with $w=w_G$. At an ordinary step,
+$|X_i|=dh(a_i)+2$, with $|D_i|\ge2d$ when $a_i=2$.
+For the second variation $\binom{20}{2}\ge\binom{14}{2}+24$.
+Thus in all cases
+\[
+ |C_i|\ge\binom{dh(a_i)+2}{2}+2d\,\mathbf 1_{\{a_i=2\}}.
+\]
+By Lemma~\ref{lem:restore} we can use \eqref{eq:packet-overlap}
+with $R=H_i$ and $B=B^i_{a_i}$. At most $L$ pairs of $C_i$ have
+$v_i(p)>\alpha$. Raising the weights on $\bigcup_i C_i$ to one
+therefore gives
+\[
+ |P_{\le K}(H)|\ge c e(G)+
+ \sum_i\big((1-\alpha)(|C_i|-L)-1\big)
+ \ge c e(G)+cd\sum_i a_i=c e(H),
+\]
+by \eqref{eq:packet-numerical}. Apply Theorem~\ref{dp}.
+\end{proof}
+
+For the numerical checks below, the left side of
+\eqref{eq:packet-numerical} minus its right side is increasing in
+$h=h(a)\ge2$ when $a=2h$, since its successive difference is
+$(1-\alpha)d(dh+(d+3)/2)-2cd>0$ for
+$d\ge 6$, $c\le 3$ and $\alpha\le 1/5$.
+For a fixed $h\ge 2$ the more demanding choice is $a=2h$.
+It therefore suffices to check $a=1,2,4$.
+
+Here is a first application. It gives a weaker bound than
+Theorem~\ref{thm:sixmultiples} for $m\ge2$ but needs only the
+value of $\pi(6)$.
+
+\begin{theorem}
+For every integer $m\ge 1$,
+\[
+   \pi(6m)\le \pi(6)=\frac{61}{330}<\frac{3}{16}.
+\]
+\end{theorem}
+\begin{proof}
+Take $d=6$, $c=165/61$, $\alpha=0$ and $L=5$.
+The indicator of $P_{\le 3}(G)$ has weight at least $c e(G)$ by
+Theorem~\ref{packing} at parameter six and the known value of
+$\pi(6)$~\cite[Theorem~1.3]{GKLPS}. This is immediate also when
+$G$ is empty. Each pair counted in \eqref{eq:packet-overlap} has a
+witness of size one, two or three in $R$. By
+Claim~\ref{cl:packet-external} the chosen sizes have no subsum six,
+so there are at most five by the observation in
+Section~\ref{sec:restore-six}.
+For $a=1,2,4$, the left sides of \eqref{eq:packet-numerical}
+are $22,34,85$, respectively, each at least $17a>6ca$.
+Theorem~\ref{thm:packet-transfer} gives the result.
+\end{proof}
+
+\begin{lemma}\label{lem:packet-twelve}
+Let $K=12m$ with $m\ge2$. Suppose that for each residual $G$
+for $12,m$ there are weights
+$w_G(p)\in[0,1]$, supported on $P_{\le K}(G)$, with total weight at
+least $c e(G)$, where $0<c\le 3$. Suppose also that all pairs outside
+$\bigcup_{j\in\{1,2,3,4,6\}}P_j(G)$ have weight at most $1/5$.
+Then $\pi(K)\le 1/(2c)$.
+\end{lemma}
+\begin{proof}
+Use $d=12$, $\alpha=1/5$ and $L=11$. For each pair counted in
+\eqref{eq:packet-overlap} choose one witness in $R$ of size
+$1,2,3,4$ or $6$. These are precisely the positive proper divisors
+of twelve. By Claim~\ref{cl:packet-external} the chosen sizes have
+no subsum twelve, so there are at most eleven by the observation in
+Section~\ref{sec:restore-six}. For $a=1,2,4$ the left sides of
+\eqref{eq:packet-numerical} are $63$, $411/5$ and $1251/5$,
+respectively, each at least $36a$.
+Apply Theorem~\ref{thm:packet-transfer}.
+\end{proof}
+
+\section{Following the construction at each primary diamond}
+\label{sec:clean24}
+
+Let $K=12m$ with $m\ge2$, put $r=K/4$ and write $D=D_K$.
+In this section $L$ is admissible for $K$, has no tight four-
+or six-set, and contains no nested sequence of tight sets of sizes
+\[
+ 12\lceil a/2\rceil,\ 12(\lceil a/2\rceil+1),\ \ldots,\ 12a
+ \qquad(1\le a<m).
+\]
+In particular $L$ is admissible for twelve. Put
+$\varepsilon=1/(2D+1)$ and $c=3-\varepsilon$.
+We have $D\ge D_{24}=41715$.
+
+First count the pairs in $P_{\le2}(L)$.
+A three-edge component accounts for at least nine pairs and a
+diamond component whose tip is outside the shadow accounts for six.
+A root accounts for three, but a primary at that root accounts
+for only five, since its tip has already been counted. There are
+no other repetitions, by $2+2=4$. The question is how to recover
+one unit for each primary. We use a separate copy of the
+construction of Section~\ref{sec:diamond-lower} for each of them.
+
+\begin{lemma}\label{lem:clean24}
+There are weights $w_L(p)$, in units of $1/150$, supported on
+$P_{\le K/2}(L)$ with
+\[
+ 0\le w_L(p)/150\le1,\qquad \sum_p w_L(p)/150\ge c\,e(L).
+\]
+The contributions in these units satisfy the numerical bounds in
+row II of Section~\ref{sec:blockrules}. We may split the weight
+of a simple group equally in the absence of blocks. If $L$ is
+obtained by the indicated removals from a system admissible for
+twelve, we may follow the rule there.
+\end{lemma}
+
+The extra exclusion at a block in case II will be verified in
+Section~\ref{sec:peelK}.
+
+\subsection{Which diamonds to use}
+
+At each root $S$ take one formal copy of the construction of
+Section~\ref{sec:diamond-lower} for each primary $D_0$ at $S$.
+The copies share only the root. In this copy identify the first
+diamond with $D_0$ and its attachment pair with the tip of $D_0$.
+The root and the two new vertices of $D_0$ now have images in $L$.
+Whenever a common pair is identified with two formal vertices,
+fix either order.
+
+Consider a diamond $x$ of level $j\ge2$ only if all its ancestors
+have been found in $L$. Then its attachment vertices already have
+images. The root and the ancestors have $q=2j-1$ edges. Call the
+image of the attachment pair a \emph{request of size $q$}. If a
+diamond component of $L$ has this tip, use it for $x$, mapping the
+two new vertices to its common pair. Otherwise leave the request
+\emph{unfilled}. The test is made even if the component has already
+been used. We prove below that requests are genuine pairs and that
+no component can be used twice.
+
+Process the odd sizes $3,5,\ldots,K/2-1$ in increasing order
+at all primaries, in any order within each size. After each size
+stop at a given primary if the number of unfilled requests
+\emph{at that size} is at least
+\[
+ \begin{array}{c|ccc}
+ q&3&5&\ge7\\ \hline
+ \text{number needed to stop}&1&5&50 .
+ \end{array}
+\]
+Thus the two requests of size three are just the gaps, and we
+continue only if both secondaries are present. The next twelve
+requests in this copy are the six long pairs from each secondary in
+Section~\ref{sec:primary}.
+
+After size five there is one more choice at each root with at
+least two primaries, at least one of which continues to size
+seven. Choose one such primary and any other primary there.
+Take one long pair joining their common pairs and make one extra
+request of size five on it. It does not affect the stopping rule
+and gives rise to no further requests. If filled, regard the two
+chosen primaries as the parents of this extra diamond.
+
+\begin{lemma}\label{lem:even-path}
+Suppose a system is admissible for $K$ and has no nested sequence
+of the sizes excluded at the start of this section. A tight set of
+positive even size $s<K$ cannot be enlarged by two edges and at
+most two vertices at each step through size $\min\{K,2s+8\}$.
+
+In particular, let $q,u$ be odd with $9\le q\le K/2-1$ and
+$1\le u\le\max\{q,11\}$. Suppose a tight $q$-set can be enlarged
+in this way through size $\min\{K-1,4q+25\}$. A fixed tight
+$u$-set meeting it in at least two vertices cannot remain
+edge-disjoint from every set in this sequence whose size is
+at most $K-u$.
+\end{lemma}
+\begin{proof}
+Reaching $K$ is forbidden, and every earlier set is tight by
+admissibility. Put $a=\lceil s/12\rceil$. Since $s$ is even,
+$12a\le s+10$, so $12(2a-1)\le 2s+8$. If $2s+8<K$, we have
+$2a-1<m$ and obtain all sizes $12a,12(a+1),\ldots,12(2a-1)$
+in one nested sequence, again impossible.
+
+For the second assertion put $s=q+u$ and $T=\min\{K,2s+8\}$.
+As $K\ge24$, we have $s\le K-2$. The integer $T-u$ is odd and
+\[
+ q\le T-u\le K-1,\qquad T-u\le2q+u+8\le4q+25.
+\]
+We therefore reach $T-u$ exactly in steps of two. Joining the
+fixed set at each step would give the forbidden sequence from
+$s$ through $T$.
+\end{proof}
+
+\subsection{Extensions and distinctness}
+
+\begin{lemma}\label{lem:distinct}
+The diamonds used are distinct components. Distinct requests give
+distinct pairs, except possibly for a gap of a simple group and
+a request of size five, both unfilled. Every request lies outside
+$P_1(L)$, and one of size at least seven lies on no three-edge
+component.
+
+Each request of size $q$ has a tight witness of size $q$. By adding
+two edges at a time we can extend this witness through size seven
+for $q=5$, through 23 for $q=7$ and through $\min\{K-1,4q+25\}$
+for $q\ge9$. For the extra request we can reach nine.
+\end{lemma}
+\begin{proof}
+We argue by induction over the requests in the order just given.
+The requests at size three and their secondaries were dealt with
+in Section~\ref{sec:primary}. Suppose we have reached a request of
+size $q\ge5$ without reusing a component.
+
+\smallskip
+\noindent\emph{The available extensions.}
+Its witness consists of the root and the images of the ancestor
+diamonds, or the root and the two primaries for the extra request.
+These edges are distinct by induction. Each diamond, taken after its
+parents, adds at most two vertices, so tightness holds by admissibility.
+We may add other diamonds already found in the same copy, parents
+before children, retaining tightness below $K$. At size five the
+other secondary takes us to seven. For the extra request we can add
+the two secondaries of the primary continuing to seven and so
+reach nine.
+
+For later sizes let $f_q$ be the number filled at size $q$ in
+this copy. Reaching seven means $f_5\ge8$, so that we have
+at least $1+2(1+2+8)=23$ edges. Each filled request of size
+$q$ gives at least $2q$ requests if we process the next size.
+Join either new vertex to any of the $q$ vertices of the witness
+other than the attachment vertices. The ideal generated by
+the endpoints is precisely that of the new diamond. Hence
+the formal pairs are distinct for different diamonds, and none is
+reserved in that ideal. It follows that $f_7\ge10\cdot8-49=31$
+if we reach nine. Thereafter $f_q\ge2(q-2)f_{q-2}-49$ whenever
+we continue. In particular $f_q\ge f_{q-2}+4$ for $q\ge9$ by
+induction. Thus $f_{q-2}\ge 2q+12$ whenever we reach $q\ge9$,
+since $f_7\ge31$. We have at least $1+2f_{q-2}\ge4q+25$ edges
+available, as claimed.
+
+\smallskip
+\noindent\emph{Requests at the same root.}
+On any set of previously found diamonds closed under taking parents,
+the formal vertices have distinct images whenever the root and
+these diamonds have fewer than $K$ edges. Indeed, the edges are
+distinct by induction, and $i$ formal diamonds with the root give
+$2i+1$ edges on $2i+3$ formal vertices. Any identification violates
+admissibility. Apply this to the witness
+of the current request together with the root and the ancestors
+of any previously used diamond at this root, including that
+diamond. The total number of edges is at most
+\[
+ q+(q+2)-1\le K-1 .
+\]
+Here the root is common and the earlier request may have the
+same size as the current one. The same bound works for two
+request witnesses. In the formal construction the requested
+pair has distinct endpoints and is neither a shadow pair nor an
+earlier attachment pair. This holds also for the extra request.
+Pairs in different copies use at least one vertex outside the
+common root, and the extra pair uses one in each of two copies.
+Thus these distinctions hold for their images as well.
+
+\smallskip
+\noindent\emph{Different roots and other components.}
+For different roots the witnesses so far are edge-disjoint.
+For $q=5$ the request cannot coincide with another of size five,
+or with a filled or extendible gap, by $7+5=12$. Indeed, both
+kinds of gaps have five-edge witnesses. The request is outside the shadow by
+$5+1=6$. It may coincide with an unfilled gap of a simple
+group. In that event there is no diamond component with this
+tip, by the definition of a simple group.
+
+Let $q\ge7$. Suppose the pair is covered by an edge outside the
+root and all components used so far at this root, lies on a
+three-edge component, or was requested at another root at size
+$j\le q$. In each case take the
+corresponding odd witness of size $j$, where $j=1$ or $3$ in
+the first two cases. It is disjoint in edges from the entire
+copy used for the extensions above. At $q=7$ and $j\le5$, extend the
+first witness to $12-j$ and join the second to it. If $q=j=7$,
+both copies admit extensions to $23$. Take first $11$ and $13$
+edges and then $17$ and $19$ edges in the same extensions.
+This gives nested sets of sizes $24$ and $36$. The first size
+suffices if $K=24$, the second if $K=36$, and otherwise the
+two sizes give the excluded sequence for $a=3$.
+
+For $q\ge9$ keep the second witness fixed. Since
+$s=q+j\le2q\le K-2$, Lemma~\ref{lem:even-path} with $u=j$
+applies. The first witness can reach $\min\{K,2s+8\}-j$,
+contrary to that lemma.
+
+These arguments exclude every primary tip by its covering edge
+and every other previously used tip by the request at which it
+was used. A diamond component with the required tip is unique
+by $2+2=4$. This completes the induction.
+\end{proof}
+
+\subsection{The weights}
+
+\begin{proof}[Proof of Lemma~\ref{lem:clean24}]
+We now use units of $1/150$. Give $150$ to each pair of
+$P_{\le2}(L)$. For the unfilled requests proceed as follows.
+\begin{itemize}
+\item Give $150$ to each extendible gap. For a simple group
+divide $150$ between the two gaps as in the statement.
+\item Give $30$ to each unfilled request of size five, including
+the extra request, unless the pair is the tip of a diamond in
+a three-edge component.
+\item Give $3$ to each unfilled request of size at least seven.
+These are the additional pairs of Section~\ref{sec:blockrules}.
+\end{itemize}
+There are no other contributions.
+
+An unfilled gap does not belong to $P_{\le2}(L)$. A request of
+size at least five is outside the shadow. If unfilled, the only
+possible two-edge witness is in a three-edge component, which
+we have excluded for a positive contribution. By
+Lemma~\ref{lem:distinct} the only remaining coincidence is
+between a gap of a simple group and an unfilled request of size
+five. If either gap of this group belongs to a four-edge block,
+this coincidence is impossible. Join to the block the common
+three-edge witness of the gaps, then the five-edge witness along
+the coincident pair. The latter is at a different root and all
+three families are edge-disjoint, contradicting $4+3+5=12$.
+Otherwise each gap receives $75$ and $75+30\le150$. In
+particular this check includes the extra request and does not
+depend on how far the other copy grows. The support assertion
+follows from $q\le K/2-1$.
+
+\smallskip
+\noindent\emph{Copies that stop early.} At each primary we need to make
+up the $150$ units lost at its tip, subject to the allowance
+$150\varepsilon$ per edge. If we stop at size three, the two
+gaps together receive at least $150$. If we stop at size five
+and some request of that size in the copy is filled, every
+five-edge witness in that copy extends to nine edges. Thus none
+of its unfilled requests of size five is a pair of vertices of a
+three-edge component, by $9+3=12$. We obtain at least
+$5\cdot30=150$.
+
+If no request in that row is filled, all twelve pairs are
+available except possibly one. Indeed, the root, the primary
+and its two secondaries form a tight seven-set. Two different
+pairs in it cannot be tips in the same three-edge component
+by Section~\ref{sec:pairs}. For tips in two different such
+components use two edges of the first and three of the second,
+giving $7+2+3=12$. This again gives at least $150$ units.
+Stopping at any larger size gives at least $50\cdot3=150$.
+
+\smallskip
+\noindent\emph{Copies that reach the last level.}
+Consider a copy for which the stopping threshold is never attained. Let $n$ be the number of its diamonds found in $L$,
+including the primary. For any missing diamond choose a minimal
+missing member of its ideal. Its ancestors were all found, so
+it gave an unfilled request. By Lemma~\ref{lem:descendants},
+one unfilled request accounts for at most $4D/31$ missing
+diamonds at size five and at most $29D/1904$ at later sizes.
+There are no unfilled gaps in this copy, and at least eight
+requests at size five were filled. Since $2\varepsilon D<1$,
+\[
+ 300\varepsilon\frac{4D}{31}<30,\qquad
+ 300\varepsilon\frac{29D}{1904}<3 .
+\]
+Counting a missing diamond more than once only increases the
+bound on the loss. The contributions from this copy are therefore
+at least
+\[
+ 300\varepsilon(D-n)
+ =150\bigl(1-\varepsilon(1+2n)\bigr).
+\]
+
+\smallskip
+\noindent\emph{The shared root.}
+By Lemma~\ref{lem:distinct} the only edge counted more than once
+in these allowances can be a common root. If $t\ge2$ copies at one root reach the end
+without stopping, the excess allowance is $150(t-1)\varepsilon$,
+where $t\le3$. We made the extra request at this root.
+If filled, its two edges were not counted in any copy and
+supply the required allowance. If unfilled, it contributes
+$30>300\varepsilon$, since its witness extends to nine and
+so misses every three-edge component on that pair.
+
+Thus, writing $p_0$ for the total number of primary diamonds,
+the contributions outside $P_{\le2}(L)$ sum to at least
+$150(p_0-\varepsilon e(L))$. Since
+$|P_{\le2}(L)|\ge3e(L)-p_0$, we obtain
+$\sum_p w_L(p)\ge150(3-\varepsilon)e(L)$.
+\end{proof}
+
+\section{The upper bound for larger multiples of twelve}
+\label{sec:peelK}
+
+\begin{lemma}\label{lem:peelK}
+Let $K=12m$, $m\ge2$, and $c=3-1/(2D_K+1)$. Suppose $G$ is
+admissible for $K$ and has no nested sequence of tight sets of sizes
+$12\lceil a/2\rceil,12(\lceil a/2\rceil+1),\ldots,12a$
+for any $1\le a<m$. Suppose also that no tight $18$-set is
+contained in a tight $24$-set. Then there are weights
+$w_G(p)\in[0,1]$ supported on $P_{\le K/2}(G)$ of total weight
+at least $c e(G)$. They are at most $1/5$ outside
+$\bigcup_{j\in\{1,2,3,4,6\}}P_j(G)$.
+\end{lemma}
+
+\begin{proof}
+The case $a=1$ excludes tight twelve-sets. Thus $G$ is admissible
+for twelve. No tight $24$-set lies in a tight $36$-set, by
+admissibility if $K=24,36$ and by $a=3$ otherwise.
+Take the blocks and $L$ as in Section~\ref{sec:blockrules}.
+The hypotheses of Lemma~\ref{lem:clean24} hold for $L$.
+Use its weights, with the rule for simple groups from
+Section~\ref{sec:blockrules}.
+
+We verify the one remaining condition of Lemma~\ref{lem:return}.
+Suppose a block $C$ with $b=4$ or $6$ edges contains an additional
+pair $p$. Its witness in $L$ has odd size $7\le q\le K/2-1$ and
+admits the extensions in Lemma~\ref{lem:distinct}. Suppose $C$
+contains a shadow pair of $L$, a gap (even one of weight zero)
+or a long pair with a positive contribution. Take its witness in
+$L$ of size $j=1,3$ or $5$, respectively. In the last two cases
+this is a request, so in all cases the pair differs from $p$ by
+Lemma~\ref{lem:distinct}. If $b=4$, we also allow as the witness
+a single edge of a six-edge block covering any pair of $C$,
+even $p$, and put $j=1$.
+
+Keep the $j$-edge witness fixed. We may join it and each extension
+of the first witness to $C$ as long as the total is at most $K$.
+Indeed, for distinct pairs the two witnesses are edge-disjoint
+by Section~\ref{sec:pairs} with parameter $K$. An edge from a
+six-edge block is disjoint from $L$ in any case.
+
+If $q=7$, the total $b+7+j$ is even and at most $18$.
+Extend the first witness to $18-b-j$ and then to $24-b-j$.
+Both sizes are odd and at most $23$. This gives the forbidden
+nested sets of sizes $18,24$, or reaches $K=24$.
+
+If $q\ge9$, the block and the fixed witness form a tight set of
+odd size $u=b+j\le11$. It meets the first witness in the pair
+$p$. This contradicts Lemma~\ref{lem:even-path} applied to $G$.
+
+Apply case II of Lemma~\ref{lem:return} and divide by $150$.
+The resulting total is at least
+$c e(L)+3(e(G)-e(L))\ge c e(G)$. The restored pairs have
+witnesses of size four or six. Outside the five indicated
+sets of pairs the only contributions are $30$ or $3$ before
+division, hence at most $1/5$ afterwards.
+\end{proof}
+
+\section{Proofs of the main results}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If $3\nmid k$, apply Theorems~\ref{thm:lower} and~\ref{thm:upper}.
+If $k\equiv6\pmod{12}$ and $k\ge8$, then $4\nmid k$ and $k=6m$
+for $m\ge3$. Apply Theorems~\ref{thm:lower} and~\ref{thm:sixmultiples}.
+
+For $12\mid k$ we have $\lfloor(k-2)/4\rfloor+1=k/4$.
+Theorem~\ref{thm:even-lower} gives
+\[
+ \pi(k)\ge\frac{2D_k+1}{12D_k+4}.
+\]
+When $k=12$, Theorems~\ref{thm:twelve-upper} and~\ref{dp} give
+the upper bound $31/184$, which matches since $D_{12}=15$.
+
+Let $k=12m$ with $m\ge2$. Use $K=k$, $D=D_k$ and
+$c=3-1/(2D+1)$. For every residual system in
+Lemma~\ref{lem:packet-twelve}, Lemma~\ref{lem:peelK} supplies
+weights of total at least $c$ times the number of edges.
+They have the required support and are at most $1/5$ off
+$\bigcup_{j\in\{1,2,3,4,6\}}P_j$. Since $c<3$,
+Lemma~\ref{lem:packet-twelve} gives
+\[
+ \pi(k)\le\frac1{2c}=\frac{2D+1}{12D+4}.
+\]
+This proves all cases.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:asymp}]
+Let $r=k/4$ when $12\mid k$. The recurrence and estimates in
+Sections~\ref{sec:diamond-count} and~\ref{sec:descendants} give
+\[
+ \prod_{j=1}^{r-1}(4j-2)\le F(r,1)\le D_k
+       \le\sum_{j=1}^r 8^{j-1}j!\le r8^{r-1}r!.
+\]
+Hence $\log D_k=r\log r+O(r)$. By Theorem~\ref{thm:main} the
+difference from $1/6$ is $1/(36D_k+12)$, giving the asserted rate.
+It decreases strictly since every $F(j,1)$ is positive. Each of
+the three cases occurs infinitely often, and every convergent
+subsequence has an infinite subsequence in one of them.
+\end{proof}
+
+\paragraph{Note on the manuscript.}
+The original research notes and this revision were generated with
+AI. The equality for ten edges was stated in the correspondence
+motivating this work. No proof or draft from that correspondence
+was used. No claim of priority is made. The main theorem and its
+corollary have also been proved in Lean~4. The formal proof includes a direct proof of the packing
+bound used in Section~\ref{sec:pairs}.
+
+\pdfbookmark[1]{References}{references}
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BPSWZ}
+L. Bodn\'ar, O. Pikhurko, S. Sun, Y. Wang and J. Zeng,
+The quadratic Brown--Erd\H{o}s--S\'os problem for 3-uniform hypergraphs
+with 8 and 9 edges,
+\href{https://arxiv.org/abs/2610.03323v1}{arXiv:2610.03323v1} (2026).
+\bibitem{BES}
+W. G. Brown, P. Erd\H{o}s and V. T. S\'os,
+\href{https://old.renyi.hu/~p_erdos/1973-25.pdf}{Some extremal problems on $r$-graphs},
+in \emph{New Directions in the Theory of Graphs} (F. Harary, ed.),
+Academic Press, New York, 1973, 53--63.
+\bibitem{CHL}
+T.-W. Chao, X. Huang and H. Liu,
+Asymptotics of the Brown--Erd\H{o}s--S\'os problem at integer exponents,
+\href{https://arxiv.org/abs/2609.38115v1}{arXiv:2609.38115v1} (2026).
+\bibitem{DP}
+M. Delcourt and L. Postle,
+\href{https://doi.org/10.1090/proc/16668}{The limit in the $(k+2,k)$-problem of Brown, Erd\H{o}s and S\'os exists for all $k\ge2$},
+\emph{Proc. Amer. Math. Soc.} \textbf{152} (2024), 1881--1891.
+\href{https://arxiv.org/abs/2210.01105v2}{arXiv:2210.01105v2}.
+\bibitem{GJKKLP}
+S. Glock, F. Joos, J. Kim, M. K\"uhn, L. Lichev and O. Pikhurko,
+\href{https://doi.org/10.1090/bproc/170}{On the $(6,4)$-problem of Brown, Erd\H{o}s, and S\'os},
+\emph{Proc. Amer. Math. Soc. Ser. B} \textbf{11} (2024), 173--186.
+\bibitem{GKLPS}
+S. Glock, J. Kim, L. Lichev, O. Pikhurko and S. Sun,
+\href{https://doi.org/10.4153/S0008414X25000021}{On the $(k+2,k)$-problem of Brown, Erd\H{o}s, and S\'os for $k=5,6,7$},
+\emph{Canad. J. Math.} \textbf{78} (2026), 1566--1608.
+\href{https://arxiv.org/abs/2403.04474v2}{arXiv:2403.04474v2}.
+\bibitem{LW}
+Q. Liu and C. Wang, The limiting density of $(10,8)$-free triple systems,
+\href{https://arxiv.org/abs/2612.20709v1}{arXiv:2612.20709v1} (2026).
+\bibitem{PS}
+O. Pikhurko and S. Sun,
+\href{https://doi.org/10.1016/j.ejc.2026.104364}{On the quadratic 8-edge case of the Brown--Erd\H{o}s--S\'os problem},
+\emph{European J. Combin.} \textbf{135} (2026), 104364.
+\href{https://arxiv.org/abs/2506.01739v2}{arXiv:2506.01739v2}.
+\bibitem{WP}
+P. Wu and Q. Peng, The $(10,8)$-problem of Brown, Erd\H{o}s and S\'os,
+\href{https://hexagonmath.org/2612.07701v1}{Hexagon:2612.07701v1}
+(2026).
+\end{thebibliography}
+\end{document}

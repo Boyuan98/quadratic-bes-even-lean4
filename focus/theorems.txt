@@ -1,0 +1,9 @@
+BES.theorem11Standalone
+BES.Revision.alternateStandalone
+BES.tableD
+BES.tablePi
+BES.error12
+BES.corollary12Rate
+BES.strictTwelve
+BES.multiplesLimit
+BES.corollary12

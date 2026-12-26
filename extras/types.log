@@ -1,0 +1,260 @@
+BES.Sharp82.fourFacts : BES.Adm 12 BES.Sharp82.four ∧
+  BES.Tight BES.Sharp82.four ∧
+    Finset.card BES.Sharp82.four = 4 ∧
+      Finset.card (BES.Block.near BES.Sharp82.four) = 11 ∧ (BES.Block.U BES.Sharp82.four).card = 4
+'BES.Sharp82.fourFacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+BES.Sharp82.sixFacts : BES.Adm 12 BES.Sharp82.six ∧
+  BES.Tight BES.Sharp82.six ∧
+    Finset.card BES.Sharp82.six = 6 ∧
+      Finset.card (BES.Block.near BES.Sharp82.six) = 16 ∧ (BES.Block.U BES.Sharp82.six).card = 12
+'BES.Sharp82.sixFacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BES.Sharp82.sharp : ∀ {α : Type} [inst : DecidableEq α] {G C : BES.Fam α},
+  BES.Adm 12 G →
+    C ⊆ G →
+      BES.Tight C →
+        (Finset.card C = 4 → (BES.Block.U C).card ≤ (BES.Block.U BES.Sharp82.four).card) ∧
+          (Finset.card C = 6 → (BES.Block.U C).card ≤ (BES.Block.U BES.Sharp82.six).card)
+'BES.Sharp82.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BES.Order10.orderExists : ∀ {α : Type} [inst : DecidableEq α], Nonempty α → Nonempty (BES.Order10.Order α)
+'BES.Order10.orderExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BES.Order10.completion : ∀ {α : Type} [inst : DecidableEq α] {L R D : BES.Fam α},
+  BES.Seven.Clean L →
+    ∀ (o : BES.Order10.Order α) (m : ℕ) (r : ℕ → α),
+      BES.Seven.First L R D →
+        Finset.image r BES.Tree.base = BES.V R →
+          Finset.image r BES.Tree.seed ∈ BES.TypeA.gaps D →
+            ∃ t, t.R = R ∧ t.D = D ∧ (∀ i ∈ BES.Tree.base, t.f i = r i) ∧ BES.Order10.follows t o
+'BES.Order10.completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BES.Order10.Prefix.bounds : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α} {m n : ℕ} {t : BES.Ten.Model m L}
+  {s : BES.Order10.Register α} {A : Finset BES.Tree.Shape},
+  BES.Order10.Prefix t n A s → BES.Tree.pack t.ok n ⊆ s.done ∧ BES.Tree.OK t.ok s.done
+'BES.Order10.Prefix.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BES.Order10.Prefix.eligible : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α} {m n : ℕ} {I : BES.Tree.Shape}
+  {t : BES.Ten.Model m L} {s : BES.Order10.Register α} {A : Finset BES.Tree.Shape},
+  BES.Order10.Prefix t n A s →
+    I ∈ BES.Tree.state ∅ (n + 1) 1 → (BES.Tree.prev I ⊆ s.done ↔ I ∈ BES.Tree.query t.ok (n + 1))
+'BES.Order10.Prefix.eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BES.Order10.Prefix.image : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α} {m n : ℕ} {I : BES.Tree.Shape}
+  {t : BES.Ten.Model m L} {s : BES.Order10.Register α} {A : Finset BES.Tree.Shape},
+  BES.Order10.Prefix t n A s →
+    I ∈ BES.Tree.state ∅ (n + 1) 1 →
+      BES.Tree.prev I ⊆ s.done → Finset.image s.f (BES.Tree.key I) = t.pair (BES.Tree.key I)
+'BES.Order10.Prefix.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BES.Order10.Prefix.next : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α} {m n : ℕ} {I : BES.Tree.Shape}
+  {o : BES.Order10.Order α} {t : BES.Ten.Model m L} {s : BES.Order10.Register α} {A : Finset BES.Tree.Shape},
+  BES.Order10.Prefix t n A s →
+    BES.Order10.follows t o →
+      n + 1 ≤ 3 * m → I ∈ BES.Tree.state ∅ (n + 1) 1 → BES.Order10.Prefix t n (insert I A) (BES.Order10.visit L o s I)
+'BES.Order10.Prefix.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BES.Order10.everyPrefix : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α} {m n : ℕ} {o : BES.Order10.Order α}
+  {t : BES.Ten.Model m L} {s : BES.Order10.Register α},
+  BES.Order10.follows t o →
+    n + 1 ≤ 3 * m →
+      s.done = BES.Tree.pack t.ok n →
+        BES.Order10.fixedOn t s →
+          ∀ (xs : List BES.Tree.Shape),
+            xs.toFinset ⊆ BES.Tree.state ∅ (n + 1) 1 → BES.Order10.Prefix t n xs.toFinset (BES.Order10.scan L o s xs)
+'BES.Order10.everyPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BES.Order10.level : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α} {m n : ℕ} {o : BES.Order10.Order α}
+  {t : BES.Ten.Model m L} {s : BES.Order10.Register α},
+  BES.Order10.follows t o →
+    n + 1 ≤ 3 * m →
+      s.done = BES.Tree.pack t.ok n →
+        BES.Order10.fixedOn t s →
+          ∀ (xs : List BES.Tree.Shape),
+            xs.toFinset = BES.Tree.state ∅ (n + 1) 1 →
+              have u := BES.Order10.scan L o s xs;
+              u.done = BES.Tree.pack t.ok (n + 1) ∧
+                u.asked = BES.Tree.query t.ok (n + 1) ∧ u.missed = BES.Tree.miss t.ok (n + 1) ∧ BES.Order10.fixedOn t u
+'BES.Order10.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+BES.Order10.scheduleExists : Nonempty BES.Order10.Schedule
+'BES.Order10.scheduleExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BES.Order10.exactRun : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α} {m j : ℕ} {o : BES.Order10.Order α}
+  {t : BES.Ten.Model m L} {r : ℕ → α},
+  BES.Order10.follows t o →
+    (∀ i ∈ BES.Tree.base, t.f i = r i) →
+      ∀ (u : BES.Order10.Schedule), j ≤ 3 * m → BES.Order10.exactAt t j (BES.Order10.run L o r u j)
+'BES.Order10.exactRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BES.Order10.requests : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α} {m j : ℕ} {o : BES.Order10.Order α}
+  {t : BES.Ten.Model m L} {r : ℕ → α},
+  BES.Order10.follows t o →
+    (∀ i ∈ BES.Tree.base, t.f i = r i) →
+      ∀ (u : BES.Order10.Schedule),
+        2 ≤ j →
+          j ≤ 3 * m →
+            ∀ (I : BES.Tree.Shape),
+              have z := BES.Order10.run L o r u j;
+              (I ∈ z.reg.asked ↔ t.Req I j) ∧
+                (I ∈ z.reg.missed ↔ t.Req I j ∧ ¬t.ok (BES.Tree.key I)) ∧ (z.live ↔ BES.Tree.runs t.ok (j + 1))
+'BES.Order10.requests' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BES.Order10.actualPairs : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α} {m j : ℕ} {I : BES.Tree.Shape}
+  {o : BES.Order10.Order α} {t : BES.Ten.Model m L} {r : ℕ → α},
+  BES.Order10.follows t o →
+    (∀ i ∈ BES.Tree.base, t.f i = r i) →
+      ∀ (u : BES.Order10.Schedule),
+        t.Req I j →
+          have z := (BES.Order10.run L o r u j).reg;
+          z.done = BES.Tree.pack t.ok j ∧ Finset.image z.f (BES.Tree.key I) = t.pair (BES.Tree.key I)
+'BES.Order10.actualPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BES.Order10.orderIndependent : ∀ {α : Type} [inst : DecidableEq α] {L R D : BES.Fam α},
+  BES.Seven.Clean L →
+    ∀ (o : BES.Order10.Order α) (m : ℕ) (r : ℕ → α),
+      BES.Seven.First L R D →
+        Finset.image r BES.Tree.base = BES.V R →
+          Finset.image r BES.Tree.seed ∈ BES.TypeA.gaps D →
+            ∃ t,
+              t.R = R ∧
+                t.D = D ∧
+                  (∀ i ∈ BES.Tree.base, t.f i = r i) ∧
+                    ∀ (u : BES.Order10.Schedule) (f : ℕ → α),
+                      (∀ i ∈ BES.Tree.base, f i = r i) →
+                        ∀ (j : ℕ),
+                          2 ≤ j →
+                            j ≤ 3 * m →
+                              have z := BES.Order10.run L o f u j;
+                              (z.live ↔ BES.Tree.runs t.ok (j + 1)) ∧
+                                (BES.Tree.runs t.ok j →
+                                    z.reg.done = BES.Tree.pack t.ok j ∧ BES.Order10.fixedOn t z.reg) ∧
+                                  ∀ (I : BES.Tree.Shape),
+                                    (I ∈ z.reg.asked ↔ t.Req I j) ∧
+                                      (I ∈ z.reg.missed ↔ t.Req I j ∧ ¬t.ok (BES.Tree.key I)) ∧
+                                        (t.Req I j → Finset.image z.reg.f (BES.Tree.key I) = t.pair (BES.Tree.key I))
+'BES.Order10.orderIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BES.Order10.modelOrder : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α} {m : ℕ},
+  BES.Seven.Clean L → ∀ (t : BES.Ten.Model m L), ∃ o, BES.Order10.follows t o
+'BES.Order10.modelOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BES.Order10.realizeModel : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α} {m : ℕ},
+  BES.Seven.Clean L →
+    ∀ (t : BES.Ten.Model m L),
+      ∃ o,
+        ∀ (u : BES.Order10.Schedule) (r : ℕ → α),
+          (∀ i ∈ BES.Tree.base, t.f i = r i) →
+            ∀ (j : ℕ),
+              2 ≤ j →
+                j ≤ 3 * m →
+                  have z := BES.Order10.run L o r u j;
+                  (z.live ↔ BES.Tree.runs t.ok (j + 1)) ∧
+                    (BES.Tree.runs t.ok j → z.reg.done = BES.Tree.pack t.ok j ∧ BES.Order10.fixedOn t z.reg) ∧
+                      ∀ (I : BES.Tree.Shape),
+                        (I ∈ z.reg.asked ↔ t.Req I j) ∧
+                          (I ∈ z.reg.missed ↔ t.Req I j ∧ ¬t.ok (BES.Tree.key I)) ∧
+                            (t.Req I j → Finset.image z.reg.f (BES.Tree.key I) = t.pair (BES.Tree.key I))
+'BES.Order10.realizeModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BES.Order10.interleaving : ∀ {α : Type} [inst : DecidableEq α] {ι : Type} [inst_1 : DecidableEq ι] (L : BES.Fam α)
+  (o : ι → BES.Order10.Order α) (s : ι → BES.Order10.Register α) (xs : List (ι × BES.Tree.Shape)) (i : ι),
+  List.foldl (BES.Order10.step L o) s xs i = List.foldl (BES.Order10.visit L (o i)) (s i) (BES.Order10.project i xs)
+'BES.Order10.interleaving' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BES.Order10.globalLevel : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α} {m n : ℕ} {t : BES.Ten.Model m L}
+  {ι : Type} [inst_1 : DecidableEq ι] (o : ι → BES.Order10.Order α) (s : ι → BES.Order10.Register α)
+  (xs : List (ι × BES.Tree.Shape)) (i : ι),
+  BES.Order10.follows t (o i) →
+    n + 1 ≤ 3 * m →
+      (s i).done = BES.Tree.pack t.ok n →
+        BES.Order10.fixedOn t (s i) →
+          (BES.Order10.project i xs).toFinset = BES.Tree.state ∅ (n + 1) 1 →
+            have z := List.foldl (BES.Order10.step L o) (fun i => BES.Order10.clear (s i)) xs i;
+            z.done = BES.Tree.pack t.ok (n + 1) ∧
+              z.asked = BES.Tree.query t.ok (n + 1) ∧ z.missed = BES.Tree.miss t.ok (n + 1) ∧ BES.Order10.fixedOn t z
+'BES.Order10.globalLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BES.Order10.visitsOnce : ∀ {I : BES.Tree.Shape} (u : BES.Order10.Schedule),
+  BES.Tree.main I → List.count I (u.row (Finset.card I)) = 1 ∧ ∀ (i : ℕ), i ≠ Finset.card I → I ∉ u.row i
+'BES.Order10.visitsOnce' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BES.Order10.Prefix.fresh : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α} {m n : ℕ} {I : BES.Tree.Shape}
+  {t : BES.Ten.Model m L} {s : BES.Order10.Register α} {A : Finset BES.Tree.Shape},
+  BES.Order10.Prefix t n A s →
+    I ∈ BES.Tree.state ∅ (n + 1) 1 →
+      I ∉ A → BES.Tree.key I ∉ s.done ∧ Disjoint (BES.Tree.born (BES.Tree.key I)) (BES.Tree.pts s.done)
+'BES.Order10.Prefix.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BES.Order10.initialImages : ∀ {α : Type} [inst : DecidableEq α] {L R D : BES.Fam α},
+  BES.Seven.Clean L →
+    BES.Seven.First L R D →
+      ∃ r, Finset.image r BES.Tree.base = BES.V R ∧ Finset.image r BES.Tree.seed ∈ BES.TypeA.gaps D
+'BES.Order10.initialImages' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BES.Order10.compareRuns : ∀ {α : Type} [inst : DecidableEq α] {L R D : BES.Fam α},
+  BES.Seven.Clean L →
+    ∀ (o : BES.Order10.Order α) (m : ℕ) (r f : ℕ → α),
+      BES.Seven.First L R D →
+        Finset.image r BES.Tree.base = BES.V R →
+          Finset.image r BES.Tree.seed ∈ BES.TypeA.gaps D →
+            (∀ i ∈ BES.Tree.base, r i = f i) →
+              ∀ (u v : BES.Order10.Schedule) (j : ℕ),
+                2 ≤ j →
+                  j ≤ 3 * m →
+                    have y := BES.Order10.run L o r u j;
+                    have z := BES.Order10.run L o f v j;
+                    (y.live ↔ z.live) ∧
+                      y.reg.asked = z.reg.asked ∧
+                        y.reg.missed = z.reg.missed ∧
+                          y.reg.done = z.reg.done ∧ ∀ i ∈ BES.Tree.pts y.reg.done, y.reg.f i = z.reg.f i
+'BES.Order10.compareRuns' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BES.Order10.choicesExist : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α},
+  BES.Seven.Clean L → Nonempty (BES.Order10.Choices L)
+'BES.Order10.choicesExist' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BES.Order10.selectModels : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α},
+  BES.Seven.Clean L →
+    ∀ (a : BES.Order10.Choices L) (m : ℕ),
+      ∃ Ξ, BES.Ten.Model.coherent Ξ ∧ Ξ.card = (BES.Ten.Model.prim L).card ∧ BES.Order10.Controls a Ξ
+'BES.Order10.selectModels' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BES.Order10.askedForIff : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α} {m j : ℕ} {p : Finset α}
+  {Ξ : Finset (BES.Ten.Model m L)} (a : BES.Order10.Choices L) (u : BES.Order10.Timetable m L),
+  BES.Order10.Controls a Ξ → 2 ≤ j → (BES.Order10.askedFor a u Ξ p j ↔ BES.Revision.Sparse.request Ξ p j)
+'BES.Order10.askedForIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BES.Order10.optionsEq : ∀ {α : Type} [inst : DecidableEq α] {L R : BES.Fam α} {m : ℕ} {Ξ : Finset (BES.Ten.Model m L)}
+  (a : BES.Order10.Choices L) (u : BES.Order10.Timetable m L),
+  BES.Order10.Controls a Ξ → 2 ≤ m → BES.Order10.options a u Ξ R = BES.Ten.Model.extraPairs Ξ R
+'BES.Order10.optionsEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BES.Order10.bonusIff : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α} {m : ℕ} {p : Finset α}
+  {Ξ : Finset (BES.Ten.Model m L)} (a : BES.Order10.Choices L) (u : BES.Order10.Timetable m L),
+  BES.Order10.Controls a Ξ → 2 ≤ m → (BES.Order10.bonus a u Ξ p ↔ BES.Revision.Sparse.crossPair Ξ p)
+'BES.Order10.bonusIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BES.Order10.paidEq : ∀ {α : Type} [inst : DecidableEq α] {L : BES.Fam α} {m : ℕ} {Ξ : Finset (BES.Ten.Model m L)}
+  {C E : Finset (BES.Fam α)} (a : BES.Order10.Choices L) (u : BES.Order10.Timetable m L),
+  BES.Order10.Controls a Ξ → 2 ≤ m → BES.Order10.paid a u Ξ C E = BES.Revision.Sparse.weight Ξ C E
+'BES.Order10.paidEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BES.Order10.budgets : ∀ {α : Type} [inst : DecidableEq α] {G M L : BES.Fam α} {m : ℕ} {Ξ : Finset (BES.Ten.Model m L)}
+  {C E : Finset (BES.Fam α)},
+  BES.Nine.Residual 12 m G →
+    2 ≤ m →
+      BES.Eight.Frame G M L C E →
+        ∀ (a : BES.Order10.Choices L) (u : BES.Order10.Timetable m L),
+          BES.Order10.Controls a Ξ →
+            BES.Ten.Model.coherent Ξ →
+              Ξ.card = (BES.Ten.Model.prim L).card →
+                have w := BES.Order10.paid a u Ξ C E;
+                (450 * BES.Ten.Model.factor m - 150) * Finset.card L ≤
+                    (∑ p ∈ BES.Six.allP L, w p) * BES.Ten.Model.factor m ∧
+                  ∑ p ∈ BES.Six.allP L, w p + 450 * (4 * C.card + 6 * E.card) ≤
+                    ∑ p ∈ BES.Six.allP G, BES.Revision.Sparse.update C E w p
+'BES.Order10.budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BES.Order10.sequential : ∀ {α : Type} [inst : DecidableEq α] {G : BES.Fam α} {m : ℕ},
+  2 ≤ m →
+    BES.Nine.Residual 12 m G →
+      ∃ M L C E,
+        BES.Eight.Frame G M L C E ∧
+          Nonempty (BES.Order10.Choices L) ∧
+            ∀ (a : BES.Order10.Choices L),
+              ∃ Ξ,
+                BES.Ten.Model.coherent Ξ ∧
+                  Ξ.card = (BES.Ten.Model.prim L).card ∧
+                    BES.Order10.Controls a Ξ ∧
+                      ∀ (u : BES.Order10.Timetable m L),
+                        BES.Order10.paid a u Ξ C E = BES.Revision.Sparse.weight Ξ C E ∧
+                          BES.Nine.Weights (6 * m) L (BES.Ten.Model.coeff m) (BES.Order10.beforeBlocks a u Ξ C E) ∧
+                            BES.Nine.Weights (12 * m) G (BES.Ten.Model.coeff m) (BES.Order10.afterBlocks a u Ξ C E) ∧
+                              BES.Nine.Thin G (BES.Order10.afterBlocks a u Ξ C E) ∧
+                                ∀ (p : Finset α), BES.Order10.afterBlocks a u Ξ C E p ≠ 0 → p ∈ BES.pairs G (6 * m)
+'BES.Order10.sequential' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BES.Order10.sequentialLight : ∀ {α : Type} [inst : DecidableEq α] {m : ℕ},
+  2 ≤ m → BES.Nine.LightInput α m (BES.Ten.Model.coeff m)
+'BES.Order10.sequentialLight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BES.Order10.finite : ∀ {α : Type} [inst : DecidableEq α] {G : BES.Fam α} {m : ℕ},
+  2 ≤ m → BES.Adm (12 * m) G → BES.Ten.Model.coeff m * ↑(Finset.card G) ≤ ↑(BES.pairs G (12 * m)).card
+'BES.Order10.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BES.Order10.bound : ∀ {α : Type} [inst : DecidableEq α] {G : BES.Fam α} {m : ℕ},
+  2 ≤ m → BES.Adm (12 * m) G → ↑(Finset.card G) ≤ BES.answer (12 * m) * ↑(BES.V G).card ^ 2
+'BES.Order10.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+BES.Order10.sequentialLimit : ∀ (m : ℕ),
+  2 ≤ m →
+    Filter.Tendsto (BES.density (12 * m)) Filter.atTop
+      (nhds ((2 * ↑(BES.D (12 * m)) + 1) / (12 * ↑(BES.D (12 * m)) + 4)))
+'BES.Order10.sequentialLimit' depends on axioms: [propext, Classical.choice, Quot.sound]

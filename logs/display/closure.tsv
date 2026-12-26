@@ -1,0 +1,12 @@
+declaration	kind	module	Lean_import	project_closure	added_by_closure
+BES.Assembly.Inputs	inductive	Assembly		Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext
+BES.Block.Branch.one	ctor	Lemma82	propext,Quot.sound	Classical.choice,Quot.sound,propext	Classical.choice
+BES.Block.Partition.empty	ctor	Lemma82	propext,Quot.sound	Classical.choice,Quot.sound,propext	Classical.choice
+BES.Construct.Built.first	ctor	PaperBuild	propext,Quot.sound	Classical.choice,Quot.sound,propext	Classical.choice
+BES.Revision.Sampling.Components	inductive	RevisionComponents	propext,Quot.sound	Classical.choice,Quot.sound,propext	Classical.choice
+BES.Six.OK	inductive	SixPack	propext,Quot.sound	Classical.choice,Quot.sound,propext	Classical.choice
+BES.Six.OK.card	thm	SixPack	propext,Quot.sound	Classical.choice,Quot.sound,propext	Classical.choice
+BES.Six.OK.congr_simp	thm	SixPack	propext,Quot.sound	Classical.choice,Quot.sound,propext	Classical.choice
+BES.Six.OK.pos	thm	SixPack	propext,Quot.sound	Classical.choice,Quot.sound,propext	Classical.choice
+BES.Six.OK.size	thm	SixPack	propext,Quot.sound	Classical.choice,Quot.sound,propext	Classical.choice
+BES.Tree.Good.nil	ctor	TreeBase	propext,Quot.sound	Classical.choice,Quot.sound,propext	Classical.choice

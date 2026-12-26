@@ -1,0 +1,11 @@
+Sat Dec 26 05:52:34 UTC 2026
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Replaying TemplateAll with all modules in its import environment
+lake --no-cache env leanchecker -v --fresh TemplateAll
+replaying TemplateAll with --fresh
+
+real	25m39.708s
+user	22m51.131s
+sys	1m5.242s
+FRESH PASS (exit 0)
+Sat Dec 26 06:18:14 UTC 2026

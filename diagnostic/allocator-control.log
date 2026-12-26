@@ -1,0 +1,28 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Started 2026-12-26T07:04:33+00:00 LEAN_NUM_THREADS = 1
+Separate control, same proof term for both equations
+Positive   4 + 5 + 5 + 5 + 5 = 24 5449fe9c556171e6cdabfba4a1af44a65c5606a6b4e30dd034182a1ff48a1e30
+Negative   4 + 5 + 5 + 5 + 5 = 19 2b9882aa2ad61d66c22db5a476b2219431505f41d296f5ba00622755cec7eca8
+Tool con-ron --verified --jobs=1 --progress=2500 binary SHA-256 4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef 2026-12-26T07:04:37+00:00
+con-ron only, system allocator /usr/lib/x86_64-linux-gnu/libjemalloc.so.2 SHA-256 51952ffe97354b56197c9b765582023d435cfbe1930b0c03b778bdb5faa1fff5
+MALLOC_CONF narenas:1,dirty_decay_ms:20,muzzy_decay_ms:0,background_thread:true
+con-ron: parse done: 27 fold records — 19 declarations after the 8 built-in prelude records (3 stream copies of prelude records dropped) t=0.030s (parse 0.030s)
+con-ron: install 0/27 basis t=0.030s
+con-ron: install done: 27/27 declarations installed, 14 checks pending t=0.033s (install 0.003s)
+con-ron: check done: 14/14 t=0.035s (check 0.002s)
+con-ron: done: parse 0.030s, install 0.003s, check 0.002s, 1 worker t=0.035s
+con-ron: accepted 22 declarations (--verified)
+con-ron exit 0 elapsed 0.10 s cumulative child peak RSS (Linux KiB) 738292
+Tool con-ron --verified --jobs=1 --progress=2500 binary SHA-256 4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef 2026-12-26T07:04:37+00:00
+con-ron only, system allocator /usr/lib/x86_64-linux-gnu/libjemalloc.so.2 SHA-256 51952ffe97354b56197c9b765582023d435cfbe1930b0c03b778bdb5faa1fff5
+MALLOC_CONF narenas:1,dirty_decay_ms:20,muzzy_decay_ms:0,background_thread:true
+con-ron: parse done: 27 fold records — 19 declarations after the 8 built-in prelude records (3 stream copies of prelude records dropped) t=0.016s (parse 0.016s)
+con-ron: install 0/27 basis t=0.016s
+con-ron: install done: 27/27 declarations installed, 14 checks pending t=0.018s (install 0.002s)
+con-ron: check failed at fold position 26 t=0.019s (check 0.001s)
+con-ron: done: parse 0.016s, install 0.002s, check 0.001s, 1 worker t=0.019s
+con-ron: rejected: type mismatch in declaration [at thm TinyCount, fold position 26] (--verified) t=0.019s
+con-ron exit 1 elapsed 0.04 s cumulative child peak RSS (Linux KiB) 738292
+Result con-ron PASS
+1 of 1 checks passed 2026-12-26T07:04:37+00:00
+CONTROL PASS

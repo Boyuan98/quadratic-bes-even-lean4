@@ -1,0 +1,317 @@
+% XeLaTeX. Fonts are listed in the accompanying README.
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=24mm,bottom=24mm,left=23mm,right=23mm,headheight=16pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,enumitem,array,tabularx,fancyhdr}
+\usepackage[no-math]{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\newfontfamily\zlatin{DejaVu Sans}[Scale=0.95,ItalicFont={},BoldItalicFont={},BoldFont={}]
+\IfFileExists{/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc}{%
+\setmainfont{NotoSerifCJK-Regular.ttc}[Path=/usr/share/fonts/opentype/noto/,FontIndex=2,BoldFont={NotoSerifCJK-Bold.ttc},ItalicFont={},BoldItalicFont={}]
+\setsansfont{NotoSansCJK-Regular.ttc}[Path=/usr/share/fonts/opentype/noto/,FontIndex=2,BoldFont={NotoSansCJK-Bold.ttc},ItalicFont={},BoldItalicFont={}]
+}{%
+\setmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold},ItalicFont={},BoldItalicFont={}]
+\setsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold},ItalicFont={},BoldItalicFont={}]
+}
+\setmonofont{DejaVu Sans Mono}[Scale=0.86,ItalicFont={},BoldItalicFont={},BoldFont={}]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .75pt minus .08pt
+\definecolor{ink}{HTML}{14293F}
+\definecolor{teal}{HTML}{006668}
+\definecolor{muted}{HTML}{465D70}
+\definecolor{rust}{HTML}{864318}
+\definecolor{tint}{HTML}{EFF6F6}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,unicode=true]{hyperref}
+\hypersetup{pdftitle={EvenBES 修订说明与合作者意见逐项答复},pdfsubject={组合证明、论文写作与 Lean 4 复验}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\color{ink}\small EvenBES\ \ \textcolor{teal}{修订核查}}
+\fancyhead[R]{\sffamily\color{muted}\small 证明与稿件对照\quad 2026 年 12 月}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}{\zlatin Even edge counts in the quadratic Brown–Erdős–Sós problem}}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand\headrulewidth{.4pt}
+\renewcommand\footrulewidth{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.48em plus .03em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.32}
+\raggedbottom
+\setlist{leftmargin=2em,itemsep=3pt,topsep=1pt,parsep=0pt}
+\newcommand{\textitstyle}[1]{{\sffamily\color{ink}#1}}
+\newcommand{\code}[1]{{\color{teal}\texttt{#1}}}
+\newcommand{\zbold}[1]{{\bfseries\sffamily\color{ink}#1}}
+\newcommand{\hi}[1]{{\bfseries\sffamily\color{teal}#1}}
+\newcommand{\topic}[1]{\par\addvspace{6pt}{\sffamily\bfseries\color{ink}\fontsize{13.2}{18}\selectfont #1\par}\nobreak\vspace{-3pt}}
+\newcommand{\where}[1]{{\small\sffamily\color{muted}#1}}
+\newcommand{\verdict}[1]{{\bfseries\sffamily\color{rust}#1}}
+\newcommand{\startpage}[3]{
+\pdfbookmark[1]{#2}{sec#1}
+{\sffamily\bfseries\small\color{teal}#1\quad #3\par}\nobreak\vspace{-2pt}
+{\sffamily\bfseries\color{ink}\fontsize{21}{26}\selectfont #2\par}\nobreak\vspace{1.2pt}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\smalltab}{\par\vspace{2pt}\small\renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{6pt}}
+\newcommand{\labs}[1]{\par{\small\sffamily\color{muted}对应声明\quad\texttt{#1}\par}}
+\newcommand{\zpair}[2]{\binom{#1}{#2}}
+\begin{document}
+\color{ink}
+
+\startpage{01}{EvenBES 修订说明与逐项答复}{结论与版本}
+\zbold{主定理的范围、原递推和三段公式全部保留。}
+给定偶数 $k\ge8$，在 $n$ 个点上选尽量多的互异三元边，使任意恰好 $k$ 条边至少覆盖 $k+3$ 个点。记这个最大值为 $f_k(n)$。英文稿定理 1.1 给出
+\[
+ \lim_{n\to\infty}\frac{f_k(n)}{n^2}=
+ \begin{cases}
+ 3/16,& 3\nmid k,\\
+ 2/11,& k\equiv6\pmod{12},\\
+ (2D_k+1)/(12D_k+4),&12\mid k,
+ \end{cases}
+ \qquad D_k=\sum_{j=1}^{k/4}F(j,1)\quad(12\mid k).
+\]
+推论 1.2 保留严格下降、全部三个子列极限和收敛速度。主定理与推论均有无额外数学假设的 Lean 4 证明。修订版还给出另一条只需整数加减乘和组合数的递推，并证明其第二个分量正好是 $F(j,1)$。
+
+\topic{哪些改动值得保留}
+\hi{把共同的数学步骤提出来。} 引理 5.4 处理不同紧片上预留的边可能重合的问题。引理 6.3 同时服务于六的倍数和一般传递。引理 8.3 将原来分在第 8、11 节的块费用合并。引理 10.2 把两处奇偶性检查化为同一个整数端点。
+
+\hi{只给真正用到的点对分配权重。} 第 10 节对每个主菱形分别考察缺失的附着点对。同根多份构造只需再查一个跨份点对。局部费用用整数核算，$\varepsilon$ 只在总量中出现。
+
+\hi{保留短而准确的引文。} 第 2 节引用可直接适用的极限与打包定理。Lean 工程独立证明本文用到的情形，另附可离线重放的证明对象。
+
+\topic{篇幅怎样变化}
+\begingroup\smalltab
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+排版与正文 & 原稿 & 修订稿 & 减少\\
+\midrule
+同用原稿版式，12 磅 & 40 页 & 35 页 & 5 页\\
+同用修订稿版式，11 磅 & 35 页 & 31 页 & 4 页\\
+TeX 源字符数，含命令与空白 & 129\,471 & 111\,975 & 17\,496\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+原件为 2026 年 12 月 20 日的 40 页核查稿。已找到原始 \code{EvenBES.tex}，重编后逐页核对正文。两份原始 PDF 的文件名仅相差 \code{(1)}，字节相同。本次保留原件并另存修订稿。合作者意见共两页，下文按其原顺序逐项答复。
+\topic{阅读指引}
+\hyperlink{sec02.1}{第 2 至 4 页}\enspace 数学取舍与替代证明\quad
+\hyperlink{sec05.1}{第 5 至 6 页}\enspace 合作者的十一项意见\par
+\hyperlink{sec07.1}{第 7 页}\enspace 行文与文献\quad
+\hyperlink{sec08.1}{第 8 页}\enspace 复验\quad
+\hyperlink{sec09.1}{第 9 页}\enspace 补篇与取等条件
+
+\clearpage
+
+\startpage{02}{下界与菱形计数}{数学修订一\quad 第 2 至 4 节}
+
+\topic{打包只需一个精确的外部结论}
+令 $P_{\le t}(F)$ 为至多 $t$ 条边构成的紧集所见证的点对。可容许性保证每个非空 $S$ 在 $|S|\le\lfloor k/2\rfloor$ 时均有 $|V(S)|\ge|S|+2$。因此
+\[
+ |V(S)\cup p|\le |S|+2
+ \iff |V(S)|=|S|+2\ \text{且}\ p\subseteq V(S).
+\]
+这正好识别了 Glock 等人定理 4.1 中的分母。结合极限存在性，原文献的下极限足以给出 $e(F)/(2|P_{\le\lfloor k/2\rfloor}(F)|)$。因公式按 $n^2$ 归一化，因子 2 必须保留。仅要求不同复制本的保留点对互不重复，仍可能出现跨复制本的禁形。形式证明另行排除了这些冲突。新证明用 \code{Sampling.liftWith}，取 $d=1$ 和 $\beta=\lfloor k/2\rfloor$ 后再打包。
+
+\topic{引理 3.2 直接按支撑集计数}
+先对每个未保留点对和每个横截映射分别独立抽样。$q$ 个映射共同入选的概率为 $p^q x^{qb-D}$，其中 $D$ 是未保留点对的重复数。映射之间可共用点对，不能把它们的入选概率相乘。固定包含全部像的 $t$ 元集，映射由像集确定，故候选至多 $2^t$ 个，固定 $q$ 至多 $2^{tq}$ 种选择。两类坏族的支撑至多分别为 $q(s-2)+1$ 和 $q(s-2)+2$。
+
+删去孤立点后恰有 $bN^2$ 个抽样点对。$b=0$ 时直接返回。令 $\delta=\varepsilon/|E|$，$c=(b+1)/\delta$。先选小 $x$，再取大 $N$，把两类坏族的期望分别压到 $xN^2/(2\delta)$ 以下。取等的混合紧集保留全部重复顶点。每个连通分支中除首份外，依次恰好重复两点和一个点对，故 $D=q-\text{分支数}$。第二类排除保证连通，每份至少有 $\beta+1$ 条边。Lean 已另证这些步骤，见 \code{Sampling.sharpCopies} 与 \code{Sampling.componentFormula}。
+
+\topic{第 4.1 节的标记删除双射}
+设 $A_j$ 为大小为 $j$ 的理想总数，$M_j=2j^2-j+1$ 为可选附着点对数，$A_0=M_0=1$。从理想中删去 $h$ 个标记的极大元，所有父节点都留下。反向在剩余理想中任选 $h$ 个不同的可用点对，新菱形只用旧点作附着点，彼此不会成为祖先。空理想只有首次附着。于是
+\[
+ \sum_\ell\binom\ell h F(j,\ell)=A_{j-h}\binom{M_{j-h}}h,\qquad
+ (A_j,F(j,1))=\sum_{h=1}^j(-1)^{h-1}(1,h)A_{j-h}\binom{M_{j-h}}h .
+\]
+总数和首列均无须除法。每个保留点对都在根边或一个菱形内，至多两边就能见证。
+
+固定初始理想 $B$，只标记它外面的极大元，双射仍成立。用 $(-1)^{h-m}\binom hm$ 对 $h\ge m$ 求和，就恢复了第 $m$ 列。$j>|B|$ 时第零列为零，移项即得总数递推。故扩张数只依赖 $|B|$、$j$ 和外部极大元数 $m$。这段推广在 \code{counts.html} 中另证。正文保留便于逐步估计后代数的二维递推。
+\labs{markedBijection,\ divisionFreeF,\ Inversion.recover,\ Inversion.sameColumns}
+
+\clearpage
+
+\startpage{03}{不同紧片间的重合怎样处理}{数学修订二\quad 第 5、6、9 节}
+
+\topic{先证明边不交，再用边数相加}
+若一族两两边不交的紧集能排成次序，每项与先前顶点并至少交两点，则总点数至多为总边数加二。在可容许系统中，总边数小于 $k$ 时各次恰交两点，等于 $k$ 时即矛盾。另一个情形是两个紧集共边。只要并的边数不超过 $k$，容斥与可容许性强制交和并都紧，并且共同顶点正是共同边所用的点。第 2 节先给出这两条事实，再说明外部见证在什么条件下边不交。
+
+\topic{森林与储备的两个细节}
+引理 5.2 从环上最大分支开始。末项只差一条边且需要菱形时，从首分支少取一条，再在末分支完整取两条。最大分支大小为二时须先定向，使首分支的出口是影子点对。这保证恰好 $k$ 条互异边，且每一步都沿已有点对加入。
+
+引理 5.4 先证紧片间的链，再分轮加入储备，每轮每片至多添一份。新储备小于任一核心，且附着点对不同于链的两端，因此重用前半段即可证明不同片的储备互不共边。引理 5.5、5.7 和定理 6.1 于是可直接选整份储备。引理 5.6 若新见证 $D_i$ 碰到当前边集 $J$，已有 $|J\cup D_i|\le |J|+1\le k$，共同部分必须含至少三条边的核心，与 $|D_i|\le2$ 矛盾。
+
+\topic{一次证明两种恢复过程}
+引理 6.3 统一证明最大选择、不同轮之间的重复和额外点对的收益。对 $d=6$，保留 $B_5,B_6$ 可能互不包含的情形，只要求它们都含 $B_4$ 且都在 $B_7$ 内。对 $d=12$，并列时优先取 $18\subset24$ 的特殊选择。因此普通 $a_i=2$ 之后不会再出现特殊选择，后续小集合与本轮顶点集至多交一点。每个连通分支按相邻顺序加入，若指标和达到 $m$，就能选出恰好 $dm$ 条边。否则每个后加入的集合至多重复一个点对。各分支首项不重复，故有删除时总扣除至多 $s-1$。
+
+\topic{把 22 换成 11}
+$d=6,12$ 时，任意 $d$ 个正真因子必有子和 $d$。当 $d=6$，反设无解则至多两个 2 和一个 3，其余为 1。对 12，若有 6，则另有至多两个 4，且取自 $\{1,2,3\}$ 的项至多五个。若无 6，则 2、3、4 分别至多出现五、三、二次。故前两项可取 1，第三小不超过 3。前三项的子和已覆盖从零到其和的所有整数，以后每项至多 4，连续区间一直延伸到总和。十一项 1 达到抽象上界。引理 9.4 和 $k=18$ 的证明共用此结论。
+特别地，$k=18$ 时被取出的紧六边集至多各有一个共点对的邻居。每块有 28 对，至多十一对有短见证，重复对两端各扣一半，平均净增 $28-11-1/2=33/2$。新证得 $11e(H)\le4|P_{\le6}(H)|$。其余 $k=6m$ 的新增点对各有至多 $3m$ 条边的见证。
+\labs{Chain.withReserves,\ Restore.lemma63,\ Subsums.eleven,\ SixCase.finite62}
+
+\clearpage
+
+\startpage{04}{同一份块费用表，两个权重尺度}{数学修订三\quad 第 7、8、10、11 节}
+
+\topic{先分组，再按点对核算}
+按共点对关系取分支。在没有紧四边集和紧六边集时，分支至多有三条边。若两边分支的尖端点对被单边分支覆盖，称后者为根，前者为它的主菱形。根与一个主菱形的五个点中有两个未覆盖点对，称为缺对。以某一缺对为尖端的菱形为次菱形。不同根的缺对重合会给出 $3+3=6$，同根的不同主菱形一起加入时各带来两个新点。这说明次菱形归属唯一。
+
+第 7 节给出具体权重，每个点对最多 31 单位。设一根有 $d$ 个主菱形、$h$ 个次菱形。除单主菱形且无次菱形的简单组外，不计长点对时比目标多 $1+23d-24h$。若 $d+h\ge3$，计入 $6h+4\binom d2$ 个长点对后至少多 $1-d+8\binom d2\ge0$。简单组的两个缺对可任意非负分摊 28，恢复时再定方向。
+
+\topic{把四边块与六边块的计算放在一起}
+引理 8.2 用森林计数 $3j+1\le a+|P_{\le2}|$ 和影子计数 $2j+a\le|P_{\le2}|$ 消去分支数 $a$。因此四边块至多有 4 个点对不在 $P_{\le2}$ 中，六边块至多有 12 个。两界都能取到。在同一对上接 $s=2,3$ 枚菱形，影子有 $5s$ 对，紧二边集只多见证共同的尖端点对。见 \code{Sharp82.lean}。
+
+引理 8.3 在两种尺度下用同一套接触与转移规则，费用包括被覆盖的旧权重和每次重复的满额权重。一个六边块的点对也属于四边块时，从这些四边块中选一个与之分摊费用，称为一次接触。简单组两缺对分属两个被选四边块时，若一端有至多两边的块内见证，就把这端的份额转给另一端。
+
+\begingroup\smalltab
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+适用情形 & 满额 $N$ & 每边净增 $g$ & 四边上限 $15N-4g$ & 六边上限 $28N-6g$\\
+\midrule
+I\quad $k=12$ &31&92&97&316\\
+II\quad $K=12m,\ m\ge2$ &150&450&450&1500\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+第一行的六边费用实际至多 $312$。任取两两边不交的紧六边集族 $\mathcal D$ 并扩为极大族，便有 $92e(G)+4|\mathcal D|\le31|P_{\le6}(G)|$。见 \code{RowOne.packingSlack}。
+
+\topic{按主菱形检查缺失，避免根的重复开销}
+第 10 节在每个主菱形处分开跟随构造。见证大小为三、五或至少七时，单层未填的请求数分别达到 $1,5,50$ 个就停止。未填的大小五和后续请求各付 30 和 3，大小三按缺对分配。大小五遇到三边分支的尖端要扣除。若该层有填入的菱形，延到九条边即可排除这种重合。若全空，则十二个中至多损失一个。
+
+未触发停止条件的复制本用引理 4.2 的后代界控制缺失。若同根有 $t=2$ 或 $3$ 份未触发停止，根多算了 $150(t-1)\varepsilon$。额外考察一对跨份顶点，填入便有两条新边，未填便得 30，均能抵消重复。第 11 节只须验证额外点对在所在块排除哪些短见证，便可直接用表中第二行。
+\labs{RowOne.listedIff,\ Return.restrictions,\ Sparse.exactTotal,\ Sparse.gainVia83}
+
+\clearpage
+
+\startpage{05}{算术核对与四处分类}{合作者意见逐条答复一}
+
+\topic{1\quad 四边块的 19 与 24\quad \where{原第 38 页，现第 22 页}}
+\verdict{本版本已正确，采纳澄清建议。} 备忘录转写的 $4+5+5+5$ 确为 19。收到的 40 页 PDF 与原 TeX 第 2625 行均已是 $4+5+5+5+5=24$。新版写成 $4+4\cdot5=24$。用六个不同长点对中前四个的五边见证起步，再加第五个的五边见证和第六个的七边见证，得 $24+5+7=36$。保留前四份才保证嵌套。$K=24$ 只用首步，$K=36$ 用第二步，更大的 $K$ 用禁嵌套条件。对应 \code{Blocks.fourBlock}。
+
+\topic{2\quad 配对四边块只有一次付费接触\quad \where{原第 27、38、39 页，现第 23 页}}
+\verdict{采纳，限定原缺省的分支。} 原第 27 页单标记已写最大值，单链接直接用了 40。原第 38、39 页两种情形均直接用了 $4/3$。$4+4+3+1=12$ 只能排除对方的单边见证，$4+6+2=12$ 需要另一接触。故 $b=y=1$ 仍可由两边见证产生全额。两行扣除相邻四边块的分摊后分别有
+\[
+ 28+\max\{31,4\cdot10\}=68\le163/2,\qquad
+ 150+\max\{150,4\cdot50\}=350\le375 .
+\]
+第二行除以 150 即原建议的 $1+\max\{1,4/3\}=7/3<5/2$。\labs{Boundary.singleContact,\ Return.fourBudgetI,\ Return.fourBudgetII}
+
+\topic{3\quad 简单组与大根请求\quad \where{原第 37 页，现第 28 至 29 页}}
+\verdict{采纳并去掉根大小的区别。} 若一个缺对在四边块中，先沿它接入两个缺对共同的三边见证，再沿发生重合的那个缺对接入另一根的五边见证。两缺对可以不同。块与剩余系统分离，两根的见证也边不交，故得 $4+3+5=12$。额外请求也包括在内。大小至少七的请求已由引理 10.3 排除。对应 \code{Paths.simpleFive}、\code{Sparse.noFiveOnEither} 与 \code{Sparse.lateNotGap}。
+
+\topic{4\quad 六边块的长点对恰为接触点对\quad \where{原第 38 页，现第 22 页}}
+\verdict{采纳并加强。} 两次不同接触就足够。选两个四边块，均与六边块共点对。长见证都在 $L$ 内，故与各块边不交。它们见证不同点对，且 $6+5+7\le K$，故相互也边不交。每次只需与已加入顶点交至少两点，可重用同一对。先得 $6+2\cdot4+2\cdot5=24$，再得 $24+5+7=36$。对应 \code{Blocks.sixBlock}。
+
+\topic{5\quad 大小至少九的请求\quad \where{原第 35 页，现第 27 至 28、30 页}}
+\verdict{采纳问题，修正建议中的上界。} 原重合检验有 $j\le q$，故 $s=q+j\le2q\le K-2$，删去 $s=K$。备忘录对 $2q+j+8$ 给的上界不成立，$K=48,\ q=j=23$ 时为 $77>47$。取 $T=\min(K,2s+8)$，则 $T-j$ 为奇数，$q\le T-j\le K-1$，且 $T-j\le 2q+j+8\le4q+25$。因此每次加 2 恰能到达。第 11 节把块与固定见证合为 $u\le11$ 条边。引理 10.2 也覆盖了 $u>q$ 的唯一可能 $q=9,u=11$，这时 $s=20\le K-2$。对应 \code{Paths.endpoints}、\code{Paths.noOverlap}。
+
+\clearpage
+
+\startpage{06}{六个临界不等式}{合作者意见逐条答复二}
+下列六项按备忘录的表格顺序排列。计算结果为五个原式取等，一个原式有正余量。取等只说明该步估计没有余量，并不意味着所有极端参数都能同时由某个三元系统实现。
+
+\topic{6\quad 孤立四边块带一个可延伸缺对\quad\where{原第 27 页，现第 24 页}}
+\verdict{确认等号。} 有三边费用时，$4+3+5=12$ 排除正的长点对费用，部分接触单价降至 10。当 $b\ge3$ 时 $s+y\le1$，因此 $26+31+4\cdot10=97$。第二行若 $s=1,x\ge3$，取一个接触的六边块及其三个四边块，加上五边和一边见证得到 24。若 $K>24$，另加两个不同六边块到 36。这个结构排除保证整数表第二行也不超支。见 \code{Blocks.threeContacts}。
+
+\topic{7\quad 孤立四边块至少有两笔三边费用\quad\where{原第 28 页，现第 24 页}}
+\verdict{确认等号。} 两个三边见证边不交。$4+3+3+2$ 先排除对端的两边见证。两笔单边费用若来自不同边，就得到 $4+3+3+1+1=12$。若两个转移来自同一边，它盖住两个不同缺对，三个点均已出现，十一条边所用点数过少。故 $s+y+t\le1$，由 $x+z\le4$ 得 $15+4(14-1)+(31-1)=97$。见 \code{Return.manyCount} 与 \code{Boundary.firstRows}。
+
+\topic{8\quad 特殊选择的下端点\quad\where{原第 29 至 30 页，现第 15 至 16 页}}
+\verdict{确认等号。} $a_i=2$ 时 $h_i=3/2=(a_i+1)/2$。把特殊选择两两配合，可选的整数总量为 3 或 4。单独余下的一个取 2，恰是总下端点向上取整的增量。Lean 用二倍整数处理，见 \code{Restore.overlap63}。
+
+\topic{9\quad 引理 9.4 在第二步的余量\quad\where{原第 31 页，现第 26 页}}
+\verdict{数值正确，分类修正。} 原式 $367/5-72=7/5$，备忘录表内的 $1.4$ 是对的。改取 $L=11$ 后，$a=1,2,4$ 的左侧分别为 $63,411/5,1251/5$。其中 $a=2$ 至少多 $51/5$。固定 $h\ge2$ 只需查较大的 $a=2h$，其后差值递增。见 \code{Subsums.params94} 与 \code{Subsums.values}。
+
+\topic{10\quad 同根两个理想的顶点单射\quad\where{原第 35 页，现第 28 页}}
+\verdict{确认等号。} 两份都有根边，要扣掉一次。最晚的旧请求允许与新请求同级，且旧请求还可带所填菱形。于是 $q+(q+2)-1=K-1$ 在 $q=K/2-1$ 取到。少于 $K$ 条边时，可容许性排除形式顶点粘合。见 \code{Paths.twoIdeals} 和 \code{Ten.Model.Req.box}。
+
+\topic{11\quad 原第 11 节的多笔费用\quad\where{原第 39 页，现第 24 页}}
+\verdict{确认原等式，改用整数核算。} 代入 $2\rho=1-3\varepsilon$，有 $15\varepsilon+4(\rho-\varepsilon)+1-\varepsilon=3+4\varepsilon$。新权重不给三边分支的剩余标记付费，链接单端 75，孤立块 $4\cdot75+150=450$，配对块扣除相邻块的分摊后至多 300。见 \code{Boundary.lastRows} 和 \code{Return.fourBudgetII}。
+
+\clearpage
+
+\startpage{07}{英文写作与引文核对}{文字修订}
+
+\topic{按读者使用定义的顺序组织正文}
+保留原标题、作者空栏、十二节的主结构和原有结果编号。在首页先给问题的量词、已知结果、定理和数值。原稿的证明导读拆到各节首次需要的位置。原稿关于 AI 生成、十边结论来自往来通信、未使用来稿证明及不主张优先权的说明留在文末。原日期属于 40 页核查稿，未用作新稿发表日期。
+
+写作遵循提供的 \code{write-rigorous-graph-theory-paper} 文件。分支、紧见证、主次菱形、缺对、接触与请求，都先由集合或操作确定再命名。引用的作者和文献置于定理前。定理类环境只列编号。全文保留七条有后续引用的公式编号。保留决定取值范围的下标，明确哪些集合可以相交、哪些必须边不交。
+
+\topic{从以往稿件中采用的写法}
+\begin{itemize}
+\item Wang、Kang、Zhao 的 \textitstyle{Turán-good monotonicity thresholds} 引理 2.3 先明确随机单射的取法，再对局部事件求和。第 3 节相应写清样本空间、各次试验和坏族怎样计数。
+\item Wang 的 \textitstyle{Triangles in graphs without suspensions of paths} 引理 2.4、2.5 逐次指定选点条件和路径次序。第 5 节相应补足首项、末项和整份储备的选取次序。
+\item Wang、Kang 的 \textitstyle{Turán problem for Berge disjoint cycles in hypergraphs} 中的断言 3.1 先把反复使用的邻域估计抽出。第 8 节也先证共同限制，再分情形核算。以上材料仅作行文参照，不列入英文稿的研究性引文。
+\end{itemize}
+
+\topic{核对了哪些外部结论}
+\href{https://arxiv.org/abs/2210.01105v2}{Delcourt 与 Postle 定理 1.2} 明确给出两个极限相等，定理 2.1 则是上极限形式。打包直接引用 \href{https://arxiv.org/abs/2403.04474v2}{Glock、Kim、Lichev、Pikhurko、Sun 定理 4.1}，并回溯到 \href{https://doi.org/10.1090/bproc/170}{Glock、Joos、Kim、Kühn、Lichev、Pikhurko 定理 3.1}，核对 $r=3,\ t=2$ 的条件。
+
+\href{https://arxiv.org/abs/2609.38115v1}{Chao、Huang、Liu} 的问题 5.1 恰为 $k=2\ell,\ \ell\ge4$。另核对其定理 1.1、1.2、2.4 及第 3.1、3.2 节。八边情形补齐 \href{https://arxiv.org/abs/2506.01739v2}{Pikhurko 与 Sun 的下界与猜想}、\href{https://arxiv.org/abs/2610.03323v1}{Bodnár 等人的过渡上界}，并分别核对 \href{https://arxiv.org/abs/2612.20709v1}{Liu 与 Wang 定理 2} 和 \href{https://hexagonmath.org/2612.07701v1}{Wu 与 Peng 定理 1.1} 的精确值。后者所读版本标注 12 月 17 日，扩充于 12 月 25 日。并列引述不作优先权判断。
+
+\clearpage
+
+\startpage{08}{Lean 实际验证了什么}{证明范围与复验}
+
+\topic{独立题面与两条主证明}
+\code{BES.theorem11Standalone} 在类型里展开原二维计数递推、有限最大值、极限与任意精度的定义。另一条 \code{BES.Revision.alternateStandalone} 展开标记删除递推。两个类型都不含本项目定义的常量。前者用原上界，后者重新经过引理 6.3、引理 8.3、$L=11$ 和第 10 节的权重构造。新证明另走第 3 节的抽样和提升步骤。二者共用 2\,966 个项目声明，包括匹配与森林引理。
+
+\code{IndependentSpec.lean} 在搜索路径中移除本工程模块后单独编译。它在任意有限顶点类型上要求任意至多 $k+2$ 个点内少于 $k$ 条边。换回工程后，证明这一条件等价于每个恰有 $k$ 条边的子族至少用 $k+3$ 个点。\code{Independent.verified} 还检查 $k=2,4,6$ 以及推论 1.2。\code{Independent.revisedVerified} 检查新旧首列一致与新极限式。
+
+\topic{检查结果}
+\begingroup\smalltab
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+主声明 & 类型中的项目常量 & 依赖的项目声明 & 依赖的模块\\
+\midrule
+原递推 & 0 & 3\,665 & 163\\
+无除法递推 & 0 & 3\,821 & 184\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+主工程保留 201 个原模块，正文与补篇分别新增 34、13 个。1\,674 个定理和引理，加三个独立题面、十条反演结论，扩展证书共 1\,687 项。未检出 \code{sorry}、\code{admit}、自定义公理或 \code{native\_decide}。两条主声明的 \mbox{\code{\#print axioms}} 结果相同，均为 \code{propext}、\code{Classical.choice} 与 \code{Quot.sound}。
+缓存和依赖源码两次重建的 21 项输出逐字节相同。含 $k=6$ 原构造证明的证书通过五个程序的检查，\code{con-ron} 内存不足。改用分步证明后六个程序均通过。
+
+逐层追溯依赖，比导入时的公理表多查出部分标准公理，涉及三个归纳类型、四个构造子和四个自动生成的声明。手写定理和引理的公理表均不变。
+
+\topic{对照的边界}
+机器检查形式命题及证明项。引文、语义对应及历史陈述由纸面核对。第 6 节加强的半长支撑与首项余量在补篇中另证。第 8 节代码用较大的逐点分值控制第一行费用。
+
+另有 36 项复核引理 8.2 的取等例和第 10 节的逐层计算。逐个处理请求与模型双向对应。固定顶点配对后，对各根采用同一跨份点对选择函数时，同层次序不影响请求、停止层与权重。\code{Order10.sequentialLimit} 经此路线证明 $k=12m\ge24$ 的原极限。见 \code{Weights.zh.md}。
+
+\topic{从哪里复查}
+从 \code{START.html} 进入。正文 30 项与补篇 4 项有 245 处对照，涉及 234 个定理。在完整包中，\mbox{\code{bash recheck.sh offline}} 重放 1\,687 项，\mbox{\code{python3 extras/replay.py}} 重放 1\,723 项。
+
+\clearpage
+
+\startpage{09}{有限系统何时取到上确界}{独立补篇}
+\hi{英文补篇独立成文，未改变正文定理的范围。} 问题是单个有限系统能否精确给出极限，还是必须随精度提高不断增加边数。下文的取等是针对打包定理中的比值，不能据此断言某个有限 $n$ 的原始极值函数恰好等于 $\pi(k)n^2$。
+
+\topic{取等条件与最小规模}
+固定整数 $k\ge2$，让 $H$ 遍历非空有限可容许系统，记 $e=e(H)$，$p=|P_{\le\lfloor k/2\rfloor}(H)|$。由正文定理 2.1 和 2.2，
+\[
+ \pi(k)=\sup_H e/(2p).
+\]
+存在取等的有限系统当且仅当 $k\in\{2,3,4,6\}$ 或 $12\mid k$。取等时的计数 $(e,p)$ 恰为下表对应列的正整数倍。
+
+\begingroup\smalltab
+\begin{tabularx}{\linewidth}{@{}Yccccr@{}}
+\toprule
+$k$ & 2 & 3 & 4 & 6 & $12\mid k$\\
+\midrule
+最小的 $(e,p)$ & $(1,3)$ & $(2,5)$ & $(7,18)$ & $(61,165)$ & $(2D_k+1,6D_k+2)$\\
+\bottomrule
+\end{tabularx}
+\endgroup
+各列互素。最后一列有 $3(2D_k+1)-(6D_k+2)=1$。正文第 4 节的构造恰好取到最后一列，且复制到互不相交的顶点集上使两项计数同时相加。这里只确定边数和点对数，未断言结构唯一。
+
+\hi{怎样数出 165。} $k=6$ 时，根边的每对上各添两个菱形，再在十二个缺对上各添两个。分步计算得 $e=1+2(6+24)=61$，$p=3+6\cdot7+24\cdot5=165$。详见 \code{SmallCases.html}。
+
+\topic{原估计在哪些地方可以严格}
+\begin{itemize}
+\item 偶数 $k\ge8$ 时，若类型 A 森林有顶点，边数就严格小于顶点数。否则 $P_{\le k/2}$ 等于影子。从一个菱形出发可逐边扩到 $k/2$，再沿至少 $k/2$ 个不同的缺对各取一条覆盖边，造成禁形。故此时没有菱形。两种情形都有 $8e<3p$。
+\item $6\mid k$ 且 $k\ge12$ 时，无紧六边集的情形保留森林的分量数。发生删除则用引理 6.3 的首项余量。$k=18$ 单独核算，特别处理剩余系统为空。这样得到 $11e<4p$。
+\item 奇数 $k\ge5$ 时，枝的关联数和影子数直接给出 $5e<2p$。奇数密度沿用 Chao、Huang、Liu 的值。工程中从一个菱形和五个影子点对开始，允许 $d=2,\ \beta=1$，用同一提升证明恢复下界。
+\end{itemize}
+
+上确界取不到时写 $2\pi(k)=a/b$ 为既约分数。严格不等式给出 $ap\ge be+1$，因而 $\pi(k)-e/(2p)\ge\max\{1/(2bp),\pi(k)/(be+1)\}$，逼近时边数趋于无穷。八边情形 Wu、Peng 定理 1.3 的精确最小点对数更强。该外部结论只在纸面引用，未用来证明补篇，也不作优先权判断。
+\labs{BES.Templates.allFacts,\ Independent.templatesVerified}
+\end{document}

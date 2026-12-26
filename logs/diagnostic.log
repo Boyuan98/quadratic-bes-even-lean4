@@ -1,0 +1,11 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Inside Toy.lean
+'Toy.witness' depends on axioms: [Classical.choice]
+'Toy.Sample' depends on axioms: [Classical.choice]
+'Toy.Sample.empty' depends on axioms: [Classical.choice]
+'Toy.Sample.data' depends on axioms: [Classical.choice]
+After importing Toy
+'Toy.witness' depends on axioms: [Classical.choice]
+'Toy.Sample' depends on axioms: [Classical.choice]
+'Toy.Sample.empty' does not depend on any axioms
+'Toy.Sample.data' depends on axioms: [Classical.choice]
